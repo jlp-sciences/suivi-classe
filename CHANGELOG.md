@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 3.25 — 29 novembre 2026
+- Onglet Contenu (PC, tablette) : la colonne des créneaux du jour devient une vue « agenda » (heures, créneaux à leur place et à leur durée, ligne de l'heure actuelle, créneaux ponctuels) ; un toucher ouvre la séance.
+
 ## 3.24 — 28 novembre 2026
 - Copier le contenu d'une séance (bouton « Copier vers… » dans l'onglet Contenu) vers l'autre groupe de la même classe ou une classe du même niveau ; la prochaine séance sans contenu est proposée ; le travail donné est à rendre pour la séance suivante de chaque classe.
 - Onglet Contenu : les créneaux du jour sur le côté (PC, tablette) ou en rangée qui défile (téléphone), pour passer d'une séance à l'autre.

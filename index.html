@@ -1249,6 +1249,23 @@ button.wpill{cursor:pointer}
 .cpl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
 .cpk{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;cursor:pointer}.cpk input{width:20px;height:20px;accent-color:var(--acc)}
 .cpl select{width:auto;max-width:100%}
+/* 3.25 : colonne « agenda » du jour à côté de la séance (PC, tablette) */
+.drail{display:none}
+.dagenda{position:sticky;top:12px;width:230px;flex:none;margin-top:16px;max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:thin}
+.dagenda .lbl{margin-bottom:10px}
+.dagrid{position:relative;margin:8px 0 8px 40px}
+.dah{position:absolute;left:-40px;right:0;height:0;border-top:1px solid var(--line)}
+.dah i{position:absolute;left:0;top:-8px;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);background:var(--bg);padding-right:4px}
+.dab{position:absolute;left:0;right:0;display:flex;flex-direction:column;gap:2px;padding:5px 8px;border-radius:10px;overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 38%,var(--surface)),color-mix(in srgb,var(--cc) 8%,var(--surface)));box-shadow:inset 0 3px 0 var(--cc)}
+.dab.cur{cursor:default;box-shadow:inset 0 3px 0 var(--cc),0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.dab.xtra{--cc:var(--acc);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,var(--surface)) 0 8px,color-mix(in srgb,var(--acc) 8%,var(--surface)) 8px 16px);border-style:dashed;box-shadow:none}
+.dab .dabt{display:flex;align-items:center;gap:6px;min-width:0}.dab .dabt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.dab .dabt small{font-weight:600;color:var(--ink-2)}
+.dab .dabs{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dab .drd{width:9px;height:9px;border-radius:50%;background:var(--neg);flex:none}.dab .drd.ok{background:var(--pos)}
+.dab .btag{font-size:9px;padding:1px 5px}
+.danow{position:absolute;left:-6px;right:0;height:2px;background:#E5484D;border-radius:2px;pointer-events:none}.danow::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#E5484D}
+@media (max-width:900px){.dagenda{display:none}.drail{display:flex}}
 </style>
 </head>
 <body>
@@ -1283,8 +1300,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '3.24', d: '2026-11-28'};
-const SW_CACHE = 'suivi-classe-v40'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '3.25', d: '2026-11-29'};
+const SW_CACHE = 'suivi-classe-v41'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -5365,11 +5382,24 @@ function copyGo() {
 }
 function dayRail(ses) {
   const d = ses.date, sl = slotsOn(d).filter(x => !DB.cancelled[d + '|' + x.id]);
-  if (sl.length < 2) return '';
+  if (sl.length < 2 && !extrasOn(d).length) return '';
   const it = x => { const c = cls(x.cid), key = d + '|' + x.id, ct = DB.content[key], cur = key === ses.key, rdy = !!(ct && ct.ready), ch = ct && ct.ch != null && !x.vdc ? 'Ch. ' + ct.ch : x.vdc ? 'Vie de classe' : '';
     return `<button type="button" class="drit ${cur ? 'cur' : ''}" style="--cc:${ccol(c)}" ${cur ? 'aria-current="true"' : `data-act="day-ses" data-slot="${x.id}" data-date="${d}"`}>
       <span class="drt">${fmtT(x.start)}</span><span class="drc"><b>${esc(c.name)}${x.group !== 'all' ? ' <small>' + esc(x.group) + '</small>' : ''}</b>${ch ? `<small>${esc(ch)}</small>` : ''}</span>${x.vdc ? '' : `<i class="drd ${rdy ? 'ok' : ''}" title="${rdy ? 'Séance prête' : 'À préparer'}"></i>`}</button>`; };
-  return `<nav class="drail" aria-label="Créneaux du ${esc(fmtDay(d))}"><div class="lbl">${d === todayStr() ? "Aujourd'hui" : esc(cap(fmtDay(d)))}</div>${sl.map(it).join('')}</nav>`;
+  /* PC, tablette : vue « agenda » du jour (axe des heures, créneaux à leur place et à leur durée) */
+  const xs = extrasOn(d), all = sl.map(x => [x.start, x.end]).concat(xs.map(e => [e.start, e.end]));
+  const t0 = Math.floor(Math.min(...all.map(a => tMin(a[0]))) / 60) * 60, t1 = Math.ceil(Math.max(...all.map(a => tMin(a[1]))) / 60) * 60, P = Math.min(1.15, 560 / Math.max(60, t1 - t0)), H = (t1 - t0) * P;
+  const hrs = []; for (let m = t0; m <= t1; m += 60) hrs.push(`<span class="dah" style="top:${(m - t0) * P}px"><i>${m / 60} h</i></span>`);
+  const pos = (a, b) => `top:${(tMin(a) - t0) * P}px;height:${Math.max(22, (tMin(b) - tMin(a)) * P - 3)}px`;
+  const blk = x => { const c = cls(x.cid), key = d + '|' + x.id, ct = DB.content[key], cur = key === ses.key, rdy = !!(ct && ct.ready), ch = ct && ct.ch != null && !x.vdc ? 'Ch. ' + ct.ch : x.vdc ? 'Vie de classe' : '';
+    return `<button type="button" class="dab ${cur ? 'cur' : ''}" style="--cc:${ccol(c)};${pos(x.start, x.end)}" ${cur ? 'aria-current="true"' : `data-act="day-ses" data-slot="${x.id}" data-date="${d}"`} aria-label="${esc(c.name + ' ' + fmtT(x.start))}">
+      <span class="dabt"><b>${esc(c.name)}${x.group !== 'all' ? ' <small>' + esc(x.group) + '</small>' : ''}</b>${x.vdc ? '' : `<i class="drd ${rdy ? 'ok' : ''}" title="${rdy ? 'Séance prête' : 'À préparer'}"></i>`}</span>
+      <span class="dabs">${fmtT(x.start)} – ${fmtT(x.end)}${ch ? ' · ' + esc(ch) : ''}</span></button>`; };
+  const xb = e => `<button type="button" class="dab xtra" style="${pos(e.start, e.end)}" data-act="x-open" data-id="${e.id}"><span class="dabt"><b>${esc(xTitle(e))}</b>${xTag(e.kind)}</span><span class="dabs">${fmtT(e.start)} – ${fmtT(e.end)}</span></button>`;
+  const nm = nowMin(), now = d === todayStr() && nm >= t0 && nm <= t1 ? `<span class="danow" style="top:${(nm - t0) * P}px"></span>` : '';
+  return `<nav class="drail" aria-label="Créneaux du ${esc(fmtDay(d))}">${sl.map(it).join('')}</nav>
+    <aside class="dagenda" aria-label="Agenda du ${esc(fmtDay(d))}"><div class="lbl">${d === todayStr() ? "Aujourd'hui" : esc(cap(fmtDay(d)))}</div>
+      <div class="dagrid" style="height:${H}px">${hrs.join('')}${sl.map(blk).join('')}${xs.map(xb).join('')}${now}</div></aside>`;
 }
 /* onglet Devoirs : un toucher = non fait, un 2e toucher = annuler, appui long = incomplet / bâclé */
 function viewDevoirs() {

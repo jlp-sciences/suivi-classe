@@ -3539,7 +3539,7 @@ async function runSelfTests() {
       eq([fmtG(rs.ecrit), fmtG(rs.tp), fmtG(rs.moy)], ['12', '16', '13,3'], 'moyennes écrit, TP et générale (coefficients, ramenées sur 20)');
       GIMP = {cid: 'tA', ...parseGrades('tA', txt.replace('| 12 |', '| 14 |'))}; ACT['gimp-ok']();
       eq([DB.evals.filter(e => e.cid === 'tA').length, gradeOf(ev[0], 'y0')], [2, 14], 'réimport : mise à jour sans doublon');
-      V = {name: 'fiche', sid: 'y0', p: 0, order: ['y0', 'y1', 'y2']};
+      { const ps = periodsFor(cls('tA')), dd = ev[0].date; V = {name: 'fiche', sid: 'y0', p: Math.max(0, ps.findIndex(x => dd >= x.s && dd <= x.e)), order: ['y0', 'y1', 'y2']}; }
       ok(html(viewFiche()).querySelector('.rescard .gspark'), 'fiche : carte Résultats et courbe');
       { const f = html(viewFiche()), w = f.querySelector('.rescard .spk'); ok(w && w.querySelectorAll('.sptip').length === w.dataset.xs.split(',').length && /Moyenne après/.test(w.querySelector('.sptip').innerHTML), 'courbe des notes : une bulle de détail par point');
         ok(f.querySelector('.gbig.mo'), 'fiche : moyenne en pastille pleine'); }

@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 3.26 — 29 novembre 2026
+- Vue agenda à côté de la séance : la journée entière (de 8 h à 18 h au moins, ou toute l'amplitude de l'emploi du temps), plus seulement les heures où il y a cours.
+
 ## 3.25 — 29 novembre 2026
 - Onglet Contenu (PC, tablette) : la colonne des créneaux du jour devient une vue « agenda » (heures, créneaux à leur place et à leur durée, ligne de l'heure actuelle, créneaux ponctuels) ; un toucher ouvre la séance.
 

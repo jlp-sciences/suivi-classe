@@ -1251,7 +1251,7 @@ button.wpill{cursor:pointer}
 .cpl select{width:auto;max-width:100%}
 /* 3.25 : colonne « agenda » du jour à côté de la séance (PC, tablette) */
 .drail{display:none}
-.dagenda{position:sticky;top:12px;width:230px;flex:none;margin-top:16px;max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:thin}
+.dagenda{position:sticky;top:12px;width:230px;flex:none;margin-top:16px;max-height:calc(100vh - 180px);overflow:auto;scrollbar-width:thin}
 .dagenda .lbl{margin-bottom:10px}
 .dagrid{position:relative;margin:8px 0 8px 40px}
 .dah{position:absolute;left:-40px;right:0;height:0;border-top:1px solid var(--line)}
@@ -1300,8 +1300,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '3.25', d: '2026-11-29'};
-const SW_CACHE = 'suivi-classe-v41'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '3.26', d: '2026-11-29'};
+const SW_CACHE = 'suivi-classe-v42'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -5388,7 +5388,9 @@ function dayRail(ses) {
       <span class="drt">${fmtT(x.start)}</span><span class="drc"><b>${esc(c.name)}${x.group !== 'all' ? ' <small>' + esc(x.group) + '</small>' : ''}</b>${ch ? `<small>${esc(ch)}</small>` : ''}</span>${x.vdc ? '' : `<i class="drd ${rdy ? 'ok' : ''}" title="${rdy ? 'Séance prête' : 'À préparer'}"></i>`}</button>`; };
   /* PC, tablette : vue « agenda » du jour (axe des heures, créneaux à leur place et à leur durée) */
   const xs = extrasOn(d), all = sl.map(x => [x.start, x.end]).concat(xs.map(e => [e.start, e.end]));
-  const t0 = Math.floor(Math.min(...all.map(a => tMin(a[0]))) / 60) * 60, t1 = Math.ceil(Math.max(...all.map(a => tMin(a[1]))) / 60) * 60, P = Math.min(1.15, 560 / Math.max(60, t1 - t0)), H = (t1 - t0) * P;
+  /* journée entière : de la première heure de cours de l'emploi du temps (8 h au plus tard) à la dernière (18 h au plus tôt) */
+  const ref = DB.slots.filter(x => cls(x.cid) && !x.once).map(x => [x.start, x.end]).concat(all, [['08:00', '18:00']]);
+  const t0 = Math.floor(Math.min(...ref.map(a => tMin(a[0]))) / 60) * 60, t1 = Math.ceil(Math.max(...ref.map(a => tMin(a[1]))) / 60) * 60, P = Math.min(1.15, 600 / Math.max(60, t1 - t0)), H = (t1 - t0) * P;
   const hrs = []; for (let m = t0; m <= t1; m += 60) hrs.push(`<span class="dah" style="top:${(m - t0) * P}px"><i>${m / 60} h</i></span>`);
   const pos = (a, b) => `top:${(tMin(a) - t0) * P}px;height:${Math.max(22, (tMin(b) - tMin(a)) * P - 3)}px`;
   const blk = x => { const c = cls(x.cid), key = d + '|' + x.id, ct = DB.content[key], cur = key === ses.key, rdy = !!(ct && ct.ready), ch = ct && ct.ch != null && !x.vdc ? 'Ch. ' + ct.ch : x.vdc ? 'Vie de classe' : '';

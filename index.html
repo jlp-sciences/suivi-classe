@@ -1217,7 +1217,7 @@ button.wpill{cursor:pointer}
 .blk.xtra.autre{background:repeating-linear-gradient(135deg,var(--surface-2) 0 8px,var(--surface) 8px 16px);border-color:var(--line-2)}
 .blk.xtra.past{opacity:.7}
 .slot.xcard{border-style:dashed}
-.tt-col[data-act="tt-add"]{cursor:copy}
+.tt-col[data-act="tt-add"]{cursor:default}
 .wpill.rcdp{gap:6px}
 .gchip[data-cid="~"][aria-pressed="true"]{background:var(--grad);color:var(--on-acc);border-color:transparent}
 #xm{display:flex;flex-direction:column;gap:12px}
@@ -1225,6 +1225,30 @@ button.wpill{cursor:pointer}
 .rcdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:50vh;overflow:auto}
 .rcdl li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .rcdl small{display:block;color:var(--muted);font-size:12px}.rcdl .rd{width:110px}.rcdl .rn{flex:1}.rcdl .rm{font-weight:600;white-space:nowrap}
+/* 3.24 : rangée de classes, flèches groupées, créneaux du jour à côté de la séance */
+.chrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chrow .gchip{min-height:40px;font-size:15px;padding:0 14px}
+@media (max-width:700px){.chrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}.chrow::-webkit-scrollbar{display:none}.chrow .gchip{flex:none}}
+.gpick{display:flex;flex-direction:column;align-items:stretch;gap:10px}.gseg{gap:8px}
+.navpair{display:inline-flex;gap:6px;flex:none}
+.hubwrap{display:flex;gap:16px;align-items:flex-start;justify-content:center;padding:0 0 0 16px}
+.hubwrap > .wrap{flex:1;min-width:0;margin:0}
+.drail{position:sticky;top:12px;display:flex;flex-direction:column;gap:6px;width:210px;flex:none;margin-top:16px}
+.drit{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 22%,var(--surface)),var(--surface));color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:inset 3px 0 0 var(--cc)}
+.drit.cur{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--cc),0 0 0 2px var(--acc);cursor:default}
+.drit .drt{font-size:13px;font-weight:700;color:var(--muted);width:56px;flex:none;white-space:nowrap}
+.drit .drc{display:flex;flex-direction:column;min-width:0;flex:1}.drit .drc b{font-size:15px;white-space:nowrap}.drit .drc small{color:var(--muted);font-size:12px;font-weight:500}
+.drit .drd{width:9px;height:9px;border-radius:50%;background:var(--neg);flex:none}.drit .drd.ok{background:var(--pos)}
+@media (max-width:900px){
+  .hubwrap{flex-direction:column;align-items:stretch;padding:0}
+  .drail{position:static;flex-direction:row;width:auto;overflow-x:auto;scrollbar-width:none;margin:12px 0 0;padding:0 16px 2px;gap:8px}
+  .drail::-webkit-scrollbar{display:none}.drail .lbl{display:none}
+  .drit{flex:none;padding:6px 10px}.drit .drt{width:auto}
+}
+.cpl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
+.cpl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.cpk{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;cursor:pointer}.cpk input{width:20px;height:20px;accent-color:var(--acc)}
+.cpl select{width:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -1259,8 +1283,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '3.23', d: '2026-11-27'};
-const SW_CACHE = 'suivi-classe-v39'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '3.24', d: '2026-11-28'};
+const SW_CACHE = 'suivi-classe-v40'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1666,9 +1690,8 @@ function viewToday() {
   else body += '<ol class="slots">' + slots.map(s => ({t: s.start, h: slotCard(d, s, FM)})).concat(councilsOn(d).map(k => ({t: k.s, h: consCard(k)})), extrasOn(d).map(e => ({t: e.start, h: xCard(e)}))).sort((a, b) => a.t.localeCompare(b.t)).map(x => x.h).join('') + '</ol><p class="small muted" style="margin:4px 0 0">Appui long sur un créneau : le marquer comme annulé.</p>';
   return `${tabBar('edt')}
   <header class="bar">
-    <button class="btn icon-btn" data-act="day" data-n="-1" aria-label="Jour précédent">${ICON.back}</button>
+    <span class="navpair"><button class="btn icon-btn" data-act="day" data-n="-1" aria-label="Jour précédent">${ICON.back}</button><button class="btn icon-btn" data-act="day" data-n="1" aria-label="Jour suivant">${ICON.next}</button></span>
     <div class="ttl"><h1>${fmtLong(d)}</h1><div class="sub">${d === t ? "Aujourd'hui" : d === focusDay() ? 'Prochain jour de cours' : `<button class="btn ghost" style="min-height:28px;padding:0;color:var(--acc)" data-act="day" data-n="0">${focusDay() === t ? "Revenir à aujourd'hui" : 'Revenir au prochain jour de cours'}</button>`}</div></div>
-    <button class="btn icon-btn" data-act="day" data-n="1" aria-label="Jour suivant">${ICON.next}</button>
     <span class="chip dark" style="font-size:14px;padding:5px 12px">Semaine ${wt}</span>
     <span class="grow"></span>
     ${modeSeg('day')}
@@ -1883,9 +1906,8 @@ function viewWeek() {
     </div></div>`;
   return `${tabBar('edt')}
   <header class="bar wkbar">
-    <button class="btn icon-btn" data-act="week" data-n="-7" aria-label="Semaine précédente">${ICON.back}</button>
+    <span class="navpair"><button class="btn icon-btn" data-act="week" data-n="-7" aria-label="Semaine précédente">${ICON.back}</button><button class="btn icon-btn" data-act="week" data-n="7" aria-label="Semaine suivante">${ICON.next}</button></span>
     <h1 class="wkt">${title} <span class="wks">Sem. ${wt}</span></h1>
-    <button class="btn icon-btn" data-act="week" data-n="7" aria-label="Semaine suivante">${ICON.next}</button>
     ${isCur ? '' : '<button class="btn ghost" data-act="week" data-n="0">Cette semaine</button>'}
     <span class="wpills">${pills}</span>
     <span class="grow"></span>
@@ -1940,7 +1962,7 @@ function rcdModal() {
 }
 const rcdText = () => { const l = rcdList(); return `Remplacements (RCD) · ${plural(l.length, 'remplacement')} · ${hmin(rcdTotal(l))}\n` + l.map(r => `${fmtShort(r.date)}\t${fmtT(r.start)} – ${fmtT(r.end)}\t${r.name}${r.who ? '\tremplace ' + r.who : ''}\t${hmin(tMin(r.end) - tMin(r.start))}`).join('\n'); };
 /* fenêtre d'ajout / de modification */
-let XM = null;
+let XM = null, TT_TAP = null;
 const pad2 = n => String(n).padStart(2, '0');
 const minT = m => pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60);
 function xModal(o) {
@@ -3398,7 +3420,7 @@ async function runSelfTests() {
         delete DB.settings.look; applyLook(); eq([r.dataset.theme, r.dataset.pal, r.dataset.flat], [undefined, undefined, undefined], 'apparence : retour par défaut');
         ok(html(setLook()).querySelectorAll('.lpal').length === 6, 'apparence : six palettes proposées');
         if (keep) DB.settings.look = keep; applyLook(); }
-      { const c0 = DB.classes[0]; if (c0) { const b = html(cpickBtn(c0, 'prog-c')).querySelector('.cpick'); eq([b.dataset.act, b.dataset.pact], ['cpick-open', 'prog-c'], 'sélecteur de classe : carte commune (Suivi, Salles, Progression)'); }
+      { const c0 = DB.classes[0]; if (c0) { const r = html(classChips(DB.classes, c0.id, 'prog-c')); eq([r.querySelectorAll('.gchip').length, r.querySelectorAll('[aria-pressed="true"]').length], [DB.classes.length, 1], 'sélecteur de classe : toutes les classes visibles, une choisie'); }
         ok(CPICK['sal-c']().list.every(c => groupsOf(c.id).length), 'Salles : seules les classes à groupes sont proposées'); salNowGroup(); }
       { let d = addDays(todayStr(), 1); while (holidayOn(d) || [0, 6].includes(parseD(d).getDay())) d = addDays(d, 1);
         const c0 = DB.classes[0], n0 = DB.slots.length;
@@ -3415,6 +3437,16 @@ async function runSelfTests() {
         ok(DB.slots.length === n0 + 1, 'créneau ponctuel : fin avant le début refusée');
         xmEditSlot(sl.id); XM.del = true; xmDel(); ok(!DB.slots.some(x => x.id === sl.id), 'créneau ponctuel : suppression');
         eq(ccol({color: '#6E8B2E'}), '#84A83A', 'couleurs de classe accordées à l\'affichage'); closeModal(); }
+      { const c0 = DB.classes.find(c => groupsOf(c.id).length && classSessions(c.id).some(x => x.group !== 'all'));
+        if (c0) { const ss = classSessions(c0.id).filter(x => !x.cancelled && !x.extra), g1 = ss.find(x => x.group === groupsOf(c0.id)[0] && x.date >= todayStr());
+          if (g1) { DB.content[g1.key] = {ch: 3, items: [{id: 'i1', type: 'tp', label: 'TP 3', st: 'done', rep: '2026-01-01'}], hw: [{id: 'h1', kind: 'autre', text: 'exos', due: '2030-01-01', dueKey: 'x', ln: 'L'}], note: 'n', ready: true};
+            const tg = copyTargets(g1, c0.id), o = tg.find(x => x.c.id === c0.id && x.g !== g1.group);
+            ok(!!o && o.list.every(y => y.date >= g1.date), 'copie : l\'autre groupe de la même classe est proposé, séances suivantes');
+            if (o && o.list[0]) { const to = (o.def || o.list[0]).key; copyContent(g1.key, to); const r = DB.content[to];
+              eq([r.ch, r.items[0].label, r.items[0].st, 'rep' in r.items[0], r.hw[0].text, 'due' in r.hw[0], 'ln' in r.hw[0], r.note, !!r.ready], [3, 'TP 3', 'prev', false, 'exos', false, false, 'n', false], 'copie : chapitre, activités, travail (date recalée), commentaire ; ni « prête » ni coches'); } } } }
+      { const l = [{key: 'a'}, {key: 'b'}, {key: 'c'}, {key: 'd'}, {key: 'e'}];
+        const win = (sel, w, today) => { const si = l.findIndex(x => x.key === (sel || today)); let i = l.findIndex(x => x.key === (w || today)); if (i < 0) i = si; if (si < i - 1) i = si + 1; else if (si > i + 1) i = si - 1; return l[i].key; };
+        eq([win('d', null, 'c'), win('e', 'c', 'c'), win('a', 'c', 'c')], ['c', 'd', 'b'], 'bandeau : la séance du jour reste au milieu, la fenêtre ne glisse qu\'en sortant des trois cartes'); }
       eq([cmpVer('3.10', '3.9'), cmpVer('3.14', '3.14'), cmpVer('3.9', '3.14') < 0, cmpVer('4.0', '3.99') > 0], [1, 0, true, true], 'comparaison de versions (3.10 > 3.9)');
       DB.kw = {}; y0.sex = '';
       DB.bul = {};
@@ -4350,7 +4382,7 @@ function viewSalles() {
   if (room) {
     const sg = groups.find(x => x.k === V.sg);
     const gs = sg ? groups.filter(x => x.c.id === sg.c.id) : [];
-    const chips = sg ? `<div class="gpick">${cpickBtn(sg.c, 'sal-c', ` · ${esc(sg.g)}`, `${esc(subjOf(sg.c))} · ${plural(studentsOf(sg.c.id, sg.g).length, 'élève')}`)}${gs.length > 1 ? `<div class="seg" role="group" aria-label="Groupe">${gs.map(x => `<button type="button" data-act="sel-sg" data-k="${x.k}" aria-pressed="${x.k === V.sg}">${esc(x.g)}</button>`).join('')}</div>` : ''}</div>` : '';
+    const chips = sg ? `<div class="gpick">${classChips(DB.classes.filter(c => groupsOf(c.id).length), sg.c.id, 'sal-c')}${gs.length > 1 ? `<div class="row gseg"><span class="lbl" style="margin:0">Groupe</span><div class="seg" role="group" aria-label="Groupe">${gs.map(x => `<button type="button" data-act="sel-sg" data-k="${x.k}" aria-pressed="${x.k === V.sg}">${esc(x.g)}</button>`).join('')}</div></div>` : ''}</div>` : '';
     let plan = '', ban = '', info = '';
     if (sg) {
       const pl = getPlace(sg.c.id, sg.g, room, false);
@@ -4425,6 +4457,8 @@ const CPICK = {
   'sal-c': () => ({cur: (V.sg || '').split('|')[0], list: DB.classes.filter(c => groupsOf(c.id).length)}),
   'prog-c': () => ({cur: V.pcid, list: DB.classes}),
 };
+/* rangée de toutes les classes, sélection directe (classe choisie en couleur pleine ; une ligne qui défile sur téléphone) */
+const classChips = (list, cur, act) => `<div class="chrow" role="group" aria-label="Classe">${list.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr', {numeric: true})).map(x => `<button type="button" class="gchip" style="--cc:${ccol(x)}" data-act="${act}" data-cid="${x.id}" aria-pressed="${x.id === cur}">${dot(x)}${esc(x.name)}</button>`).join('')}</div>`;
 const cpickBtn = (c, act, extra, sub) => `<button type="button" class="cpick" data-act="cpick-open" data-pact="${act}" style="--cc:${ccol(c)}" aria-haspopup="dialog" aria-label="Classe ${esc(c.name)} : changer de classe"><span class="cpi" aria-hidden="true">${ICON.group}</span><span class="cpt"><b>${esc(c.name)}${extra || ''}</b><small>${sub || `${esc(subjOf(c))} · ${plural(studentsOf(c.id).length, 'élève')}`}</small></span><span class="cpch" aria-hidden="true">▾</span></button>`;
 function classPicker(act) {
   act = CPICK[act] ? act : 'sui-c';
@@ -4488,7 +4522,7 @@ function viewSuivi() {
       <span class="bdg">${r.look ? '<span class="chip dark">👁 à regarder</span>' : ''}${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}</span></button>`).join('');
   return `${tabBar('suivi')}
   <main class="main"><div class="wrap" style="max-width:1300px">
-    ${cpickBtn(c, 'sui-c')}
+    ${classChips(DB.classes, c.id, 'sui-c')}
     <div class="pseg" style="--n:${periods.length}">${seg('sui-p', periods.map((p, i) => [i, esc(shortPer(p.n))]), V.sp)}</div>
     <div class="row sflt"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-act="sui-v" data-v="list" aria-pressed="${sv === 'list'}">Liste</button><button type="button" data-act="sui-v" data-v="grid" aria-pressed="${sv === 'grid'}">Grille</button></div>
       <button class="gchip" data-act="sui-f" data-v="surv" aria-pressed="${V.sf === 'surv'}"><span class="chip neg">${nS}</span> à surveiller</button>
@@ -5037,7 +5071,7 @@ function viewProg() {
   const segs = [...opts.map(g => [g, g === 'all' ? 'Classe entière' : g]), ['tout', 'Toutes les séances']];
   return `${tabBar('prog')}
   <main class="main"><div class="wrap" style="max-width:1300px">
-    <div class="row">${cpickBtn(c, 'prog-c')}</div>
+    ${classChips(DB.classes, c.id, 'prog-c')}
     <div class="row"><div class="seg" role="group" aria-label="Séances">${segs.map(([v, l]) => `<button type="button" data-act="prog-g" data-v="${v}" aria-pressed="${V.pg === v}">${l}</button>`).join('')}</div>
       <span class="small muted">En cours : <strong style="color:var(--ink)">${lastCh ? esc(chapterLabel(lvl, DB.content[lastCh.key].ch)) : '—'}</strong></span>
       <span class="grow" style="flex:1"></span>
@@ -5234,7 +5268,8 @@ function hubContent(list, s, ses) {
     return `<li><span class="hhwt">${esc(hwText(h))}</span><span class="small muted">${esc(cap(hwDueLabel(h, s, ses.cid, s.group)))}${cp ? ' · aussi au ' + esc(cp.ses.group) : ''}</span></li>`; }).join('')}</ul>` : '';
   return `<section class="card hmain ${cur ? 'is-cur' : ''}">
     <div class="hhead"><div class="hhd"><span class="hrel">${hubRel(list, s, ses)}${s.group !== 'all' ? ' · ' + s.group : ''}</span><strong>${cap(fmtDay(s.date))}</strong><span class="small muted">${esc(s.label || '')}</span></div>
-      <span class="grow"></span>${apprChip(s.key)}${cur ? '' : `<button class="btn" data-act="pg-step" data-key="${ses.key}">Revenir à cette séance</button>`}
+      <span class="grow"></span>${apprChip(s.key)}${cur ? '' : `<button class="btn" data-act="pg-step" data-key="${ses.key}" data-home="1">Revenir à cette séance</button>`}
+      ${ct && !ctEmpty(ct) && copyTargets(s, ses.cid).length ? `<button class="btn icon-btn" data-act="cp-open" data-key="${s.key}" aria-label="Copier ce contenu vers une autre séance" title="Copier vers…">${ICON_COPY}</button>` : ''}
       <button class="btn ${cur ? 'primary' : ''} icon-btn" data-act="pg-edit" data-key="${s.key}" aria-label="Modifier cette séance" title="Modifier">${ICON.edit}</button></div>
     <h2 class="hch">${ct && ct.ch != null ? esc(chapterLabel(lvl, ct.ch)) : '<span class="muted">Chapitre non renseigné</span>'}</h2>
     ${items}
@@ -5273,17 +5308,68 @@ function viewHub() {
   const rdy = !!(DB.content[ses.key] && DB.content[ses.key].ready);
   const list = hubList(ses);
   let shown = V.pgSel && list.find(x => x.key === V.pgSel) ? V.pgSel : ses.key;
-  const i = list.findIndex(x => x.key === shown), s = list[i];
+  const si = list.findIndex(x => x.key === shown), s = list[si];
+  /* fenêtre de trois cartes : centrée sur la séance du jour ; ne glisse que si la séance affichée en sort (flèches) */
+  let i = list.findIndex(x => x.key === (V.pgWin || ses.key)); if (i < 0) i = si;
+  if (si < i - 1) i = si + 1; else if (si > i + 1) i = si - 1;
+  V.pgWin = list[i] ? list[i].key : null;
   return `${sesHeader(ses, `<button class="btn readybtn" data-act="ready-toggle" aria-pressed="${rdy}">${rdy ? '<i class="pdot pg">✓</i>Séance prête' : '<i class="pdot pr">!</i>Marquer comme prête'}</button>${cdtBtn(ses)}`)}
-  <main class="main"><div class="wrap hub2">
+  <main class="main"><div class="hubwrap">${dayRail(ses)}<div class="wrap hub2">
     <nav class="hstrip" aria-label="Séances">
-      <button class="btn icon-btn hnav" data-act="pg-step" data-key="${list[i - 1] ? list[i - 1].key : ''}" ${list[i - 1] ? '' : 'disabled'} aria-label="Séance précédente">${ICON.back}</button>
-      ${hubCard(list, list[i - 1], ses, shown)}${hubCard(list, s, ses, shown)}${hubCard(list, list[i + 1], ses, shown)}
-      <button class="btn icon-btn hnav" data-act="pg-step" data-key="${list[i + 1] ? list[i + 1].key : ''}" ${list[i + 1] ? '' : 'disabled'} aria-label="Séance suivante">${ICON.next}</button>
+      <button class="btn icon-btn hnav" data-act="pg-step" data-key="${list[si - 1] ? list[si - 1].key : ''}" ${list[si - 1] ? '' : 'disabled'} aria-label="Séance précédente">${ICON.back}</button>
+      ${hubCard(list, list[i - 1], ses, shown)}${hubCard(list, list[i], ses, shown)}${hubCard(list, list[i + 1], ses, shown)}
+      <button class="btn icon-btn hnav" data-act="pg-step" data-key="${list[si + 1] ? list[si + 1].key : ''}" ${list[si + 1] ? '' : 'disabled'} aria-label="Séance suivante">${ICON.next}</button>
     </nav>
     ${hubContent(list, s, ses)}
     ${hubChecks(ses, ck)}
-  </div></main>`;
+  </div></div></main>`;
+}
+/* créneaux du jour de la séance : colonne à côté (PC, tablette) ou rangée qui défile (téléphone) ; un toucher ouvre la séance */
+/* ---------- copier le contenu d'une séance : autre groupe de la même classe, ou classe du même niveau ---------- */
+const ICON_COPY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>';
+function copyTargets(src, cid) {
+  const c = cls(cid), lvl = levelOf(c), out = [];
+  DB.classes.filter(x => x.id === cid || (lvl && levelOf(x) === lvl)).sort((a, b) => (a.id === cid ? -1 : b.id === cid ? 1 : a.name.localeCompare(b.name, 'fr', {numeric: true}))).forEach(x => {
+    const all = classSessions(x.id).filter(y => !y.cancelled && !y.extra && y.key !== src.key && (y.date > src.date || (y.date === src.date && y.start > src.start)));
+    [...new Set(all.map(y => y.group))].sort().forEach(g => {
+      if (x.id === cid && g === src.group) return;
+      const l = all.filter(y => y.group === g).slice(0, 12); if (!l.length) return;
+      const def = l.find(y => { const ct = DB.content[y.key]; return !ct || ctEmpty(ct); }) || null;
+      out.push({c: x, g, list: l, def});
+    });
+  });
+  return out;
+}
+let CP = null;
+function copyModal(key) {
+  const cid = V.ses.cid, src = classSessions(cid).find(x => x.key === key); if (!src) return;
+  const t = copyTargets(src, cid); CP = {src, cid, t};
+  const has = y => { const ct = DB.content[y.key]; return ct && !ctEmpty(ct); };
+  openModal(`<h2>Copier le contenu</h2>
+    <p class="small muted" style="margin:0 0 8px">De ${esc(cls(cid).name)}${src.group !== 'all' ? ' · ' + esc(src.group) : ''}, ${esc(dayShort(src.date))}, vers :</p>
+    <ul class="cpl">${t.map((x, i) => `<li><label class="cpk"><input type="checkbox" id="cp-on-${i}" ${x.def ? 'checked' : ''}>${dot(x.c)}<b>${esc(x.c.name)}${x.g !== 'all' ? ' · ' + esc(x.g) : ''}</b></label>
+      <select id="cp-s-${i}" aria-label="Séance de destination">${x.list.map(y => `<option value="${y.key}" ${y.key === (x.def || x.list[0]).key ? 'selected' : ''}>${esc(cap(dayShort(y.date)))} · ${fmtT(y.start)}${has(y) ? ' · a déjà du contenu (remplacé)' : ''}</option>`).join('')}</select></li>`).join('')}</ul>
+    <p class="small muted">Sont copiés : le chapitre, les activités, le travail donné (à rendre pour la séance suivante de chaque classe) et le commentaire. « Séance prête » et ce qui a été coché ne sont pas copiés.</p>
+    <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="cp-go">Copier</button></div>`);
+}
+function copyContent(fromKey, toKey) {
+  const sc = DB.content[fromKey]; if (!sc) return;
+  DB.content[toKey] = {ch: sc.ch, items: (sc.items || []).map(it => { const n = {...it, id: uid(), st: 'prev'}; delete n.rep; return n; }),
+    hw: (sc.hw || []).map(h => { const n = {...h, id: uid()}; delete n.due; delete n.dueKey; delete n.ln; return n; }), note: sc.note || ''};
+}
+function copyGo() {
+  if (!CP) return; let n = 0;
+  CP.t.forEach((x, i) => { const on = $('#cp-on-' + i), sel = $('#cp-s-' + i); if (on && on.checked && sel && sel.value) { copyContent(CP.src.key, sel.value); n++; } });
+  if (!n) { toast('Cochez au moins une séance'); return; }
+  CP = null; SESS_CACHE = {}; save(); closeModal(); renderKeep(); toast(n > 1 ? `Contenu copié dans ${n} séances` : 'Contenu copié');
+}
+function dayRail(ses) {
+  const d = ses.date, sl = slotsOn(d).filter(x => !DB.cancelled[d + '|' + x.id]);
+  if (sl.length < 2) return '';
+  const it = x => { const c = cls(x.cid), key = d + '|' + x.id, ct = DB.content[key], cur = key === ses.key, rdy = !!(ct && ct.ready), ch = ct && ct.ch != null && !x.vdc ? 'Ch. ' + ct.ch : x.vdc ? 'Vie de classe' : '';
+    return `<button type="button" class="drit ${cur ? 'cur' : ''}" style="--cc:${ccol(c)}" ${cur ? 'aria-current="true"' : `data-act="day-ses" data-slot="${x.id}" data-date="${d}"`}>
+      <span class="drt">${fmtT(x.start)}</span><span class="drc"><b>${esc(c.name)}${x.group !== 'all' ? ' <small>' + esc(x.group) + '</small>' : ''}</b>${ch ? `<small>${esc(ch)}</small>` : ''}</span>${x.vdc ? '' : `<i class="drd ${rdy ? 'ok' : ''}" title="${rdy ? 'Séance prête' : 'À préparer'}"></i>`}</button>`; };
+  return `<nav class="drail" aria-label="Créneaux du ${esc(fmtDay(d))}"><div class="lbl">${d === todayStr() ? "Aujourd'hui" : esc(cap(fmtDay(d)))}</div>${sl.map(it).join('')}</nav>`;
 }
 /* onglet Devoirs : un toucher = non fait, un 2e toucher = annuler, appui long = incomplet / bâclé */
 function viewDevoirs() {
@@ -5420,7 +5506,13 @@ const ACT = {
   tab: el => { V.tab = el.dataset.tab; render(); if (V.tab === 'sauvegarde') showPersist(); },
   'open-slot': el => { const s = DB.slots.find(x => x.id === el.dataset.slot); closeModal(); if (s) openSession(sesFromSlot(el.dataset.date || V.date, s)); },
   other: () => xModal(),
-  'tt-add': (el, e) => { if (!e || e.target !== el && !e.target.classList.contains('tt-past')) return; const y = e.clientY - el.getBoundingClientRect().top, m = Math.round((+el.dataset.t0 + y / +el.dataset.ppm) / 15) * 15; xModal({date: el.dataset.d, start: minT(Math.max(0, m))}); },
+  'tt-add': (el, e) => {
+    if (!e || e.target !== el && !e.target.classList.contains('tt-past')) return;
+    /* double-clic (ou double toucher) sur une plage vide : ajouter un créneau ponctuel à cette heure */
+    const now = Date.now(), p = TT_TAP; TT_TAP = {t: now, x: e.clientX, y: e.clientY, d: el.dataset.d};
+    if (!p || now - p.t > 400 || p.d !== el.dataset.d || Math.abs(p.x - e.clientX) > 30 || Math.abs(p.y - e.clientY) > 30) return;
+    TT_TAP = null;
+    const y = e.clientY - el.getBoundingClientRect().top, m = Math.round((+el.dataset.t0 + y / +el.dataset.ppm) / 15) * 15; xModal({date: el.dataset.d, start: minT(Math.max(0, m))}); },
   'x-open': el => { closeModal(); xmEditExtra(el.dataset.id); },
   'xm-slot': el => { closeModal(); xmEditSlot(el.dataset.slot); },
   'xm-kind': el => { xmRead(); XM.kind = el.dataset.k; XM.del = false; if (XM.kind === 'sup' && XM.cid === '~') XM.cid = ''; xmPaint(); },
@@ -5892,7 +5984,10 @@ const ACT = {
   'room-in': el => { const ses = V.ses, rid = el.dataset.rid; DB.sesRoom[ses.key] = rid; DB.lastRoom[ses.cid + '|' + ses.group] = rid; save(); V.ses = {...ses, room: rid}; V.edit = false; V.selSid = null; V.hideFlags = false; render(); },
   appr: el => { const k = V.ses.key, v = el.dataset.v; if (DB.appr[k] === v) delete DB.appr[k]; else DB.appr[k] = v; save(); renderKeep(); },
   'pg-sel': el => { V.pgSel = V.pgSel === el.dataset.key ? null : el.dataset.key; renderKeep(); if (V.pgSel) $('.pgdetail')?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); },
-  'pg-step': el => { if (el.dataset.key) { V.pgSel = el.dataset.key; renderKeep(); } },
+  'cp-open': el => copyModal(el.dataset.key),
+  'cp-go': () => copyGo(),
+  'day-ses': el => { const sl = DB.slots.find(x => x.id === el.dataset.slot); if (!sl) return; const ses = sesFromSlot(el.dataset.date, sl), r = ses.group !== 'all' ? DB.sesRoom[ses.key] : null; V = {name: 'grid', ses: {...ses, room: r && r !== 'none' && roomById(r) ? r : null}, stab: 'contenu'}; closeLayer(); render(); $('.main')?.scrollTo(0, 0); },
+  'pg-step': el => { if (el.dataset.key) { V.pgSel = el.dataset.key; if (el.dataset.home) V.pgWin = null; renderKeep(); } },
   selftest: () => { selfTestModal(); },
   'bul-open': el => { const c = cls(el.dataset.cid), periods = periodsFor(c); let p = V.sp != null ? V.sp : currentPeriodIndex(periods); if (p >= periods.length - 1) p = Math.max(0, currentPeriodIndex(periods)); go({name: 'bul', cid: c.id, p}); },
   'bul-export': async () => { const c = cls(V.cid), per = periodsFor(c)[V.p], txt = bulExportText(c, per);

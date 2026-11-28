@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 3.24 — 28 novembre 2026
+- Copier le contenu d'une séance (bouton « Copier vers… » dans l'onglet Contenu) vers l'autre groupe de la même classe ou une classe du même niveau ; la prochaine séance sans contenu est proposée ; le travail donné est à rendre pour la séance suivante de chaque classe.
+- Onglet Contenu : les créneaux du jour sur le côté (PC, tablette) ou en rangée qui défile (téléphone), pour passer d'une séance à l'autre.
+- Bandeau précédente / aujourd'hui / suivante : la séance du jour reste au milieu ; les flèches vont plus loin.
+- Emploi du temps : double-clic (ou double toucher) sur une plage vide pour ajouter un créneau ponctuel ; flèches précédent / suivant groupées, elles ne bougent plus avec le titre.
+- Suivi, Progression, Salles : toutes les classes visibles, choix direct (une ligne qui défile sur téléphone).
+
 ## 3.23 — 27 novembre 2026
 - Créneaux ponctuels (bouton « + » de l'emploi du temps, ou toucher une plage vide de la semaine) : RCD, séance supplémentaire ou autre (réunion, sortie…), avec date, heures, salle et note. Avec une de vos classes, c'est une vraie séance (contenu, observations, bilan) ; avec la classe d'un collègue, un simple créneau. Étiquette « RCD » / « SUPP. » dans l'emploi du temps ; appui long pour modifier ou supprimer.
 - Compteur des RCD de l'année dans la barre de la semaine (nombre, durée totale, liste copiable).

@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 4.3 — 29 novembre 2026
+- Plan projeté : chaque prénom s'affiche aussi grand que sa place le permet (taille ajustée automatiquement, y compris pendant le tirage au sort et quand la fenêtre change de taille).
+
 ## 4.2 — 29 novembre 2026
 - Plan de classe : case « Simuler » à côté de « Projeter ». Cochée, le plan est projeté caché, avec un bouton « Tirage au sort » (touche T sur ordinateur), puis une animation de tirage au sort aboutit exactement au placement préparé. Trois animations différentes (tout d'un coup, îlot par îlot, élève par élève), tirées au hasard, de même durée (8 s). Le plan n'est pas modifié.
 

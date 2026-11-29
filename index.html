@@ -323,7 +323,9 @@ button.pgblk.cur.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,trans
 .proj .room{--surface:#FFFFFF;--surface-2:#F3F1EC;--line:#DDD9D1;--line-2:#A9A499;--ink:#1B1E23;--ink-2:#3F444C;--muted:#8A8F96}
 .proj .seat{justify-content:center;background:#F3F1EC;border-color:#DDD9D1}
 .proj .seat.empty{background:transparent}
-.proj .seat .sn{font-size:clamp(11px,1.45vw,21px)}
+.proj .seat .sn{font-size:clamp(11px,1.45vw,21px);overflow:visible;text-overflow:clip;line-height:1.05;font-weight:700}
+.proj .seat .st{width:100%;align-items:center;padding:0}
+.proj .seat .sn.two{white-space:normal;text-align:center;line-height:1.02}
 .proj .uh{font-size:clamp(10px,1.1vw,15px)}
 .proj .board{font-size:clamp(10px,1.1vw,15px)}
 /* Semaine */
@@ -1307,7 +1309,7 @@ button.wpill{cursor:pointer}
 .simchk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap}.simchk input{width:18px;height:18px;accent-color:var(--acc)}
 .proj-sim{align-self:center;display:inline-flex;gap:8px;background:#F1F2F8;border-color:#DCDDE9;color:#1A1B2E}
 .proj.simready .ss .seat:not(.empty) .sn{color:transparent;position:relative}
-.proj.simready .ss .seat:not(.empty) .sn::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8F96;font-weight:800}
+.proj.simready .ss .seat:not(.empty) .sn::after{content:"?";font-size:min(1em,40px);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8F96;font-weight:800}
 .proj .ss .seat.simspin .sn,.proj .ss.simspin .sn{color:#5D6078}
 .proj .ss.simspin .seat{filter:saturate(.6)}
 .proj .ss.simpop .seat{animation:simpop .7s ease-out}
@@ -1347,8 +1349,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.2', d: '2026-11-29'};
-const SW_CACHE = 'suivi-classe-v44'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.3', d: '2026-11-29'};
+const SW_CACHE = 'suivi-classe-v45'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1634,7 +1636,7 @@ function render() {
   if (V.name === 'today') app.innerHTML = V.tab === 'prog' ? viewProg() : V.tab === 'suivi' ? viewSuivi() : V.tab === 'salles' ? viewSalles() : (isNarrow() || V.mode === 'day') ? viewToday() : viewWeek();
   else if (V.name === 'grid') app.innerHTML = viewSession();
   else if (V.name === 'plan') app.innerHTML = viewPlan();
-  else if (V.name === 'proj') app.innerHTML = viewProj();
+  else if (V.name === 'proj') { app.innerHTML = viewProj(); requestAnimationFrame(fitNames); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (V.name === 'proj') fitNames(); }); }
   else if (V.name === 'hwproj') app.innerHTML = viewHwProj();
   else if (V.name === 'roomedit') app.innerHTML = viewRoomEdit();
   else if (V.name === 'fiche') app.innerHTML = viewFiche();
@@ -6458,8 +6460,9 @@ function simDraw() {
   if (SIMT || V.name !== 'proj' || !V.simMode) return;
   const root = $('.proj'), seats = [...document.querySelectorAll('.proj .ss')].filter(x => x.querySelector('.sn'));
   if (!root || !seats.length) { toast('Aucun élève placé dans ce plan'); return; }
-  const fin = seats.map(x => x.querySelector('.sn').textContent), pool = fin.slice(), rnd = () => pool[Math.floor(Math.random() * pool.length)];
-  const set = (x, t) => { x.querySelector('.sn').textContent = t; };
+  const fin = seats.map(x => { const n = x.querySelector('.sn'); return n.dataset.t || n.textContent; }), pool = fin.slice(), rnd = () => pool[Math.floor(Math.random() * pool.length)];
+  FIT_CV.font = FIT_FONT || FIT_CV.font;
+  const set = (x, t) => { fitOne(x.querySelector('.sn'), t); };
   const lock = (x, i) => { set(x, fin[i]); x.classList.remove('simspin'); x.classList.add('simpop'); };
   root.classList.remove('simready'); root.classList.add('simrun'); V.sim = 'run';
   const btn = $('.proj-sim'); if (btn) btn.disabled = true;
@@ -6485,6 +6488,26 @@ function simDraw() {
   };
   SIMT = requestAnimationFrame(step);
 }
+/* plan projeté : chaque prénom prend la plus grande taille qui tient dans sa place */
+const FIT_CV = document.createElement('canvas').getContext('2d');
+let FIT_FONT = '';
+function fitOne(el, txt) {
+  const seat = el.closest('.seat'); if (!seat) return;
+  const t = txt != null ? txt : (el.dataset.t || el.textContent || ''); el.dataset.t = t;
+  const W = seat.clientWidth * 0.9, SH = seat.clientHeight; if (!W || !SH) return;
+  /* une ligne, ou deux (prénom / initiale) si la place est étroite et haute : on garde la plus grande taille */
+  const m = x => FIT_CV.measureText(x || ' ').width || 1, sp = t.lastIndexOf(' ');
+  const f1 = Math.min(SH * 0.62, W * 100 / m(t));
+  const two = sp > 0 ? [t.slice(0, sp), t.slice(sp + 1)] : null, f2 = two ? Math.min(SH * 0.78 / 2.1, W * 100 / Math.max(m(two[0]), m(two[1]))) : 0;
+  if (two && f2 > f1 * 1.12) { el.innerHTML = esc(two[0]) + '<br>' + esc(two[1]); el.style.fontSize = Math.max(9, f2).toFixed(1) + 'px'; el.classList.add('two'); }
+  else { el.textContent = t; el.style.fontSize = Math.max(9, f1).toFixed(1) + 'px'; el.classList.remove('two'); }
+}
+function fitNames() {
+  const els = document.querySelectorAll('.proj .ss .sn'); if (!els.length) return;
+  const cs = getComputedStyle(els[0]); FIT_FONT = `${cs.fontWeight} 100px ${cs.fontFamily}`; FIT_CV.font = FIT_FONT;
+  els.forEach(el => fitOne(el));
+}
+window.addEventListener('resize', () => { if (V.name === 'proj') fitNames(); });
 function openProj(cid, group, rid) { go({name:'proj', cid, group, rid}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 document.addEventListener('pointerdown', e => {
   const d = e.target.closest('[data-drag]'); if (!d || V.name !== 'roomedit') return;

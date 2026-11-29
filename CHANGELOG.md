@@ -2,6 +2,7 @@
 
 ## 3.26 — 29 novembre 2026
 - Vue agenda à côté de la séance : la journée entière (de 8 h à 18 h au moins, ou toute l'amplitude de l'emploi du temps), plus seulement les heures où il y a cours.
+- « Devoirs à l'écran » (dans chaque séance) : le travail à faire affiché en grand pour la classe, date en gros avec le jour, partie du classeur pour chaque consigne (Cours, activités et TP · Exercices · Fiches méthode · Évaluations, modifiable d'un toucher), documents distribués « à ranger », message à la classe, précision ou masquage par consigne, prochaine séance ou tout ce qui est à venir, taille du texte, copie pour École Directe.
 
 ## 3.25 — 29 novembre 2026
 - Onglet Contenu (PC, tablette) : la colonne des créneaux du jour devient une vue « agenda » (heures, créneaux à leur place et à leur durée, ligne de l'heure actuelle, créneaux ponctuels) ; un toucher ouvre la séance.

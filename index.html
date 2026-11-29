@@ -1266,6 +1266,38 @@ button.wpill{cursor:pointer}
 .dab .btag{font-size:9px;padding:1px 5px}
 .danow{position:absolute;left:-6px;right:0;height:2px;background:#E5484D;border-radius:2px;pointer-events:none}.danow::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#E5484D}
 @media (max-width:900px){.dagenda{display:none}.drail{display:flex}}
+/* 3.26 : devoirs affichés en classe */
+.hwpbtn{white-space:nowrap}
+@media (max-width:700px){.hwpbtn .hwpl{display:none}}
+.hwp{position:fixed;inset:0;z-index:50;overflow:auto;background:#FFFFFF;color:#1A1B2E;color-scheme:light;
+  --surface:#FFFFFF;--surface-2:#F1F2F8;--line:#DCDDE9;--line-2:#C5C7D8;--ink:#1A1B2E;--ink-2:#3D3F55;--muted:#5D6078;--acc:#4F46E5;--acc-soft:#ECEBFD;--acc-ink:#3730A3}
+.hwp-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid #E6E7F2}
+.hwp-bar .btn{background:#F1F2F8;border-color:#DCDDE9;color:#1A1B2E}.hwp-bar .btn[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.hwp-bar .seg button{color:#3D3F55}.hwp-bar .seg{background:#F1F2F8}
+.hwp-in{max-width:1300px;margin:0 auto;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:calc(22px*var(--z))}
+.hwp-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.hwp-h h1{font-family:var(--serif);font-size:calc(clamp(26px,3.6vw,48px)*var(--z));font-weight:600;display:flex;align-items:center;gap:12px}
+.hwp-h > span{font-size:calc(clamp(18px,2vw,28px)*var(--z));color:#5D6078;font-weight:600}
+.hwmsg{display:block;text-align:left;font:inherit;cursor:pointer;width:100%;padding:calc(14px*var(--z)) calc(20px*var(--z));border-radius:16px;background:#FFF6DB;border:2px solid #F0C64A;color:#5A3E00;font-size:calc(clamp(20px,2.2vw,32px)*var(--z));font-weight:600}
+.hwday{border-radius:22px;overflow:hidden;border:2px solid color-mix(in srgb,var(--cc) 45%,#fff)}
+.hwdate{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:calc(14px*var(--z)) calc(24px*var(--z));color:#fff;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 60%,#1A1B2E))}
+.hwdate .pl{font-size:calc(clamp(18px,2vw,28px)*var(--z));font-weight:600;opacity:.9}
+.hwdate .dt{font-size:calc(clamp(30px,4.4vw,64px)*var(--z));font-weight:500;line-height:1.1}.hwdate .wd{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.hwdate .ou{font-size:.6em;opacity:.85;margin:0 .2em}
+.hwdate .rel{margin-left:auto;font-size:calc(clamp(16px,1.8vw,26px)*var(--z));font-weight:700;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:999px}
+.hwl,.hwbox ul{list-style:none;margin:0;padding:0}
+.hwl li,.hwbox li{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:calc(14px*var(--z)) calc(24px*var(--z));border-top:1px solid #ECEDF5}
+.hwl li:first-child{border-top:0}
+.hwtxt{flex:1 1 380px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;background:none;border:0;padding:0;color:#1A1B2E;cursor:pointer;font-size:calc(clamp(22px,2.6vw,38px)*var(--z));font-weight:600;line-height:1.25}
+.hwbox .hwtxt{flex-direction:row;align-items:center;gap:12px;cursor:default;font-size:calc(clamp(18px,2vw,28px)*var(--z))}
+.hwtxt small{font-size:.62em;font-weight:500;color:#5D6078}
+.hwpart{display:inline-flex;align-items:center;gap:8px;font:inherit;cursor:pointer;border-radius:12px;padding:calc(6px*var(--z)) calc(12px*var(--z));font-size:calc(clamp(14px,1.5vw,22px)*var(--z));font-weight:500;border:2px solid var(--pc);color:var(--pi);background:color-mix(in srgb,var(--pc) 10%,#fff)}
+.hwpart b{font-weight:800}.hwpart > span:last-child{text-align:left}.hwpart .fi{flex:none}.hwpart .fi{width:1.1em;height:.85em;border-radius:2px 4px 3px 3px;background:var(--pc);position:relative}.hwpart .fi::before{content:"";position:absolute;left:0;top:-.18em;width:.5em;height:.25em;border-radius:2px 2px 0 0;background:var(--pc)}
+.hwpart.p-cours{--pc:#2563EB;--pi:#1E3A8A}.hwpart.p-exo{--pc:#0E8A68;--pi:#064E3B}.hwpart.p-meth{--pc:#7C3AED;--pi:#4C1D95}.hwpart.p-eval{--pc:#D9480F;--pi:#7C2D12}
+.hwpart.p-none{--pc:#C5C7D8;--pi:#5D6078;border-style:dashed;background:#fff}
+.hwbox{border-radius:18px;border:1.5px solid #DCDDE9;background:#F8F8FC}
+.hwbox h2{font-size:calc(clamp(16px,1.6vw,22px)*var(--z));text-transform:uppercase;letter-spacing:.06em;color:#5D6078;padding:calc(14px*var(--z)) calc(24px*var(--z)) 0}
+.hwhid{text-align:center}
 </style>
 </head>
 <body>
@@ -1588,6 +1620,7 @@ function render() {
   else if (V.name === 'grid') app.innerHTML = viewSession();
   else if (V.name === 'plan') app.innerHTML = viewPlan();
   else if (V.name === 'proj') app.innerHTML = viewProj();
+  else if (V.name === 'hwproj') app.innerHTML = viewHwProj();
   else if (V.name === 'roomedit') app.innerHTML = viewRoomEdit();
   else if (V.name === 'fiche') app.innerHTML = viewFiche();
   else if (V.name === 'bul') app.innerHTML = viewBul();
@@ -3461,6 +3494,13 @@ async function runSelfTests() {
             ok(!!o && o.list.every(y => y.date >= g1.date), 'copie : l\'autre groupe de la même classe est proposé, séances suivantes');
             if (o && o.list[0]) { const to = (o.def || o.list[0]).key; copyContent(g1.key, to); const r = DB.content[to];
               eq([r.ch, r.items[0].label, r.items[0].st, 'rep' in r.items[0], r.hw[0].text, 'due' in r.hw[0], 'ln' in r.hw[0], r.note, !!r.ready], [3, 'TP 3', 'prev', false, 'exos', false, false, 'n', false], 'copie : chapitre, activités, travail (date recalée), commentaire ; ni « prête » ni coches'); } } } }
+      { eq([hwPartDef({kind: 'manuel'}), hwPartDef({kind: 'cr'}), itPartDef({type: 'tp'}), itPartDef({type: 'eval'}), partOf({part: 'meth'}, 'exo'), partOf({part: 'none'}, 'exo')], ['exo', 'cours', 'cours', 'eval', 'meth', ''], 'devoirs à l\'écran : partie du classeur déduite du type, modifiable');
+        const c0 = DB.classes[0], ss = classSessions(c0.id).filter(x => !x.cancelled && x.date >= todayStr()), p0 = ss[0];
+        if (p0 && ss[1]) { DB.content[p0.key] = {items: [{type: 'act', label: 'Activité 3'}], hw: [{id: 'z1', kind: 'manuel', page: '45', nums: '3'}], pmsg: 'Calculatrice'};
+          const v0 = V; V = {name: 'hwproj', cid: c0.id, key: p0.key, all: false, rg: true, z: 1}; SESS_CACHE = {};
+          const D = hwProjData(); ok(D && D.groups.length === 1 && D.groups[0].items[0].h.id === 'z1' && D.groups[0].ds[0] > p0.date, 'devoirs à l\'écran : regroupés par date à rendre (prochaine séance)');
+          const tx = hwProjText(); ok(/Calculatrice/.test(tx) && /Manuel p\. 45 : ex\. 3 · partie Exercices/.test(tx) && /Activité 3 · partie Cours, activités et TP/.test(tx), 'devoirs à l\'écran : texte pour École Directe (message, consignes, parties)');
+          V = v0; } }
       { const l = [{key: 'a'}, {key: 'b'}, {key: 'c'}, {key: 'd'}, {key: 'e'}];
         const win = (sel, w, today) => { const si = l.findIndex(x => x.key === (sel || today)); let i = l.findIndex(x => x.key === (w || today)); if (i < 0) i = si; if (si < i - 1) i = si + 1; else if (si > i + 1) i = si - 1; return l[i].key; };
         eq([win('d', null, 'c'), win('e', 'c', 'c'), win('a', 'c', 'c')], ['c', 'd', 'b'], 'bandeau : la séance du jour reste au milieu, la fenêtre ne glisse qu\'en sortant des trois cartes'); }
@@ -5249,7 +5289,7 @@ function sesHeader(ses, actions) {
   return `<header class="bar">
     <button class="btn ghost" data-act="back">${ICON.back}Retour</button>
     <div class="ttl sesttl"><h1 class="row" style="gap:10px">${dot(c)}${esc(c.name)}${ses.group !== 'all' ? ' · ' + ses.group : ''}</h1><div class="sub">${esc(sub)}</div></div>
-    <span class="grow"></span>${actions || ''}
+    <span class="grow"></span><button class="btn hwpbtn" data-act="hwp-open" title="Afficher le travail à faire devant la classe">${ICON.proj}<span class="hwpl">Devoirs à l'écran</span></button>${actions || ''}
   </header>${sesTabs(ses)}`;
 }
 function cdtBtn(ses) { const on = !!DB.cdt[ses.key]; return `<button class="btn readybtn cdtbtn" data-act="cdt-toggle" data-key="${ses.key}" aria-pressed="${on}">${on ? '<i class="pdot pb">✓</i>Cahier de textes complété' : '<i class="pdot pbx">!</i>Cahier de textes à compléter'}</button>`; }
@@ -5728,6 +5768,17 @@ const ACT = {
   'room-edit': () => go({name:'roomedit', rid: V.rid, selItem: null}),
   'plan-open': () => { const [cid, g] = V.sg.split('|'); go({name:'plan', cid, group: g, rid: V.rid, selSid: null}); },
   'proj-open-s': () => { const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
+  'hwp-open': () => { const ses = V.ses; if (!ses) return; go({name: 'hwproj', cid: ses.cid, key: ses.key, all: false, rg: true, z: 1}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
+  'hwp-all': el => { V.all = el.dataset.v === '1'; render(); },
+  'hwp-rg': () => { V.rg = !V.rg; render(); },
+  'hwp-z': el => { V.z = Math.max(0.7, Math.min(1.6, Math.round(((V.z || 1) + 0.15 * +el.dataset.n) * 100) / 100)); render(); },
+  'hwp-part': el => { if (el.dataset.ref) hwPartCycle(el.dataset.ref); },
+  'hwp-edit': el => hwEditModal(el.dataset.ref),
+  'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); render(); },
+  'hwp-unhide': () => { const D = hwProjData(); D && D.groups.forEach(g => g.items.forEach(x => { delete x.h.ph; })); save(); render(); },
+  'hwp-msg': () => hwMsgModal(),
+  'hwp-msg-ok': el => { const v = el.dataset.clear ? '' : $('#hwp-m').value.trim(); if (v) { const ct = DB.content[V.key] || (DB.content[V.key] = {items: [], hw: []}); ct.pmsg = v; } else if (DB.content[V.key]) delete DB.content[V.key].pmsg; save(); closeModal(); render(); },
+  'hwp-copy': () => { const t = hwProjText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Texte copié : collez-le dans le cahier de textes'), () => toast('Copie impossible sur cet appareil')); },
   'proj-open': () => { const c = planCtx(); openProj(c.cid, c.group, c.rid); },
   'proj-exit': () => { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
   'room-pick': el => {
@@ -6261,7 +6312,91 @@ document.addEventListener('change', e => { const el = e.target.closest('[data-ch
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMS[f.dataset.form]?.(f); });
 document.addEventListener('keydown', e => {
   if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && bilanMode() && !$('#modal').innerHTML && !e.target.closest('input, textarea')) { const nx = bilanStep(P.sid, e.key === 'ArrowRight' ? 1 : -1); if (nx) openPanel(nx); return; }
-  if (e.key !== 'Escape') return; if ($('#modal').innerHTML) closeModal(); else if (P || CT || CHK) { CT = null; CHK = false; closeLayer(); } else if (V.name === 'proj') ACT['proj-exit'](); });
+  if (e.key !== 'Escape') return; if ($('#modal').innerHTML) closeModal(); else if (P || CT || CHK) { CT = null; CHK = false; closeLayer(); } else if (V.name === 'proj' || V.name === 'hwproj') ACT['proj-exit'](); });
+/* ---------- devoirs affichés en classe (vidéoprojecteur) : date bien visible, partie du classeur, message ---------- */
+const CL_PARTS = [['cours', 'Cours, activités et TP'], ['exo', 'Exercices'], ['meth', 'Fiches méthode'], ['eval', 'Évaluations']];
+const CLP = Object.fromEntries(CL_PARTS);
+const hwPartDef = h => ({manuel: 'exo', fiche: 'exo', act: 'cours', recop: 'cours', cr: 'cours', lecon: 'cours'})[h.kind] || '';
+const itPartDef = it => ({tp: 'cours', act: 'cours', cours: 'cours', exo: 'exo', corr: 'exo', eval: 'eval'})[it.type] || '';
+const partOf = (x, def) => x.part === 'none' ? '' : (x.part || def);
+const hwVerb = h => h.kind === 'recop' ? 'À recopier dans la partie' : h.kind === 'lecon' ? 'À revoir dans la partie' : 'À faire dans la partie';
+const partBadge = (pt, verb, ref) => `<button type="button" class="hwpart ${pt ? 'p-' + pt : 'p-none'}" data-act="hwp-part" data-ref="${ref}" title="Changer la partie du classeur">${pt ? `<span class="fi" aria-hidden="true"></span><span>${verb} <b>${esc(CLP[pt])}</b></span>` : '+ Partie du classeur'}</button>`;
+function hwDueDates(h, p, cid) { const list = classSessions(cid); return [...new Set(hwRecv(cid, p).map(st => { const r = hwStuTarget(list, h, p, st, null, false, null); return r.t ? r.t.date : null; }).filter(Boolean))].sort(); }
+const relDay = d => { const n = Math.round((parseD(d) - parseD(todayStr())) / 864e5); return n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n > 1 ? 'dans ' + n + ' jours' : ''; };
+function hwProjData() {
+  const cid = V.cid, list = classSessions(cid), p0 = sesByKey(cid, V.key); if (!p0) return null;
+  const src = V.all ? list.filter(p => p.date <= p0.date && !p.cancelled) : [p0], groups = new Map();
+  src.forEach(p => { const ct = DB.content[p.key]; if (!ct) return; (ct.hw || []).forEach((h, i) => {
+    const ds = hwDueDates(h, p, cid); if (!ds.length) return;
+    if (V.all ? ds[ds.length - 1] <= p0.date && p.key !== p0.key : false) return;
+    const k = ds.join('|'); if (!groups.has(k)) groups.set(k, {ds, items: []}); groups.get(k).items.push({h, ref: p.key + '#' + i});
+  }); });
+  const evs = V.all ? list.filter(p => p.date > p0.date && !p.cancelled && DB.content[p.key]).flatMap(p => (DB.content[p.key].items || []).filter(it => it.type === 'eval').map(it => ({date: p.date, label: it.label || 'Évaluation'}))).slice(0, 4) : [];
+  const ct0 = DB.content[p0.key] || null;
+  return {p0, groups: [...groups.values()].sort((a, b) => a.ds[0].localeCompare(b.ds[0])), evs, items: ct0 ? (ct0.items || []).map((it, i) => ({it, ref: p0.key + '@' + i})).filter(x => x.it.label || x.it.type) : [], msg: ct0 && ct0.pmsg || ''};
+}
+function hwRef(ref) {
+  if (ref.includes('#')) { const [k, i] = ref.split('#'), ct = DB.content[k]; return ct && ct.hw ? {x: ct.hw[+i], hw: true} : null; }
+  const [k, i] = ref.split('@'), ct = DB.content[k]; return ct && ct.items ? {x: ct.items[+i], hw: false} : null;
+}
+function dateTitle(ds) {
+  const d0 = parseD(ds[0]);
+  if (ds.length === 1) { const w = d0.toLocaleDateString('fr-FR', {weekday: 'long'}), r = d0.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}); return `<b class="wd">${cap(w)}</b> ${r}`; }
+  return ds.map(d => `<b class="wd">${cap(parseD(d).toLocaleDateString('fr-FR', {weekday: 'long'}))}</b> ${parseD(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})}`).join(' <span class="ou">ou</span> ');
+}
+function viewHwProj() {
+  const c = cls(V.cid), D = c && hwProjData(); if (!D) { back(); return ''; }
+  const vis = D.groups.map(g => ({...g, items: g.items.filter(x => !x.h.ph)})).filter(g => g.items.length);
+  const hidden = D.groups.reduce((n, g) => n + g.items.filter(x => x.h.ph).length, 0);
+  const item = x => `<li><button type="button" class="hwtxt" data-act="hwp-edit" data-ref="${x.ref}">${esc(hwText(x.h))}${x.h.pc ? `<small>${esc(x.h.pc)}</small>` : ''}</button>${partBadge(partOf(x.h, hwPartDef(x.h)), hwVerb(x.h), x.ref)}</li>`;
+  const rang = V.rg && D.items.length ? `<section class="hwbox hwrang"><h2>Distribué aujourd'hui · à ranger</h2><ul>${D.items.map(x => `<li><span class="hwtxt">${ityChip(x.it.type)} ${esc(x.it.label || (ITYPE[x.it.type] || ITYPE.autre).l)}</span>${partBadge(partOf(x.it, itPartDef(x.it)), 'À ranger dans la partie', x.ref)}</li>`).join('')}</ul></section>` : '';
+  return `<div class="hwp" style="--cc:${ccol(c)};--z:${V.z || 1}">
+    <div class="hwp-bar">
+      <button class="btn" data-act="proj-exit">${ICON.close}Fermer</button>
+      <div class="seg" role="group" style="--n:2;width:auto"><button type="button" data-act="hwp-all" data-v="0" aria-pressed="${!V.all}">Prochaine séance</button><button type="button" data-act="hwp-all" data-v="1" aria-pressed="${!!V.all}">Tout ce qui est à venir</button></div>
+      <button class="btn" data-act="hwp-rg" aria-pressed="${!!V.rg}">${V.rg ? '✓ ' : ''}À ranger</button>
+      <button class="btn" data-act="hwp-msg">${D.msg ? 'Modifier le message' : '+ Message à la classe'}</button>
+      <span class="grow"></span>
+      <button class="btn icon-btn" data-act="hwp-z" data-n="-1" aria-label="Texte plus petit">A−</button><button class="btn icon-btn" data-act="hwp-z" data-n="1" aria-label="Texte plus grand">A+</button>
+      <button class="btn" data-act="hwp-copy" title="Texte prêt à coller dans le cahier de textes">Copier pour École Directe</button>
+    </div>
+    <div class="hwp-in">
+      <header class="hwp-h"><h1>${dot(c)}${esc(c.name)}${D.p0.group !== 'all' ? ' · ' + esc(D.p0.group) : ''}</h1><span>Travail à faire</span></header>
+      ${D.msg ? `<button type="button" class="hwmsg" data-act="hwp-msg">${esc(D.msg).replace(/\n/g, '<br>')}</button>` : ''}
+      ${vis.length ? vis.map(g => `<section class="hwday"><div class="hwdate"><span class="pl">Pour le</span><span class="dt">${dateTitle(g.ds)}</span>${g.ds.length === 1 && relDay(g.ds[0]) ? `<span class="rel">${relDay(g.ds[0])}</span>` : g.ds.length > 1 ? '<span class="rel">selon votre groupe</span>' : ''}</div><ul class="hwl">${g.items.map(item).join('')}</ul></section>`).join('')
+        : `<section class="hwday"><div class="hwdate"><span class="dt">Pas de travail à faire${V.all ? '' : ' pour la prochaine séance'}</span></div></section>`}
+      ${D.evs.length ? `<section class="hwbox"><h2>À venir</h2><ul>${D.evs.map(e => `<li><span class="hwtxt"><b>${esc(e.label)}</b> · ${esc(cap(fmtDay(e.date)))}</span></li>`).join('')}</ul></section>` : ''}
+      ${rang}
+      ${hidden ? `<p class="hwhid"><button class="btn ghost" data-act="hwp-unhide">Afficher ${plural(hidden, 'consigne masquée', 'consignes masquées')}</button></p>` : ''}
+    </div></div>`;
+}
+function hwProjText() {
+  const D = hwProjData(); if (!D) return '';
+  const L = [];
+  if (D.msg) L.push(D.msg, '');
+  D.groups.forEach(g => { L.push('Pour le ' + g.ds.map(fmtDay).join(' ou le ') + ' :'); g.items.filter(x => !x.h.ph).forEach(x => { const pt = partOf(x.h, hwPartDef(x.h)); L.push('- ' + hwText(x.h) + (x.h.pc ? ' (' + x.h.pc + ')' : '') + (pt ? ' · partie ' + CLP[pt] : '')); }); L.push(''); });
+  if (V.rg && D.items.length) { L.push('À ranger :'); D.items.forEach(x => { const pt = partOf(x.it, itPartDef(x.it)); L.push('- ' + (x.it.label || (ITYPE[x.it.type] || ITYPE.autre).l) + (pt ? ' · partie ' + CLP[pt] : '')); }); }
+  return L.join('\n').trim();
+}
+function hwPartCycle(ref) {
+  const r = hwRef(ref); if (!r || !r.x) return;
+  const def = r.hw ? hwPartDef(r.x) : itPartDef(r.x), order = CL_PARTS.map(x => x[0]).concat('none'), cur = r.x.part || def || 'none';
+  const nx = order[(order.indexOf(cur) + 1) % order.length]; r.x.part = nx === def ? undefined : nx; if (!r.x.part) delete r.x.part;
+  save(); renderKeep();
+}
+function hwEditModal(ref) {
+  const r = hwRef(ref); if (!r || !r.x) return;
+  openModal(`<h2>${esc(hwText(r.x))}</h2>
+    <label class="f">Précision affichée sous la consigne (facultatif)<input type="text" id="hwp-pc" value="${esc(r.x.pc || '')}" placeholder="sur la copie double, en vert…"></label>
+    <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="hwp-ph" ${r.x.ph ? 'checked' : ''} style="width:20px;height:20px">Ne pas afficher cette consigne à l'écran</label>
+    <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-edit-ok" data-ref="${ref}">Enregistrer</button></div>`);
+}
+function hwMsgModal() {
+  const ct = DB.content[V.key] || {};
+  openModal(`<h2>Message à la classe</h2>
+    <label class="f">Affiché en haut de l'écran et enregistré avec la séance<textarea id="hwp-m" rows="4" placeholder="Calculatrice obligatoire · Fiche à coller avant la prochaine séance…">${esc(ct.pmsg || '')}</textarea></label>
+    <div class="ft">${ct.pmsg ? '<button class="btn" data-act="hwp-msg-ok" data-clear="1">Effacer</button>' : ''}<button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-msg-ok">Enregistrer</button></div>`);
+}
 function openProj(cid, group, rid) { go({name:'proj', cid, group, rid}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 document.addEventListener('pointerdown', e => {
   const d = e.target.closest('[data-drag]'); if (!d || V.name !== 'roomedit') return;

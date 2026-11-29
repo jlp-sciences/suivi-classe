@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.1 — 29 novembre 2026
+- Contenu de la séance : nouvel espace « Documents distribués » (plan de travail, cours, bilan, fiche méthode, fiche d'exercices, correction, grille, ou autre), avec la partie du classeur de chacun.
+- Devoirs à l'écran : étiquettes « Partie … » ; documents distribués masquables (et réaffichables), ajout direct d'un document depuis l'écran.
+
 ## 4.0 — 29 novembre 2026
 Version 4 : nouvelle apparence (logo, lavande moderne, palettes, dégradés), onglets à icônes, agenda du jour, créneaux ponctuels et RCD, devoirs à l'écran (3.21 à 3.26).
 

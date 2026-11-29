@@ -1303,6 +1303,8 @@ button.wpill{cursor:pointer}
 .hwradd{display:flex;gap:8px;flex-wrap:wrap;padding:calc(12px*var(--z)) calc(24px*var(--z)) calc(16px*var(--z))}
 .hwradd .btn{background:#fff;border-color:#C5C7D8;color:#1A1B2E}
 /* 4.2 : tirage au sort mis en scène */
+.projgrp{display:inline-flex;align-items:center;gap:8px}
+.simchk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap}.simchk input{width:18px;height:18px;accent-color:var(--acc)}
 .proj-sim{align-self:center;display:inline-flex;gap:8px;background:#F1F2F8;border-color:#DCDDE9;color:#1A1B2E}
 .proj.simready .ss .seat:not(.empty) .sn{color:transparent;position:relative}
 .proj.simready .ss .seat:not(.empty) .sn::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8F96;font-weight:800}
@@ -4350,15 +4352,13 @@ function viewPlan() {
     head = sesHeader(ses, `<button class="btn" data-act="room-change">Labo : ${esc(room.name)}</button>
       ${tvBtn}${eyeBtn(true)}
       <button class="btn" data-act="plan-edit" aria-pressed="${edit}">Placer</button>
-      <button class="btn" data-act="proj-open">${ICON.proj}Projeter</button>
-      <button class="btn" data-act="sim-open" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button>`);
+      <span class="projgrp"><button class="btn" data-act="proj-open">${ICON.proj}Projeter</button><label class="simchk" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan"><input type="checkbox" data-act="sim-tog" ${SIM_ON ? 'checked' : ''}>Simuler</label></span>`);
   } else {
     head = `<header class="bar">
       <button class="btn ghost" data-act="back">${ICON.back}Salles</button>
       <div class="ttl"><h1 class="row" style="gap:10px">${title}</h1><div class="sub">Placer les élèves · ${sharedIlots(room) ? 'composition commune à tous les labos à îlots de 4' : 'placement propre à ce labo'}</div></div>
       <span class="grow"></span>${tvBtn}${eyeBtn(true)}
-      <button class="btn" data-act="proj-open">${ICON.proj}Projeter</button>
-      <button class="btn" data-act="sim-open" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button>
+      <span class="projgrp"><button class="btn" data-act="proj-open">${ICON.proj}Projeter</button><label class="simchk" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan"><input type="checkbox" data-act="sim-tog" ${SIM_ON ? 'checked' : ''}>Simuler</label></span>
       <button class="btn ink" data-act="back">Terminé</button>
     </header>`;
   }
@@ -4375,7 +4375,7 @@ function viewProj() {
   if (!c || !room) { back(); return ''; }
   const pl = getPlace(V.cid, V.group, room, false);
   return `<div class="proj ${V.sim === 'ready' ? 'simready' : ''}">
-    <div class="proj-h"><h1>${esc(c.name)} · Groupe ${V.group.slice(1)}</h1><span>Salle ${esc(room.name)}</span><span class="grow"></span><button class="btn proj-sim" data-act="sim-go">${ICON_DICE}Tirage au sort</button><button class="btn proj-x" data-act="proj-exit">${ICON.close}Quitter</button></div>
+    <div class="proj-h"><h1>${esc(c.name)} · Groupe ${V.group.slice(1)}</h1><span>Salle ${esc(room.name)}</span><span class="grow"></span>${V.simMode ? `<button class="btn proj-sim" data-act="sim-go">${ICON_DICE}Tirage au sort</button>` : ''}<button class="btn proj-x" data-act="proj-exit">${ICON.close}Quitter</button></div>
     <div ${roomBox(100, 'proj-room')}>${renderRoom(room, {mode: 'proj', pl, cid: V.cid, group: V.group})}</div></div>`;
 }
 
@@ -4470,7 +4470,7 @@ function viewSalles() {
         <button class="btn" data-act="room-edit">Disposer la salle</button>
         <button class="btn" data-act="tv" aria-pressed="${V.tv !== false}" title="Vue depuis le tableau (prof) ou vue des élèves">${V.tv !== false ? 'Vue prof' : 'Vue élèves'}</button>
         <button class="btn ink" data-act="plan-open" ${sg ? '' : 'disabled'}>Placer les élèves</button>
-        <button class="btn" data-act="proj-open-s" ${sg ? '' : 'disabled'}>${ICON.proj}Projeter</button><button class="btn" data-act="sim-open" ${sg ? '' : 'disabled'} title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button></div>
+        <span class="projgrp"><button class="btn" data-act="proj-open-s" ${sg ? '' : 'disabled'}>${ICON.proj}Projeter</button><label class="simchk" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan"><input type="checkbox" data-act="sim-tog" ${SIM_ON ? 'checked' : ''}>Simuler</label></span></div>
       ${groups.length ? chips : '<p class="muted" style="margin:0">Attribuez des demi-groupes (G1/G2) à vos élèves dans Réglages pour placer des groupes.</p>'}
       ${ban}
       ${sg ? `<div ${roomBox(57 + 48 + 150 + (ban ? 60 : 0))}>${plan}</div><p class="small muted" style="margin:0">${info}</p>` : ''}`;
@@ -5789,7 +5789,7 @@ const ACT = {
   'sal-c': el => { const gs = groupChoices().filter(x => x.c.id === el.dataset.cid), keep = gs.find(x => x.k === V.sg); V.sg = (keep || salNowGroup(el.dataset.cid) || gs[0] || {}).k || V.sg; if ($('#modal').innerHTML) closeModal(); render(); },
   'room-edit': () => go({name:'roomedit', rid: V.rid, selItem: null}),
   'plan-open': () => { const [cid, g] = V.sg.split('|'); go({name:'plan', cid, group: g, rid: V.rid, selSid: null}); },
-  'proj-open-s': () => { const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
+  'proj-open-s': () => { if (SIM_ON) { ACT['sim-open'](); return; } const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
   'hwp-open': () => { const ses = V.ses; if (!ses) return; go({name: 'hwproj', cid: ses.cid, key: ses.key, all: false, rg: true, z: 1}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
   'hwp-all': el => { V.all = el.dataset.v === '1'; render(); },
   'hwp-rg': () => { V.rg = !V.rg; render(); },
@@ -5809,12 +5809,13 @@ const ACT = {
   'hwp-copy': () => { const t = hwProjText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Texte copié : collez-le dans le cahier de textes'), () => toast('Copie impossible sur cet appareil')); },
   'sim-go': () => simDraw(),
   'sim-open': () => { const c = V.name === 'today' && V.sg ? {cid: V.sg.split('|')[0], group: V.sg.split('|')[1], rid: V.rid} : planCtx(), room = roomById(c.rid); if (!room) return; const pl = getPlace(c.cid, c.group, room, false), n = studentsOf(c.cid, c.group).filter(s => !placedSet(pl, room, c.cid, c.group).has(s.id)).length;
-    const go = () => { openProj(c.cid, c.group, c.rid); V.sim = 'ready'; render(); };
+    const go = () => { openProj(c.cid, c.group, c.rid); V.sim = 'ready'; V.simMode = true; render(); };
     if (!n) { go(); return; }
     openModal(`<h2>Tirage au sort</h2><p>${plural(n, 'élève n\'est', 'élèves ne sont')} pas encore ${n > 1 ? 'placés' : 'placé'} : ${n > 1 ? 'ils n\'apparaîtront' : 'il n\'apparaîtra'} pas dans le tirage.</p><div class="ft"><button class="btn" data-act="m-close">Placer d'abord</button><button class="btn primary" data-act="sim-open-go">Projeter quand même</button></div>`);
     SIM_GO = go; },
   'sim-open-go': () => { closeModal(); if (SIM_GO) SIM_GO(); SIM_GO = null; },
-  'proj-open': () => { const c = planCtx(); openProj(c.cid, c.group, c.rid); },
+  'sim-tog': el => { SIM_ON = !!el.checked; },
+  'proj-open': () => { if (SIM_ON) { ACT['sim-open'](); return; } const c = planCtx(); openProj(c.cid, c.group, c.rid); },
   'proj-exit': () => { if (SIMT) { cancelAnimationFrame(SIMT); SIMT = null; } V.sim = null;  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
   'room-pick': el => {
     if (!PEND_SES) return; const {ses, inPlace} = PEND_SES, rid = el.dataset.rid; PEND_SES = null;
@@ -6452,9 +6453,9 @@ function hwMsgModal() {
    trois animations différentes, tirées au hasard, de même durée (SIM_MS) ; rien n'est modifié dans le plan */
 const ICON_DICE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>';
 const SIM_MS = 8000;
-let SIMT = null, SIM_GO = null;
+let SIMT = null, SIM_GO = null, SIM_ON = false;
 function simDraw() {
-  if (SIMT || V.name !== 'proj') return;
+  if (SIMT || V.name !== 'proj' || !V.simMode) return;
   const root = $('.proj'), seats = [...document.querySelectorAll('.proj .ss')].filter(x => x.querySelector('.sn'));
   if (!root || !seats.length) { toast('Aucun élève placé dans ce plan'); return; }
   const fin = seats.map(x => x.querySelector('.sn').textContent), pool = fin.slice(), rnd = () => pool[Math.floor(Math.random() * pool.length)];

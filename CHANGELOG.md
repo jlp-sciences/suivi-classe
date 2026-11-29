@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 4.2 — 29 novembre 2026
+- Plan de classe : bouton « Tirage » (et « Tirage au sort » sur l'écran projeté, touche T sur ordinateur). Le plan est projeté caché, puis une animation de tirage au sort aboutit exactement au placement préparé. Trois animations différentes (tout d'un coup, îlot par îlot, élève par élève), tirées au hasard, de même durée (8 s). Le plan n'est pas modifié.
+
 ## 4.1 — 29 novembre 2026
 - Contenu de la séance : nouvel espace « Documents distribués » (plan de travail, cours, bilan, fiche méthode, fiche d'exercices, correction, grille, ou autre), avec la partie du classeur de chacun.
 - Devoirs à l'écran : étiquettes « Partie … » ; documents distribués masquables (et réaffichables), ajout direct d'un document depuis l'écran.

@@ -1302,6 +1302,15 @@ button.wpill{cursor:pointer}
 .rglist{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.rglist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.rglist .rgl{flex:1 1 160px;font-weight:600}
 .hwradd{display:flex;gap:8px;flex-wrap:wrap;padding:calc(12px*var(--z)) calc(24px*var(--z)) calc(16px*var(--z))}
 .hwradd .btn{background:#fff;border-color:#C5C7D8;color:#1A1B2E}
+/* 4.2 : tirage au sort mis en scène */
+.proj-sim{align-self:center;display:inline-flex;gap:8px;background:#F1F2F8;border-color:#DCDDE9;color:#1A1B2E}
+.proj.simready .ss .seat:not(.empty) .sn{color:transparent;position:relative}
+.proj.simready .ss .seat:not(.empty) .sn::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8F96;font-weight:800}
+.proj .ss .seat.simspin .sn,.proj .ss.simspin .sn{color:#5D6078}
+.proj .ss.simspin .seat{filter:saturate(.6)}
+.proj .ss.simpop .seat{animation:simpop .7s ease-out}
+@keyframes simpop{0%{transform:scale(1.18);box-shadow:0 0 0 4px #7B3FE4}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(123,63,228,0)}}
+.simroul{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:18px 42px;border-radius:24px;background:linear-gradient(135deg,#3B4CCA,#7B3FE4);color:#fff;font-size:clamp(28px,4.5vw,64px);font-weight:800;box-shadow:0 20px 60px rgba(40,30,120,.45);pointer-events:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1336,8 +1345,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.1', d: '2026-11-29'};
-const SW_CACHE = 'suivi-classe-v43'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.2', d: '2026-11-29'};
+const SW_CACHE = 'suivi-classe-v44'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -4249,7 +4258,7 @@ function renderRoom(room, o) {
         let inner;
         if (ed) inner = '<span class="seat ghost"></span>';
         else { const sv = validSid(members[q.i], o.cid, o.group); if (sv) filled++; inner = seatHTML(sv, num, q.i, o); }
-        parts.push(`<span class="ss" style="${rel(q)}">${inner}</span>`);
+        parts.push(`<span class="ss" data-u="${num}" style="${rel(q)}">${inner}</span>`);
       });
       const lb = L.labels.find(l => l.u === u);
       const longAttr = o.mode === 'plan' && !o.ro ? `data-long="unit" data-num="${num}"` : '';
@@ -4341,13 +4350,15 @@ function viewPlan() {
     head = sesHeader(ses, `<button class="btn" data-act="room-change">Labo : ${esc(room.name)}</button>
       ${tvBtn}${eyeBtn(true)}
       <button class="btn" data-act="plan-edit" aria-pressed="${edit}">Placer</button>
-      <button class="btn" data-act="proj-open">${ICON.proj}Projeter</button>`);
+      <button class="btn" data-act="proj-open">${ICON.proj}Projeter</button>
+      <button class="btn" data-act="sim-open" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button>`);
   } else {
     head = `<header class="bar">
       <button class="btn ghost" data-act="back">${ICON.back}Salles</button>
       <div class="ttl"><h1 class="row" style="gap:10px">${title}</h1><div class="sub">Placer les élèves · ${sharedIlots(room) ? 'composition commune à tous les labos à îlots de 4' : 'placement propre à ce labo'}</div></div>
       <span class="grow"></span>${tvBtn}${eyeBtn(true)}
       <button class="btn" data-act="proj-open">${ICON.proj}Projeter</button>
+      <button class="btn" data-act="sim-open" title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button>
       <button class="btn ink" data-act="back">Terminé</button>
     </header>`;
   }
@@ -4363,8 +4374,8 @@ function viewProj() {
   const c = cls(V.cid), room = roomById(V.rid);
   if (!c || !room) { back(); return ''; }
   const pl = getPlace(V.cid, V.group, room, false);
-  return `<div class="proj">
-    <div class="proj-h"><h1>${esc(c.name)} · Groupe ${V.group.slice(1)}</h1><span>Salle ${esc(room.name)}</span><span class="grow"></span><button class="btn proj-x" data-act="proj-exit">${ICON.close}Quitter</button></div>
+  return `<div class="proj ${V.sim === 'ready' ? 'simready' : ''}">
+    <div class="proj-h"><h1>${esc(c.name)} · Groupe ${V.group.slice(1)}</h1><span>Salle ${esc(room.name)}</span><span class="grow"></span><button class="btn proj-sim" data-act="sim-go">${ICON_DICE}Tirage au sort</button><button class="btn proj-x" data-act="proj-exit">${ICON.close}Quitter</button></div>
     <div ${roomBox(100, 'proj-room')}>${renderRoom(room, {mode: 'proj', pl, cid: V.cid, group: V.group})}</div></div>`;
 }
 
@@ -4459,7 +4470,7 @@ function viewSalles() {
         <button class="btn" data-act="room-edit">Disposer la salle</button>
         <button class="btn" data-act="tv" aria-pressed="${V.tv !== false}" title="Vue depuis le tableau (prof) ou vue des élèves">${V.tv !== false ? 'Vue prof' : 'Vue élèves'}</button>
         <button class="btn ink" data-act="plan-open" ${sg ? '' : 'disabled'}>Placer les élèves</button>
-        <button class="btn" data-act="proj-open-s" ${sg ? '' : 'disabled'}>${ICON.proj}Projeter</button></div>
+        <button class="btn" data-act="proj-open-s" ${sg ? '' : 'disabled'}>${ICON.proj}Projeter</button><button class="btn" data-act="sim-open" ${sg ? '' : 'disabled'} title="Projeter le plan caché, puis lancer un tirage au sort qui aboutit à ce plan">${ICON_DICE}Tirage</button></div>
       ${groups.length ? chips : '<p class="muted" style="margin:0">Attribuez des demi-groupes (G1/G2) à vos élèves dans Réglages pour placer des groupes.</p>'}
       ${ban}
       ${sg ? `<div ${roomBox(57 + 48 + 150 + (ban ? 60 : 0))}>${plan}</div><p class="small muted" style="margin:0">${info}</p>` : ''}`;
@@ -5796,8 +5807,15 @@ const ACT = {
   'hwp-doc-unhide': () => { const ct = DB.content[V.key]; if (ct) (ct.items || []).forEach(it => { delete it.ph; }); save(); render(); },
   'hwp-msg-ok': el => { const v = el.dataset.clear ? '' : $('#hwp-m').value.trim(); if (v) { const ct = DB.content[V.key] || (DB.content[V.key] = {items: [], hw: []}); ct.pmsg = v; } else if (DB.content[V.key]) delete DB.content[V.key].pmsg; save(); closeModal(); render(); },
   'hwp-copy': () => { const t = hwProjText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Texte copié : collez-le dans le cahier de textes'), () => toast('Copie impossible sur cet appareil')); },
+  'sim-go': () => simDraw(),
+  'sim-open': () => { const c = V.name === 'today' && V.sg ? {cid: V.sg.split('|')[0], group: V.sg.split('|')[1], rid: V.rid} : planCtx(), room = roomById(c.rid); if (!room) return; const pl = getPlace(c.cid, c.group, room, false), n = studentsOf(c.cid, c.group).filter(s => !placedSet(pl, room, c.cid, c.group).has(s.id)).length;
+    const go = () => { openProj(c.cid, c.group, c.rid); V.sim = 'ready'; render(); };
+    if (!n) { go(); return; }
+    openModal(`<h2>Tirage au sort</h2><p>${plural(n, 'élève n\'est', 'élèves ne sont')} pas encore ${n > 1 ? 'placés' : 'placé'} : ${n > 1 ? 'ils n\'apparaîtront' : 'il n\'apparaîtra'} pas dans le tirage.</p><div class="ft"><button class="btn" data-act="m-close">Placer d'abord</button><button class="btn primary" data-act="sim-open-go">Projeter quand même</button></div>`);
+    SIM_GO = go; },
+  'sim-open-go': () => { closeModal(); if (SIM_GO) SIM_GO(); SIM_GO = null; },
   'proj-open': () => { const c = planCtx(); openProj(c.cid, c.group, c.rid); },
-  'proj-exit': () => { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
+  'proj-exit': () => { if (SIMT) { cancelAnimationFrame(SIMT); SIMT = null; } V.sim = null;  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
   'room-pick': el => {
     if (!PEND_SES) return; const {ses, inPlace} = PEND_SES, rid = el.dataset.rid; PEND_SES = null;
     DB.sesRoom[ses.key] = rid; if (rid !== 'none') DB.lastRoom[ses.cid + '|' + ses.group] = rid; save(); closeModal();
@@ -6326,6 +6344,7 @@ document.addEventListener('pointermove', e => {
 });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => { if (SPK && SPK.id === e.pointerId) SPK = null; }));
 document.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse' || SPK) return; const w = e.target.closest('.spk'); if (w && !w.contains(e.relatedTarget)) spkHide(w); });
+document.addEventListener('keydown', e => { if (V.name === 'proj' && (e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !$('#modal').innerHTML) { simDraw(); return; } });
 document.addEventListener('keydown', e => { if (V.name !== 'fiche' || e.target.closest('input, textarea, select') || $('#modal').innerHTML || $('#layer').innerHTML) return; if (e.key === 'ArrowRight') ACT['fiche-nav']({dataset: {d: '1'}}); else if (e.key === 'ArrowLeft') ACT['fiche-nav']({dataset: {d: '-1'}}); });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.count) return; const box = el.closest('li, .bulcard, .clscard'), c = box && box.querySelector('.bulcnt'); if (c) { c.textContent = el.value.trim().length + ' / ' + el.dataset.count; c.classList.toggle('over', el.value.trim().length > +el.dataset.count); } });
 document.addEventListener('change', e => { const el = e.target.closest('[data-chg]'); if (el && CHG[el.dataset.chg]) CHG[el.dataset.chg](el, e); });
@@ -6428,6 +6447,42 @@ function hwMsgModal() {
   openModal(`<h2>Message à la classe</h2>
     <label class="f">Affiché en haut de l'écran et enregistré avec la séance<textarea id="hwp-m" rows="4" placeholder="Calculatrice obligatoire · Fiche à coller avant la prochaine séance…">${esc(ct.pmsg || '')}</textarea></label>
     <div class="ft">${ct.pmsg ? '<button class="btn" data-act="hwp-msg-ok" data-clear="1">Effacer</button>' : ''}<button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-msg-ok">Enregistrer</button></div>`);
+}
+/* ---------- tirage au sort « mis en scène » : l'animation aboutit toujours au plan préparé ----------
+   trois animations différentes, tirées au hasard, de même durée (SIM_MS) ; rien n'est modifié dans le plan */
+const ICON_DICE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>';
+const SIM_MS = 8000;
+let SIMT = null, SIM_GO = null;
+function simDraw() {
+  if (SIMT || V.name !== 'proj') return;
+  const root = $('.proj'), seats = [...document.querySelectorAll('.proj .ss')].filter(x => x.querySelector('.sn'));
+  if (!root || !seats.length) { toast('Aucun élève placé dans ce plan'); return; }
+  const fin = seats.map(x => x.querySelector('.sn').textContent), pool = fin.slice(), rnd = () => pool[Math.floor(Math.random() * pool.length)];
+  const set = (x, t) => { x.querySelector('.sn').textContent = t; };
+  const lock = (x, i) => { set(x, fin[i]); x.classList.remove('simspin'); x.classList.add('simpop'); };
+  root.classList.remove('simready'); root.classList.add('simrun'); V.sim = 'run';
+  const btn = $('.proj-sim'); if (btn) btn.disabled = true;
+  const kind = Math.floor(Math.random() * 3), t0 = performance.now(), locked = new Set();
+  let order = [];
+  if (kind === 1) { const us = shuffle([...new Set(seats.map(x => x.dataset.u))]); order = us.map((u, k) => ({at: SIM_MS * (0.3 + 0.7 * (k + 1) / us.length), idx: seats.map((x, i) => x.dataset.u === u ? i : -1).filter(i => i >= 0)})); }
+  if (kind === 2) { const ids = shuffle(seats.map((x, i) => i)); order = ids.map((i, k) => ({at: SIM_MS * (0.12 + 0.88 * (k + 1) / ids.length), idx: [i]})); seats.forEach(x => set(x, '?')); }
+  const ov = kind === 2 ? (() => { const d = document.createElement('div'); d.className = 'simroul'; root.appendChild(d); return d; })() : null;
+  let last = 0;
+  const step = now => {
+    const t = now - t0, p = Math.min(1, t / SIM_MS), gap = 45 + 260 * p * p;
+    if (now - last >= gap) {
+      last = now;
+      seats.forEach((x, i) => { if (locked.has(i)) return; if (kind === 2) return; set(x, rnd()); x.classList.add('simspin'); });
+      if (ov) ov.textContent = rnd();
+    }
+    order.forEach(o => { if (!o.done && t >= o.at) { o.done = true; o.idx.forEach(i => { locked.add(i); lock(seats[i], i); }); if (ov && o.idx.length === 1) { ov.textContent = fin[o.idx[0]]; } } });
+    if (p < 1) { SIMT = requestAnimationFrame(step); return; }
+    seats.forEach((x, i) => { if (!locked.has(i)) lock(x, i); });
+    if (ov) ov.remove();
+    root.classList.remove('simrun'); SIMT = null; V.sim = null; if (btn) btn.disabled = false;
+    setTimeout(() => seats.forEach(x => x.classList.remove('simpop')), 900);
+  };
+  SIMT = requestAnimationFrame(step);
 }
 function openProj(cid, group, rid) { go({name:'proj', cid, group, rid}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 document.addEventListener('pointerdown', e => {

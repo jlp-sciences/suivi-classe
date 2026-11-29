@@ -1,6 +1,8 @@
 # Historique des versions
 
-## 3.26 — 29 novembre 2026
+## 4.0 — 29 novembre 2026
+Version 4 : nouvelle apparence (logo, lavande moderne, palettes, dégradés), onglets à icônes, agenda du jour, créneaux ponctuels et RCD, devoirs à l'écran (3.21 à 3.26).
+
 - Vue agenda à côté de la séance : la journée entière (de 8 h à 18 h au moins, ou toute l'amplitude de l'emploi du temps), plus seulement les heures où il y a cours.
 - « Devoirs à l'écran » (dans chaque séance) : le travail à faire affiché en grand pour la classe, date en gros avec le jour, partie du classeur pour chaque consigne (Cours, activités et TP · Exercices · Fiches méthode · Évaluations, modifiable d'un toucher), documents distribués « à ranger », message à la classe, précision ou masquage par consigne, prochaine séance ou tout ce qui est à venir, taille du texte, copie pour École Directe.
 

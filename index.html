@@ -1332,7 +1332,7 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '3.26', d: '2026-11-29'};
+const APP_VERSION = {n: '4.0', d: '2026-11-29'};
 const SW_CACHE = 'suivi-classe-v42'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
@@ -6320,7 +6320,7 @@ const hwPartDef = h => ({manuel: 'exo', fiche: 'exo', act: 'cours', recop: 'cour
 const itPartDef = it => ({tp: 'cours', act: 'cours', cours: 'cours', exo: 'exo', corr: 'exo', eval: 'eval'})[it.type] || '';
 const partOf = (x, def) => x.part === 'none' ? '' : (x.part || def);
 const hwVerb = h => h.kind === 'recop' ? 'À recopier dans la partie' : h.kind === 'lecon' ? 'À revoir dans la partie' : 'À faire dans la partie';
-const partBadge = (pt, verb, ref) => `<button type="button" class="hwpart ${pt ? 'p-' + pt : 'p-none'}" data-act="hwp-part" data-ref="${ref}" title="Changer la partie du classeur">${pt ? `<span class="fi" aria-hidden="true"></span><span>${verb} <b>${esc(CLP[pt])}</b></span>` : '+ Partie du classeur'}</button>`;
+const partBadge = (pt, verb, ref) => `<button type="button" class="hwpart ${pt ? 'p-' + pt : 'p-none'}" data-act="hwp-part" data-ref="${ref}" title="Changer la partie du classeur">${pt ? `<span class="fi" aria-hidden="true"></span><span>Partie <b>${esc(CLP[pt])}</b></span>` : '+ Partie du classeur'}</button>`;
 function hwDueDates(h, p, cid) { const list = classSessions(cid); return [...new Set(hwRecv(cid, p).map(st => { const r = hwStuTarget(list, h, p, st, null, false, null); return r.t ? r.t.date : null; }).filter(Boolean))].sort(); }
 const relDay = d => { const n = Math.round((parseD(d) - parseD(todayStr())) / 864e5); return n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n > 1 ? 'dans ' + n + ' jours' : ''; };
 function hwProjData() {

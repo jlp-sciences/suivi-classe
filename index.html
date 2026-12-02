@@ -1315,6 +1315,7 @@ button.wpill{cursor:pointer}
 .proj .ss.simpop .seat{animation:simpop .7s ease-out}
 @keyframes simpop{0%{transform:scale(1.18);box-shadow:0 0 0 4px #7B3FE4}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(123,63,228,0)}}
 .simroul{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:18px 42px;border-radius:24px;background:linear-gradient(135deg,#3B4CCA,#7B3FE4);color:#fff;font-size:clamp(28px,4.5vw,64px);font-weight:800;box-shadow:0 20px 60px rgba(40,30,120,.45);pointer-events:none;white-space:nowrap}
+.diagt{border-collapse:collapse;min-width:260px}.diagt td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line)}.diagt td.pos{color:var(--pos)}.diagt td.warn{color:var(--warn-ink)}.diagt td.neg{color:var(--neg)}
 </style>
 </head>
 <body>
@@ -1340,7 +1341,7 @@ const isoWeek = s => { const d = parseD(s); const t = new Date(Date.UTC(d.getFul
 const weekType = s => ((isoWeek(s) % 2 === 0) === DB.settings.evenIsA) ? 'A' : 'B';
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const fmtLong = s => cap(parseD(s).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'}));
-const fmtShort = s => parseD(s).toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+const fmtShort = s => fmtMemo('s' + s, () => parseD(s).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}));
 const fmtT = t => { const [h, m] = t.split(':'); return (+h) + ' h ' + m; };
 const tMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
@@ -1349,8 +1350,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.3', d: '2026-11-29'};
-const SW_CACHE = 'suivi-classe-v45'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.4', d: '2026-12-02'};
+const SW_CACHE = 'suivi-classe-v46'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1520,7 +1521,26 @@ const Store = {
     await this.saveCore();
   }
 };
-function save() { if (TESTING) return; syncSoon(); if (!STORAGE_OK) return; Store.saveCore().catch(() => toast("Enregistrement impossible sur cet appareil. Faites une sauvegarde dès que possible.")); }
+/* enregistrement regroupé : une rafale de touchers = une seule écriture (après 400 ms de calme), et toujours à la fermeture / mise en arrière-plan */
+let SAVE_T = null;
+function save() { memoClear(); if (TESTING) return; syncSoon(); if (!STORAGE_OK) return; clearTimeout(SAVE_T); SAVE_T = setTimeout(flushSave, 400); }
+function flushSave() {
+  if (SAVE_T) { clearTimeout(SAVE_T); SAVE_T = null; } else return;
+  if (TESTING || !STORAGE_OK) return;
+  Store.saveCore().catch(e => { logErr('enregistrement', e); toast("Enregistrement impossible sur cet appareil. Faites une sauvegarde dès que possible."); });
+}
+window.addEventListener('pagehide', () => { SAVE_T = SAVE_T || 1; flushSave(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && SAVE_T) flushSave(); });
+/* ---------- caches de calcul : valables tant que rien ne change (vidés à chaque enregistrement et à chaque affichage) ---------- */
+let OBS_IDX = null, STU_C = new Map();
+const FMT_C = new Map();
+function memoClear() { OBS_IDX = null; STU_C.clear(); }
+/* observations d'un élève (index construit une fois, au lieu de parcourir toutes les observations pour chaque élève) */
+function obsOf(sid) {
+  if (!OBS_IDX || OBS_IDX.n !== DB.obs.length || OBS_IDX.a !== DB.obs) { const m = new Map(); DB.obs.forEach(o => { const a = m.get(o.sid); if (a) a.push(o); else m.set(o.sid, [o]); }); OBS_IDX = {m, n: DB.obs.length, a: DB.obs}; }
+  return OBS_IDX.m.get(sid) || [];
+}
+const fmtMemo = (k, f) => { let v = FMT_C.get(k); if (v === undefined) { v = f(); if (FMT_C.size > 5000) FMT_C.clear(); FMT_C.set(k, v); } return v; };
 
 const cls = id => DB.classes.find(c => c.id === id);
 const stu = id => DB.students.find(s => s.id === id);
@@ -1528,7 +1548,7 @@ const byName = (a, b) => (a.last + ' ' + a.first).localeCompare(b.last + ' ' + b
 /* groupes : G1 / G2 (TP) et, si la classe a une 2e répartition, Ga / Gb */
 const G2SET = ['Ga', 'Gb'];
 const inGroup = (s, g) => g === 'all' || (G2SET.includes(g) ? s.g2 === g : s.group === g);
-const studentsOf = (cid, group = 'all') => DB.students.filter(s => s.cid === cid && inGroup(s, group)).sort(byName);
+const studentsOf = (cid, group = 'all') => { if (STU_C.n !== DB.students.length || STU_C.a !== DB.students) { STU_C.clear(); STU_C.n = DB.students.length; STU_C.a = DB.students; } const k = cid + '|' + group; let r = STU_C.get(k); if (!r) { r = DB.students.filter(s => s.cid === cid && inGroup(s, group)).sort(byName); STU_C.set(k, r); } return r.slice(); };
 const hasG2 = cid => !!(cls(cid) && cls(cid).g2) || DB.students.some(s => s.cid === cid && s.g2);
 const groupsOf = cid => [...(hasGroups(cid) ? ['G1', 'G2'] : []), ...(hasG2(cid) ? G2SET : [])];
 const stuGroups = s => [s.group, s.g2].filter(Boolean).join(' · ');
@@ -1630,9 +1650,29 @@ let STACK = [];
 function go(v) { STACK.push(V); V = v; closeLayer(); render(); $('.main')?.scrollTo(0, 0); }
 function back() { V = STACK.pop() || homeV(); closeLayer(); render(); }
 
+/* journal des erreurs (20 dernières, sur l'appareil) : visible dans Réglages → Sauvegarde → Diagnostic */
+const ERR_KEY = 'suivi-classe-errlog';
+function logErr(where, e) {
+  try { const l = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); l.push({t: new Date().toISOString(), v: APP_VERSION.n, w: String(where).slice(0, 60), m: String((e && (e.stack || e.message)) || e).slice(0, 600)}); localStorage.setItem(ERR_KEY, JSON.stringify(l.slice(-20))); } catch (x) {}
+}
+window.addEventListener('error', e => logErr('erreur', e.error || e.message));
+window.addEventListener('unhandledrejection', e => logErr('promesse', e.reason));
+let RENDER_FAIL = 0;
+/* filet de sécurité : un écran qui échoue ramène à l'emploi du temps ; si même cela échoue, écran de secours (données intactes, sauvegardables) */
 function render() {
+  if (TESTING) { renderCore(); return; }
+  try { renderCore(); RENDER_FAIL = 0; }
+  catch (e) {
+    logErr('écran ' + (V && V.name) + (V && V.tab ? '/' + V.tab : ''), e); RENDER_FAIL++;
+    if (RENDER_FAIL === 1) { try { closeModal(); } catch (x) {} V = homeV(); STACK = []; try { renderCore(); toast("Cet écran n'a pas pu s'afficher : retour à l'emploi du temps. Le problème est noté dans le diagnostic."); return; } catch (e2) { logErr('retour accueil', e2); } }
+    $('#app').innerHTML = `<main class="main"><div class="wrap" style="max-width:640px;padding-top:40px"><section class="card" style="display:flex;flex-direction:column;gap:12px">
+      <h2>Un problème d'affichage est survenu</h2><p>Vos données ne sont pas perdues. Vous pouvez les sauvegarder, puis recharger l'application.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="backup">Sauvegarder mes données</button><button class="btn" data-act="reload">Recharger</button><button class="btn" data-act="diag-copy">Copier le détail pour Claude</button></div></section></div></main>`;
+  }
+}
+function renderCore() {
   applyLook();
-  const app = $('#app'); SESS_CACHE = {}; hideAmen(); if (typeof hideHover === 'function') { hideHover(); hovEl = null; }
+  const app = $('#app'); SESS_CACHE = {}; memoClear(); hideAmen(); if (typeof hideHover === 'function') { hideHover(); hovEl = null; }
   if (V.name === 'today') app.innerHTML = V.tab === 'prog' ? viewProg() : V.tab === 'suivi' ? viewSuivi() : V.tab === 'salles' ? viewSalles() : (isNarrow() || V.mode === 'day') ? viewToday() : viewWeek();
   else if (V.name === 'grid') app.innerHTML = viewSession();
   else if (V.name === 'plan') app.innerHTML = viewPlan();
@@ -2227,12 +2267,12 @@ const SUM_POS = {actif: 'implication active', participe: 'participation', moteur
 const SUM_NEG = {bavarde: 'bavardages', samuse: 'dissipation', agite: 'agitation', passif: 'passivité', comportement: 'comportement à reprendre', securite: 'sécurité en TP'};
 /* séances suivies par l'élève sur la période (passées, non annulées, de ses groupes, hors absences) */
 function stuSesCount(s, per) {
-  const t = todayStr(), abs = new Set(DB.obs.filter(o => o.sid === s.id && o.cat === 'absent').map(o => o.ses));
+  const t = todayStr(), abs = new Set(obsOf(s.id).filter(o => o.cat === 'absent').map(o => o.ses));
   return classSessions(s.cid).filter(x => x.date >= per.s && x.date <= per.e && x.date <= t && !x.cancelled && (x.group === 'all' || inGroup(s, x.group)) && !abs.has(x.key)).length;
 }
 /* comptes « en séances » : une étiquette compte une fois par séance */
 function stuCounts(s, per) {
-  const obs = DB.obs.filter(o => o.sid === s.id && o.date >= per.s && o.date <= per.e && CAT[o.cat]), seen = new Set(), cnt = {};
+  const obs = obsOf(s.id).filter(o => o.date >= per.s && o.date <= per.e && CAT[o.cat]), seen = new Set(), cnt = {};
   obs.forEach(o => { const k = (o.ses || o.date) + '|' + o.cat; if (seen.has(k)) return; seen.add(k); cnt[o.cat] = (cnt[o.cat] || 0) + 1; });
   /* RAS automatiques : séances terminées dont le bilan a été fait, sans remarque pour l'élève */
   const has = new Set(obs.map(o => o.ses)); let auto = 0;
@@ -2376,7 +2416,7 @@ function sesKind(x, s, byKey) {
 const implKey = (sid, per) => sid + '|' + per.n + '|' + per.s;
 function implCalc(s, per) {
   const P = implP(), all = stuSessions(s, per), past = all.filter(sesEnded);
-  const byKey = new Map(); DB.obs.forEach(o => { if (o.sid !== s.id || !CAT[o.cat]) return; const a = byKey.get(o.ses); if (a) a.push(o); else byKey.set(o.ses, [o]); });
+  const byKey = new Map(); obsOf(s.id).forEach(o => { if (!CAT[o.cat]) return; const a = byKey.get(o.ses); if (a) a.push(o); else byKey.set(o.ses, [o]); });
   const k = all.length ? P.ref / all.length : 1, v = x => x * k;
   const caps = {comp: P.capComp, dev: P.capDev, org: P.capOrg, pas: P.capPas}, debt = {comp: 0, dev: 0, org: 0, pas: 0}, lost = {comp: 0, dev: 0, org: 0, pas: 0};
   let bonus = 0, repaid = 0, gained = 0, run = 0, streak = 0, nObs = 0, nFollow = 0, iso = 0, isoTot = 0, malus = 0; const hist = [], log = [];
@@ -2471,7 +2511,7 @@ function implCard(s, per) {
 /* alerte « à regarder » : RAS consécutifs juste avant cette séance */
 function rasRunBefore(s, ses) {
   const all = classSessions(s.cid).filter(x => !x.cancelled && x.date <= ses.date && x.key !== ses.key && (x.group === 'all' || inGroup(s, x.group)) && (x.date < ses.date || (x.start || '') < (ses.start || ses.label || '')));
-  const byKey = new Map(); DB.obs.forEach(o => { if (o.sid !== s.id || !CAT[o.cat]) return; const a = byKey.get(o.ses); if (a) a.push(o); else byKey.set(o.ses, [o]); });
+  const byKey = new Map(); obsOf(s.id).forEach(o => { if (!CAT[o.cat]) return; const a = byKey.get(o.ses); if (a) a.push(o); else byKey.set(o.ses, [o]); });
   let n = 0;
   for (let i = all.length - 1; i >= 0 && n < 10; i--) { const kd = sesKind(all[i], s, byKey); if (kd === 'abs' || kd === 'eval' || kd === 'none') continue; if (kd === 'ras') n++; else break; }
   return n;
@@ -2868,7 +2908,7 @@ function viewFiche() {
   const c = cls(s.cid), periods = periodsFor(c);
   if (V.p == null || V.p >= periods.length) V.p = currentPeriodIndex(periods);
   const per = periods[V.p];
-  const obs = DB.obs.filter(o => o.sid === s.id && o.date >= per.s && o.date <= per.e).sort((a, b) => b.date.localeCompare(a.date) || b.t - a.t);
+  const obs = obsOf(s.id).filter(o => o.date >= per.s && o.date <= per.e).sort((a, b) => b.date.localeCompare(a.date) || b.t - a.t);
   const cnt = stuCounts(s, per).cnt, nS = stuSesCount(s, per);
   const tot = t => obs.filter(o => CAT[o.cat]?.t === t).length;
   const bars = CATS.filter(x => (x.t === 'pos' || x.t === 'neg') && cnt[x.k]).sort((a, b) => cnt[b.k] - cnt[a.k]);
@@ -3208,8 +3248,37 @@ function setBackup() {
     </section>
     <section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:17px">Vérifier l'application</h3>
       <p class="small muted" style="margin:0">Lance une série de vérifications automatiques (emploi du temps, devoirs, groupes, salles, progression…) sur des élèves fictifs. Vos données ne sont pas touchées.</p>
-      <div><button class="btn" data-act="selftest">Vérifier l'application</button></div></section>`;
+      <div><button class="btn" data-act="selftest">Vérifier l'application</button></div></section>
+    <section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:17px">Diagnostic</h3>
+      <p class="small muted" style="margin:0">Mesure la vitesse des écrans avec vos données, sur cet appareil, et liste les derniers problèmes rencontrés. Rien n'est envoyé.</p>
+      <div id="diag-out">${DIAG ? diagHTML(DIAG) : ''}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="diag-run">Lancer le diagnostic</button>${DIAG ? '<button class="btn" data-act="diag-copy">Copier pour Claude</button>' : ''}</div></section>`;
 }
+/* ---------- diagnostic : temps de calcul de chaque écran, volume des données, erreurs récentes ---------- */
+let DIAG = null;
+async function diagRun() {
+  const keep = {V, STACK: STACK.slice()}, H = homeV(), out = {v: APP_VERSION.n, ua: navigator.userAgent.replace(/\s+/g, ' ').slice(0, 140), when: new Date().toLocaleString('fr-FR')};
+  out.data = {classes: DB.classes.length, eleves: DB.students.length, observations: DB.obs.length, seances: Object.keys(DB.content).length, notes: (DB.evals || []).length, base_ko: Math.round(JSON.stringify(DB).length / 1024), photos: Object.keys(PHOTOS).length};
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); out.data.stockage_mo = +(e.usage / 1048576).toFixed(1); out.data.quota_mo = Math.round(e.quota / 1048576); } } catch (e) {}
+  const time = (f, n = 3) => { const a = []; for (let i = 0; i < n; i++) { memoClear(); SESS_CACHE = {}; const t0 = performance.now(); f(); a.push(performance.now() - t0); } a.sort((x, y) => x - y); return Math.round(a[Math.floor(n / 2)]); };
+  const tabs = {edt: 'Emploi du temps', suivi: 'Suivi', prog: 'Progression', salles: 'Salles'}, t = {};
+  try {
+    for (const k of Object.keys(tabs)) { V = Object.assign({}, H, {tab: k}); t[tabs[k]] = time(() => k === 'edt' ? (isNarrow() ? viewToday() : viewWeek()) : k === 'suivi' ? viewSuivi() : k === 'prog' ? viewProg() : viewSalles()); }
+    const sl = slotsOn(todayStr())[0] || null; if (sl) { V = {name: 'grid', ses: sesFromSlot(todayStr(), sl), stab: 'contenu'}; t['Séance'] = time(() => viewSession()); }
+    t['Enregistrement'] = time(() => JSON.parse(JSON.stringify(DB)));
+  } catch (e) { logErr('diagnostic', e); }
+  V = keep.V; STACK = keep.STACK; out.ms = t;
+  try { out.err = JSON.parse(localStorage.getItem(ERR_KEY) || '[]').slice(-8); } catch (e) { out.err = []; }
+  DIAG = out; render();
+}
+function diagHTML(d) {
+  const lvl = ms => ms < 60 ? 'pos' : ms < 200 ? 'warn' : 'neg';
+  return `<table class="diagt"><tbody>${Object.entries(d.ms || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="${lvl(v)}"><b>${v} ms</b></td></tr>`).join('')}</tbody></table>
+    <p class="small muted" style="margin:6px 0 0">${d.data.classes} classes · ${d.data.eleves} élèves · ${d.data.observations} observations · ${d.data.seances} séances renseignées · base ${d.data.base_ko} Ko${d.data.stockage_mo != null ? ` · stockage ${d.data.stockage_mo} Mo sur ${d.data.quota_mo} Mo disponibles` : ''}</p>
+    <p class="small" style="margin:4px 0 0">${d.err.length ? `<b>${plural(d.err.length, 'problème récent', 'problèmes récents')}</b> : ${d.err.map(e => esc(e.t.slice(0, 16).replace('T', ' ') + ' · ' + e.w)).join(' ; ')}` : 'Aucun problème enregistré.'}</p>
+    <p class="small muted" style="margin:4px 0 0">Repères : moins de 60 ms, instantané ; de 60 à 200 ms, correct ; au-delà, à optimiser.</p>`;
+}
+const diagText = () => { const d = DIAG || {}; let e = []; try { e = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (x) {} return 'Diagnostic Suivi de classe\n' + JSON.stringify(Object.assign({}, d, {err: e}), null, 1); };
 
 /* ---------- auto-vérification : tests intégrés ----------
    Lancés par Réglages › Sauvegarde › « Vérifier l'application » (et avant chaque livraison).
@@ -3511,6 +3580,12 @@ async function runSelfTests() {
             ok(!!o && o.list.every(y => y.date >= g1.date), 'copie : l\'autre groupe de la même classe est proposé, séances suivantes');
             if (o && o.list[0]) { const to = (o.def || o.list[0]).key; copyContent(g1.key, to); const r = DB.content[to];
               eq([r.ch, r.items[0].label, r.items[0].st, 'rep' in r.items[0], r.hw[0].text, 'due' in r.hw[0], 'ln' in r.hw[0], r.note, !!r.ready], [3, 'TP 3', 'prev', false, 'exos', false, false, 'n', false], 'copie : chapitre, activités, travail (date recalée), commentaire ; ni « prête » ni coches'); } } } }
+      { const s0 = DB.students[0], n = obsOf(s0.id).length; DB.obs.push({id: 'zz', sid: s0.id, cid: s0.cid, date: todayStr(), cat: 'ras', t: 1});
+        ok(obsOf(s0.id).length === n + 1, 'cache des observations : une nouvelle observation est prise en compte tout de suite');
+        DB.obs.pop(); ok(obsOf(s0.id).length === n, 'cache des observations : suppression prise en compte');
+        const a = studentsOf(s0.cid); a.pop(); ok(studentsOf(s0.cid).length === a.length + 1, 'cache des élèves : la liste rendue est une copie');
+        const ns = {...s0, id: 'zz2', last: 'Zzz'}; DB.students.push(ns); ok(studentsOf(s0.cid).some(x => x.id === 'zz2'), 'cache des élèves : un nouvel élève apparaît'); DB.students.pop(); memoClear();
+        eq([fmtShort('2026-12-02'), fmtShort('2026-12-02')], [parseD('2026-12-02').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}), parseD('2026-12-02').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})], 'dates mises en cache : même résultat'); }
       { eq([hwPartDef({kind: 'manuel'}), hwPartDef({kind: 'cr'}), itPartDef({type: 'tp'}), itPartDef({type: 'eval'}), partOf({part: 'meth'}, 'exo'), partOf({part: 'none'}, 'exo')], ['exo', 'cours', 'cours', 'eval', 'meth', ''], 'devoirs à l\'écran : partie du classeur déduite du type, modifiable');
         const c0 = DB.classes[0], ss = classSessions(c0.id).filter(x => !x.cancelled && x.date >= todayStr()), p0 = ss[0];
         if (p0 && ss[1]) { DB.content[p0.key] = {items: [{type: 'act', label: 'Activité 3'}], hw: [{id: 'z1', kind: 'manuel', page: '45', nums: '3'}], pmsg: 'Calculatrice'};
@@ -5141,7 +5216,7 @@ function viewProg() {
     const now = hi && s.key === hi.key;
     const ev = !s.cancelled && hasEval(ct), gr = !s.cancelled && !ev && isGraded(ct);
     return `<button class="prow ${s.cancelled ? 'is-cancel' : ''} ${now ? 'is-now' : ''} ${ev ? 'has-eval' : ''} ${gr ? 'has-graded' : ''}" data-act="prog-open" data-key="${s.key}">
-      <span class="pd">${now ? `<span class="nowtag">${ongoing ? 'En cours' : s.date === t ? "Aujourd'hui" : 'Prochaine'}</span>` : ''}${cap(parseD(s.date).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}))}${s.start !== '99:99' ? '<br><span class="small muted">' + fmtT(s.start) + '</span>' : ''}${ev ? '<br><span class="btag ev">ÉVAL</span>' : gr ? '<br><span class="btag gr">NOTÉ</span>' : ''}</span>
+      <span class="pd">${now ? `<span class="nowtag">${ongoing ? 'En cours' : s.date === t ? "Aujourd'hui" : 'Prochaine'}</span>` : ''}${cap(fmtMemo('w' + s.date, () => parseD(s.date).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})))}${s.start !== '99:99' ? '<br><span class="small muted">' + fmtT(s.start) + '</span>' : ''}${ev ? '<br><span class="btag ev">ÉVAL</span>' : gr ? '<br><span class="btag gr">NOTÉ</span>' : ''}</span>
       <span class="pg">${s.group === 'all' ? '<span class="chip neu">Entière</span>' : `<span class="chip neu">${s.group}</span>`}</span>
       <span class="pc small">${ct && ct.ch != null ? 'Ch. ' + ct.ch : '—'}</span>
       <span class="pi">${items || (note ? '' : '<span class="small muted">—</span>')}${note}</span>
@@ -5228,7 +5303,7 @@ function checkListHTML(ses, ck) {
 }
 const sesOfEl = el => { const s = sesByKey(el.dataset.cid, el.dataset.key); return s ? {...s, cid: el.dataset.cid} : (V.ses && V.ses.key === el.dataset.key ? V.ses : null); };
 const sesByKey = (cid, key) => classSessions(cid).find(x => x.key === key) || null;
-const fmtDay = d => parseD(d).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+const fmtDay = d => fmtMemo('d' + d, () => parseD(d).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}));
 function itemsHTML(ct, showState) {
   return ct && ct.items.length ? ct.items.map(it => `<li>${ityChip(it.type)} ${esc(it.label || '')}${it.graded && (it.type === 'tp' || it.type === 'act') ? ' <span class="bnote">noté</span>' : ''}${showState && it.st === 'part' ? ' <span class="small st-part">(en partie)</span>' : ''}${showState && it.st === 'not' ? ' <span class="small st-not">(pas fait)</span>' : ''}${showState && it.st === 'done' ? ' <span class="small st-done">(fait)</span>' : ''}${it.rep ? ` <span class="small muted">→ reporté au ${fmtShort(it.rep)}</span>` : ''}</li>`).join('') : '';
 }
@@ -5696,6 +5771,9 @@ const ACT = {
     deliver(`suivi-${safeName(c.name)}-${type}-${safeName(per.n)}.csv`, buildExport(cid, per, type), 'text/csv', el.dataset.mode === 'share' ? 'share' : 'dl').then(ok => { if (ok) closeModal(); });
   },
   backup: () => backupModal(),
+  reload: () => { flushSave(); location.reload(); },
+  'diag-run': el => { el.disabled = true; el.textContent = 'Mesure en cours…'; setTimeout(diagRun, 30); },
+  'diag-copy': () => { const t = diagText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Diagnostic copié : collez-le dans la conversation avec Claude'), () => toast('Copie impossible sur cet appareil')); },
   'bk-share': () => doBackup('share'),
   'bk-dl': () => doBackup('dl'),
   'rs-go': async () => {
@@ -6311,7 +6389,9 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!e.target.closest('#amenpop') && (!el || el.dataset.act !== 'amen-pop')) hideAmen();
   if (!el) return;
-  const fn = ACT[el.dataset.act]; if (fn) fn(el, e);
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  if (TESTING) { fn(el, e); return; }
+  try { fn(el, e); } catch (err) { logErr('action ' + el.dataset.act, err); toast("Cette action n'a pas abouti. Le problème est noté dans le diagnostic."); try { render(); } catch (x) {} }
 });
 /* fiche élève : glisser à gauche / à droite, ou flèches du clavier, pour passer à l'élève suivant ou précédent */
 let SW0 = null;

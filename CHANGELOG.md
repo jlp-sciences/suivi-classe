@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.4 — 2 décembre 2026
+- Solidité : si un écran n'arrive pas à s'afficher, retour automatique à l'emploi du temps (et, en dernier recours, écran de secours pour sauvegarder ses données) ; une action qui échoue n'est plus bloquante ; les problèmes sont notés dans un journal sur l'appareil.
+- Rapidité : enregistrement regroupé (une seule écriture pour une rafale de touchers, et toujours à la fermeture) ; observations indexées par élève, listes d'élèves et dates mises en cache (Suivi et Progression plus rapides).
+- Réglages → Sauvegarde → Diagnostic : temps de chaque écran avec vos données, volume des données et stockage, problèmes récents, copie pour Claude.
+
 ## 4.3 — 29 novembre 2026
 - Plan projeté : chaque prénom s'affiche aussi grand que sa place le permet (taille ajustée automatiquement, y compris pendant le tirage au sort et quand la fenêtre change de taille).
 

@@ -1316,6 +1316,7 @@ button.wpill{cursor:pointer}
 @keyframes simpop{0%{transform:scale(1.18);box-shadow:0 0 0 4px #7B3FE4}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(123,63,228,0)}}
 .simroul{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:18px 42px;border-radius:24px;background:linear-gradient(135deg,#3B4CCA,#7B3FE4);color:#fff;font-size:clamp(28px,4.5vw,64px);font-weight:800;box-shadow:0 20px 60px rgba(40,30,120,.45);pointer-events:none;white-space:nowrap}
 .diagt{border-collapse:collapse;min-width:260px}.diagt td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line)}.diagt td.pos{color:var(--pos)}.diagt td.warn{color:var(--warn-ink)}.diagt td.neg{color:var(--neg)}
+.banner.warnb{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn-ink)}
 </style>
 </head>
 <body>
@@ -1350,8 +1351,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.4', d: '2026-12-02'};
-const SW_CACHE = 'suivi-classe-v46'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.5', d: '2026-12-10'};
+const SW_CACHE = 'suivi-classe-v47'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1511,7 +1512,9 @@ const Store = {
     });
     return {core, photos};
   },
-  saveCore() { return this.run('kv', 'readwrite', s => s.put(JSON.parse(JSON.stringify(DB)), 'db')); },
+  /* données et suivi de synchronisation écrits dans la même opération : ils ne peuvent jamais se décaler
+     (sinon un appareil pourrait croire que des éléments ont été supprimés et effacer les autres appareils) */
+  saveCore() { const withSM = !IS_DEMO && !TESTING && typeof SM === 'object' && SM && SM.m; return this.run('kv', 'readwrite', s => { s.put(JSON.parse(JSON.stringify(DB)), 'db'); if (withSM) s.put(JSON.parse(JSON.stringify(SM)), 'sync'); }); },
   putPhoto(id, url) { return this.run('photos', 'readwrite', s => s.put(url, id)); },
   delPhoto(id) { return this.run('photos', 'readwrite', s => s.delete(id)); },
   async replaceAll() {
@@ -1774,10 +1777,20 @@ function backupDue() {
   if (sl.length && lb !== t && nowMin() >= tMin(sl[sl.length - 1].end) && DB.obs.some(o => o.date === t)) return 'day';
   return null;
 }
+/* modifications locales qui ne partent pas sur OneDrive depuis longtemps (connexion à renouveler, erreur, hors ligne) */
+function notSynced() {
+  if (IS_DEMO || typeof syncConnected !== 'function' || !syncCfg() || !SM.dirty || SYNC.state === 'run') return null;
+  const age = Date.now() - (SM.last || 0); if (SM.last && age < 3 * 3600e3) return null;
+  const since = SM.last ? 'depuis ' + fmtSyncLong(SM.last).toLowerCase() : '';
+  if (!TOK.user || SYNC.state === 'relogin') return {title: 'Vos dernières modifications ne sont pas envoyées.', text: `La connexion à OneDrive doit être renouvelée (dernière synchronisation ${since}). Tant que ce n'est pas fait, vos autres appareils ne les ont pas.`, act: 'sync-login', btn: 'Se reconnecter'};
+  return {title: 'Vos dernières modifications ne sont pas envoyées.', text: `Dernière synchronisation ${since}. ${SYNC.state === 'err' && SYNC.msg ? SYNC.msg : 'Vérifiez la connexion puis synchronisez avant de travailler sur un autre appareil.'}`, act: 'sync-now', btn: 'Synchroniser'};
+}
 function banners() {
   let h = '';
   if (IS_DEMO) h += `<div class="banner"><p><strong>Version d'essai.</strong> Les élèves sont fictifs. N'y saisissez pas vos vraies classes : utilisez la version installée sur la tablette.</p></div>`;
   if (!STORAGE_OK && !IS_DEMO) h += `<div class="banner"><p>Ce navigateur ne permet pas d'enregistrer les données : elles seront perdues à la fermeture.</p></div>`;
+  const ns = notSynced();
+  if (ns) h += `<div class="banner warnb"><p><strong>${esc(ns.title)}</strong> ${esc(ns.text)}</p><button class="btn ink" data-act="${ns.act}">${ns.btn}</button></div>`;
   const due = backupDue();
   if (due && !IS_DEMO) {
     const msg = due === 'day' ? 'Les cours du jour sont terminés : pensez à sauvegarder.' : due === 'week' ? "Aucune sauvegarde depuis plus d'une semaine." : "Aucune sauvegarde n'a encore été faite.";
@@ -1952,7 +1965,7 @@ function viewWeek() {
   const wkCons = shown.flatMap(d => holidayOn(d) ? [] : councilsOn(d).concat(extrasOn(d).map(x => ({s: x.start, e: x.end}))));
   const t0 = valid.length || wkCons.length ? Math.floor(Math.min(...valid.map(x => tMin(x.start)), ...wkCons.map(k => tMin(k.s))) / 60) * 60 : 480;
   const t1 = valid.length || wkCons.length ? Math.ceil(Math.max(...valid.map(x => tMin(x.end)), ...wkCons.map(k => tMin(k.e))) / 60) * 60 : 1020;
-  const nb = (IS_DEMO ? 1 : 0) + (backupDue() && !IS_DEMO ? 1 : 0) + (!STORAGE_OK && !IS_DEMO ? 1 : 0);
+  const nb = (IS_DEMO ? 1 : 0) + (backupDue() && !IS_DEMO ? 1 : 0) + (!STORAGE_OK && !IS_DEMO ? 1 : 0) + (notSynced() ? 1 : 0);
   const avail = window.innerHeight - 57 - 58 - 26 - 30 - 6 - nb * 84 + WEEK_FIX;
   const PPM = Math.max(0.8, Math.min(2.4, avail / Math.max(60, t1 - t0)));
   const H = (t1 - t0) * PPM;
@@ -3249,10 +3262,36 @@ function setBackup() {
     <section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:17px">Vérifier l'application</h3>
       <p class="small muted" style="margin:0">Lance une série de vérifications automatiques (emploi du temps, devoirs, groupes, salles, progression…) sur des élèves fictifs. Vos données ne sont pas touchées.</p>
       <div><button class="btn" data-act="selftest">Vérifier l'application</button></div></section>
+    <section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:17px">Copies automatiques</h3>
+      <p class="small muted" style="margin:0">Une copie de vos données est faite chaque jour sur cet appareil, à l'ouverture (7 derniers jours). « Restaurer » remet l'appareil dans cet état ; les autres appareils suivront à la synchronisation.</p>
+      ${snapHTML()}</section>
     <section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:17px">Diagnostic</h3>
       <p class="small muted" style="margin:0">Mesure la vitesse des écrans avec vos données, sur cet appareil, et liste les derniers problèmes rencontrés. Rien n'est envoyé.</p>
       <div id="diag-out">${DIAG ? diagHTML(DIAG) : ''}</div>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="diag-run">Lancer le diagnostic</button>${DIAG ? '<button class="btn" data-act="diag-copy">Copier pour Claude</button>' : ''}</div></section>`;
+}
+/* ---------- copies automatiques : une par jour sur cet appareil, 7 jours gardés ---------- */
+const SNAP_N = 7; let SNAPS = null;
+async function snapDaily() {
+  if (IS_DEMO || TESTING || !STORAGE_OK || !DB.classes.length) return;
+  try {
+    const k = 'snap:' + todayStr();
+    const keys = (await Store.run('kv', 'readonly', s => s.getAllKeys())) || [];
+    if (!keys.includes(k)) await Store.run('kv', 'readwrite', s => s.put({at: Date.now(), v: APP_VERSION.n, db: JSON.parse(JSON.stringify(DB))}, k));
+    const old = keys.concat(k).filter(x => String(x).startsWith('snap:')).sort().reverse().slice(SNAP_N);
+    if (old.length) await Store.run('kv', 'readwrite', s => old.forEach(x => s.delete(x)));
+  } catch (e) { logErr('copie automatique', e); }
+}
+async function snapLoad() {
+  try { const keys = ((await Store.run('kv', 'readonly', s => s.getAllKeys())) || []).filter(x => String(x).startsWith('snap:')).sort().reverse();
+    SNAPS = []; for (const k of keys) { const v = await Store.run('kv', 'readonly', s => s.get(k)); if (v && v.db) SNAPS.push({k, at: v.at, n: (v.db.obs || []).length, c: (v.db.classes || []).length, sc: Object.keys(v.db.content || {}).length}); }
+  } catch (e) { SNAPS = []; }
+  if (V.name === 'settings') render();
+}
+function snapHTML() {
+  if (IS_DEMO) return '';
+  if (SNAPS === null) { snapLoad(); return '<p class="small muted">Chargement…</p>'; }
+  return SNAPS.length ? `<ul class="trl">${SNAPS.map(x => `<li><span><b>${esc(fmtSyncLong(x.at))}</b><br><span class="small muted">${x.c} classes · ${x.n} remarques · ${x.sc} séances renseignées</span></span><button class="btn" data-act="snap-restore" data-k="${x.k}">Restaurer</button></li>`).join('')}</ul>` : '<p class="small muted" style="margin:0">La première copie sera faite à la prochaine ouverture.</p>';
 }
 /* ---------- diagnostic : temps de calcul de chaque écran, volume des données, erreurs récentes ---------- */
 let DIAG = null;
@@ -3631,6 +3670,13 @@ async function runSelfTests() {
     });
 
     await group('Synchronisation : protections', async () => {
+      { const sm0 = SM, tr0 = TRASH; try { SM = freshSM(); TRASH = []; syncTrack();
+          const st = DB.obs.slice(0, 25), rem = {app: 'suivi-classe-sync', meta: {}, recs: {}};
+          st.forEach(o => { const p = 'obs:' + o.id; rem.meta[p] = {t: 5, h: SM.m[p].h}; rem.recs[p] = o; });
+          st.forEach(o => { SM.m['obs:' + o.id] = {t: Date.now(), d: 1}; });
+          const keep = DB.obs.slice(); DB.obs = DB.obs.filter(o => !st.includes(o));
+          const r = mergeWith(rem, {}); ok(r.bulk.length === 25 && !!r.push, 'garde-fou : 25 suppressions envoyées par cet appareil sont repérées avant l\'envoi');
+          DB.obs = keep; } finally { SM = sm0; TRASH = tr0; memoClear(); } }
       const sm0 = SM, tr0 = TRASH; SM = freshSM(); TRASH = [];
       try {
         syncTrack(); const L0 = Object.keys(SM.m).length; ok(L0 > 0, 'état de départ relevé');
@@ -5772,6 +5818,15 @@ const ACT = {
   },
   backup: () => backupModal(),
   reload: () => { flushSave(); location.reload(); },
+  'snap-restore': async el => {
+    const k = el.dataset.k, x = (SNAPS || []).find(y => y.k === k); if (!x) return;
+    if (!confirm(`Remettre cet appareil dans l'état du ${fmtSyncLong(x.at).toLowerCase()} (${x.n} remarques) ? Une copie de l'état actuel est gardée.`)) return;
+    try {
+      const v = await Store.run('kv', 'readonly', s => s.get(k)); if (!v || !v.db) return;
+      await Store.run('kv', 'readwrite', s => s.put({at: Date.now(), v: APP_VERSION.n, db: JSON.parse(JSON.stringify(DB))}, 'snap:avant-restauration'));
+      DB = migrate(v.db); SESS_CACHE = {}; memoClear(); save(); flushSave(); SNAPS = null; render(); toast('Copie restaurée. Synchronisez pour l\'envoyer à vos autres appareils.');
+    } catch (e) { logErr('restauration copie', e); toast('Restauration impossible.'); }
+  },
   'diag-run': el => { el.disabled = true; el.textContent = 'Mesure en cours…'; setTimeout(diagRun, 30); },
   'diag-copy': () => { const t = diagText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Diagnostic copié : collez-le dans la conversation avec Claude'), () => toast('Copie impossible sur cet appareil')); },
   'bk-share': () => doBackup('share'),
@@ -6160,6 +6215,8 @@ const ACT = {
       const has = SYNC_ARR.includes(c) ? (DB[c] || []).some(x => x && x.id === id) : SYNC_MAP.includes(c) ? (DB[c] || {})[id] !== undefined : true;
       if (!has) { putRec(p, v); n++; } });
     TRASH.splice(+el.dataset.i, 1); persistTrash(); SESS_CACHE = {}; save(); render(); toast(n ? `${plural(n, 'élément restauré', 'éléments restaurés')}.` : 'Tout était déjà présent.'); },
+  'bulk-keep': () => { (SYNC.pendingDel || []).forEach(p => { delete SM.m[p]; }); SYNC.pendingDel = null; closeModal(); persistSM().then(() => syncNow(true)); },
+  'bulk-ok': () => { SYNC.okDel = true; closeModal(); syncNow(true); },
   'sync-logout': () => { syncLogout(); render(); toast('Déconnecté de OneDrive. Les données restent sur cet appareil.'); },
   'sy-copy': () => { const v = redirectUri(); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Adresse copiée'), () => { $('#sy-uri').select(); toast('Sélectionnez puis copiez l\'adresse.'); }); },
   'sy-save': () => {
@@ -6697,7 +6754,7 @@ function trashSummary(t) {
   const L = {grades: ['note', 'notes'], evals: ['évaluation', 'évaluations'], obs: ['remarque', 'remarques'], students: ['élève', 'élèves'], notes: ['note de suivi', 'notes de suivi'], bul: ['appréciation', 'appréciations'], slots: ['créneau', 'créneaux'], classes: ['classe', 'classes']};
   return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([c, k]) => L[c] ? plural(k, L[c][0], L[c][1]) : `${k} ${c}`).join(', ');
 }
-const persistSM = () => STORAGE_OK && !IS_DEMO ? Store.run('kv', 'readwrite', s => s.put(JSON.parse(JSON.stringify(SM)), 'sync')).catch(() => {}) : Promise.resolve();
+const persistSM = () => STORAGE_OK && !IS_DEMO && !TESTING ? Store.saveCore().catch(e => logErr('enregistrement synchro', e)) : Promise.resolve();
 function resetSM() { SM = freshSM(); PH.clear(); syncTrack(); persistSM(); }
 
 /* fusion avec l'état « distant » (fichier OneDrive ou sauvegarde) ; `got` : photos téléchargées {sid: dataURL} */
@@ -6715,7 +6772,7 @@ function mergeWith(remote, got, opts = {}) {
   const R = recordsOf(DB, PHOTOS), L = SM.m, M = (remote && remote.meta) || {}, RR = (remote && remote.recs) || {};
   const fresh = !!remote && !DB.classes.length && (!SM.last || !!opts.keepLocal);
   const outMeta = {}, outRecs = {}, pushPhotos = [], delPhotos = [];
-  let changed = 0, needPush = !remote; const dels = [];
+  let changed = 0, needPush = !remote; const dels = [], bulk = [];
   const paths = new Set([...Object.keys(L), ...Object.keys(M)]);
   for (const p of paths) {
     const lm = L[p], rm = M[p], isPhoto = p.startsWith('photo:');
@@ -6745,6 +6802,7 @@ function mergeWith(remote, got, opts = {}) {
       outMeta[p] = lm; if (!lm.d && !isPhoto) outRecs[p] = R.get(p);
       if (!rm || rm.t !== lm.t || rm.h !== lm.h || !!rm.d !== !!lm.d) {
         needPush = true;
+        if (lm.d && rm && !rm.d && !isPhoto) bulk.push(p);
         if (isPhoto && !lm.d) pushPhotos.push(p.slice(6));
         if (isPhoto && lm.d && rm && !rm.d) delPhotos.push(p.slice(6));
       }
@@ -6753,7 +6811,15 @@ function mergeWith(remote, got, opts = {}) {
   if (changed) { SESS_CACHE = {}; if (!DB.rooms.length) DB.rooms = defaultRooms(); }
   if (dels.length >= TRASH_MIN) trashAdd(dels);
   syncTrack(); // aligne les empreintes après application
-  return {changed, push: needPush ? {app: 'suivi-classe-sync', v: 1, av: APP_VERSION.n, at: Date.now(), recs: outRecs, meta: outMeta} : null, pushPhotos, delPhotos};
+  return {changed, bulk, push: needPush ? {app: 'suivi-classe-sync', v: 1, av: APP_VERSION.n, at: Date.now(), recs: outRecs, meta: outMeta} : null, pushPhotos, delPhotos};
+}
+function bulkModal() {
+  const l = SYNC.pendingDel || []; if (!l.length) return;
+  const sum = trashSummary({items: l.map(p => [p])});
+  openModal(`<h2>Suppression importante</h2>
+    <p>Cet appareil s'apprête à supprimer <strong>${esc(sum)}</strong> sur vos autres appareils.</p>
+    <p class="small muted">Si vous n'avez rien supprimé volontairement (par exemple une classe), c'est que cet appareil n'a pas à jour : récupérez-les.</p>
+    <div class="ft"><button class="btn" data-act="bulk-ok">Oui, je les ai supprimés</button><button class="btn primary" data-act="bulk-keep">Non, les récupérer</button></div>`);
 }
 function afterApply(n) {
   if (STORAGE_OK) Store.saveCore().catch(() => {});
@@ -6894,6 +6960,12 @@ async function syncNow(manual) {
       }
       const res = mergeWith(remote, got);
       if (res.changed) { total += res.changed; afterApply(0); }
+      /* garde-fou : cet appareil s'apprête à supprimer beaucoup d'éléments chez les autres → on s'arrête et on demande */
+      if (res.push && res.bulk.length >= TRASH_MIN && !SYNC.okDel) {
+        SYNC.pendingDel = res.bulk; SM.dirty = true; await persistSM();
+        throw syncErr('bulk', 0, String(res.bulk.length));
+      }
+      SYNC.okDel = false; SYNC.pendingDel = null;
       if (res.push) {
         await pool(res.pushPhotos.filter(sid => PHOTOS[sid]), 3, sid => remotePut('p-' + sid + '.txt', new Blob([PHOTOS[sid]], {type: 'text/plain'}), null, true));
         await pool(res.delPhotos, 3, sid => gfetch(`${AR}:/${encodeURIComponent('p-' + sid + '.txt')}`, {method: 'DELETE'}).catch(() => {}));
@@ -6913,6 +6985,7 @@ async function syncNow(manual) {
     persistSM();
     if (e.kind === 'relogin') setSync('relogin');
     else if (!e.kind || !navigator.onLine) setSync('offline');
+    else if (e.kind === 'bulk') { setSync('err', `Cet appareil s'apprête à supprimer ${e.message} éléments sur vos autres appareils. Synchronisation en pause : confirmez ou récupérez-les.`); if (!$('#modal').innerHTML) bulkModal(); }
     else setSync('err', e.kind === 'newer' ? `Un autre appareil utilise la version ${e.message} : mettez à jour celui-ci (fermez complètement l'application puis rouvrez-la). Synchronisation suspendue d'ici là, rien n'est perdu.` : e.kind === 'format' ? 'Fichier de synchronisation illisible.' : e.status === 403 ? 'Accès refusé par OneDrive.' : e.status === 507 ? 'OneDrive est plein.' : 'Erreur OneDrive' + (e.status ? ' (' + e.status + ')' : '') + '.');
     if (manual) toast(SYNC.state === 'relogin' ? 'Reconnexion à OneDrive nécessaire.' : SYNC.state === 'offline' ? 'Pas de réseau : nouvel essai plus tard.' : SYNC.msg);
   } finally {
@@ -7119,6 +7192,7 @@ async function init() {
   if (!DB.settings.catchInit && DB.classes.length) { backfillCatchups(); save(); }
   if (!IS_DEMO) restoreNav();
   render();
+  snapDaily();
   if (DB.settings.appVersion !== APP_VERSION.n) {
     const first = !DB.settings.appVersion && !DB.classes.length;
     DB.settings.appVersion = APP_VERSION.n; save();

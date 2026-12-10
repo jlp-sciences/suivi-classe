@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 4.5 — 10 décembre 2026
+- Synchronisation sûre : les données et le suivi de synchronisation sont enregistrés ensemble, en une seule opération (ils ne peuvent plus se décaler).
+- Garde-fou : si un appareil s'apprête à supprimer 20 éléments ou plus sur les autres appareils, la synchronisation s'arrête et demande confirmation (« Oui, je les ai supprimés » / « Non, les récupérer »).
+- Alerte bien visible quand des modifications ne sont pas envoyées sur OneDrive depuis plus de 3 heures (connexion à renouveler, erreur…).
+- Copies automatiques : une par jour sur chaque appareil, 7 jours gardés, restaurables dans Réglages → Sauvegarde.
+
 ## 4.4 — 2 décembre 2026
 - Solidité : si un écran n'arrive pas à s'afficher, retour automatique à l'emploi du temps (et, en dernier recours, écran de secours pour sauvegarder ses données) ; une action qui échoue n'est plus bloquante ; les problèmes sont notés dans un journal sur l'appareil.
 - Rapidité : enregistrement regroupé (une seule écriture pour une rafale de touchers, et toujours à la fermeture) ; observations indexées par élève, listes d'élèves et dates mises en cache (Suivi et Progression plus rapides).

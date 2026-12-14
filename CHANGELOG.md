@@ -4,6 +4,9 @@
 - Devoirs à l'écran : on passe d'abord par un écran de préparation (message, précisions, parties, documents, aperçu), puis « Projeter ». La projection n'affiche plus aucun bouton de modification ; « Fermer » ramène à la préparation. Préparable sur téléphone (sans projection).
 - Annoncer une évaluation : rattachée à une séance (par défaut la prochaine, avec l'autre groupe la même semaine) ou à une date libre (créneau dédié, horaire et lieu), avec « À réviser ». Affichée à chaque projection jusqu'au jour de l'évaluation, et reprise dans le texte pour École Directe. Les évaluations prévues dans la progression peuvent être affichées d'un geste.
 - Correction : les fenêtres ouvertes depuis l'écran des devoirs s'affichaient derrière lui.
+- Fille / garçon : nouvelle colonne ♀ / ♂ dans Réglages › Classes et élèves (compteur par classe). Sert aussi aux accords des appréciations.
+- Tirage au sort du plan : « Un par un » ou « Par binômes » (deux places voisines d'un îlot ou d'une paillasse), et « Mixité » : un maximum de binômes fille-garçon, îlots équilibrés. Les élèves « à séparer » et « ensemble » restent prioritaires ; un élève restant rejoint un îlot déjà occupé.
+- « Simuler » : 4ᵉ animation, binôme par binôme.
 
 ## 4.5 — 10 décembre 2026
 - Synchronisation sûre : les données et le suivi de synchronisation sont enregistrés ensemble, en une seule opération (ils ne peuvent plus se décaler).

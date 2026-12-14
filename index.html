@@ -862,6 +862,12 @@ button.wpill{cursor:pointer}
 /* délégués */
 .dlg{display:inline-grid;place-items:center;box-sizing:border-box;width:16px;height:16px;margin-left:5px;border-radius:4px;border:1.5px solid var(--ink);background:var(--ink);color:var(--surface);font-size:10.5px;font-weight:800;font-style:normal;line-height:1;vertical-align:2px;font-family:var(--sans,inherit)}
 .dlg.sup{background:transparent;border:1.5px dashed var(--muted);color:var(--muted)}
+.mini-tg.sx{font-size:19px;line-height:1;min-width:34px;padding:0 6px;font-weight:700}
+.mini-tg.sx.f[aria-pressed="true"]{background:#DB2777;color:#fff;border-color:#DB2777}
+.mini-tg.sx.m[aria-pressed="true"]{background:#2563EB;color:#fff;border-color:#2563EB}
+.drawopt{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.drawopt b.sx{font-weight:700;margin-left:2px}.drawopt b.sx.f{color:#DB2777}.drawopt b.sx.m{color:#2563EB}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc-ink,var(--acc));text-decoration:underline;cursor:pointer}
 .mini-tg.dl[aria-pressed="true"]{background:#FBF1D9;color:#7A5600;border-color:#E9D39C}
 .proj .dlg{display:none}
 /* suivi en grille */
@@ -3113,6 +3119,7 @@ function setClasses() {
   const ga = list.filter(s => s.g2 === 'Ga').length, gb = list.filter(s => s.g2 === 'Gb').length;
   const rows = list.map(s => `<li><span class="thumb">${photoHTML(s)}</span>
       <span class="nm">${esc(s.last.toUpperCase())} ${esc(s.first)}</span>
+      <span class="amtg sxtg">${['f', 'm'].map(x => `<button type="button" class="mini-tg sx ${x}" data-act="sex" data-sid="${s.id}" data-v="${x}" aria-pressed="${s.sex === x}" title="${x === 'f' ? 'Fille' : 'Garçon'}" aria-label="${x === 'f' ? 'Fille' : 'Garçon'}">${x === 'f' ? '♀' : '♂'}</button>`).join('')}</span>
       <span class="amtg"><button type="button" class="mini-tg dl" data-act="stu-dl" data-v="d" data-sid="${s.id}" aria-pressed="${s.dl === 'd'}" title="Délégué(e)"><span class="dlg" aria-hidden="true">D</span> Dél.</button><button type="button" class="mini-tg dl" data-act="stu-dl" data-v="s" data-sid="${s.id}" aria-pressed="${s.dl === 's'}" title="Suppléant(e)"><span class="dlg sup" aria-hidden="true">S</span> Sup.</button><button type="button" class="mini-tg pap" data-act="stu-flag" data-f="pap" data-sid="${s.id}" aria-pressed="${!!s.pap}" title="PAP">PAP</button><button type="button" class="mini-tg pai" data-act="stu-flag" data-f="pai" data-sid="${s.id}" aria-pressed="${!!s.pai}" title="PAI">PAI</button></span>
       <select data-chg="group" data-sid="${s.id}" aria-label="Demi-groupe de ${esc(s.first)}"><option value="" ${!s.group ? 'selected' : ''}>—</option><option ${s.group === 'G1' ? 'selected' : ''}>G1</option><option ${s.group === 'G2' ? 'selected' : ''}>G2</option></select>${twoG ? `<select data-chg="group2" data-sid="${s.id}" aria-label="Groupe a / b de ${esc(s.first)}"><option value="" ${!s.g2 ? 'selected' : ''}>—</option><option ${s.g2 === 'Ga' ? 'selected' : ''}>Ga</option><option ${s.g2 === 'Gb' ? 'selected' : ''}>Gb</option></select>` : ''}
       <span class="btn filebtn" style="min-height:40px">Photo<input type="file" accept="image/*" data-chg="photo" data-sid="${s.id}" aria-label="Photo de ${esc(s.first)}"></span>
@@ -3128,7 +3135,7 @@ function setClasses() {
         return `<div class="shch"><span class="lbl" style="margin:0">Chapitres communs avec</span>${others.map(x => `<button type="button" class="gchip" data-act="ch-share" data-cid="${c.id}" data-other="${x.id}" style="--cc:${ccol(x)}" aria-pressed="${levelOf(x) === lv}">${dot(x)}${esc(x.name)}</button>`).join('')}
           <span class="small muted" style="flex-basis:100%">Les classes cochées utilisent la même liste de chapitres (numéros et titres). Le contenu des séances reste propre à chaque classe.</span></div>`; })() : ''}
       <div class="swatches" role="group" aria-label="Couleur de la classe">${CLASS_COLORS.map(([h, n]) => `<button type="button" class="sw" style="--sw:${CMAP[h] || h}" aria-label="${n}" aria-pressed="${c.color === h}" data-act="class-color" data-cid="${c.id}" data-col="${h}"></button>`).join('')}</div>
-      <p class="small muted" style="margin:0">${plural(list.length, 'élève')} · G1 : ${g1} · G2 : ${g2}${twoG ? ` · Ga : ${ga} · Gb : ${gb}` : ''} · ${plural(list.filter(s => PHOTOS[s.id]).length, 'photo')}</p>
+      <p class="small muted" style="margin:0">${plural(list.length, 'élève')} · G1 : ${g1} · G2 : ${g2}${twoG ? ` · Ga : ${ga} · Gb : ${gb}` : ''} · ${plural(list.filter(s => PHOTOS[s.id]).length, 'photo')} · ♀ ${list.filter(s => s.sex === 'f').length} · ♂ ${list.filter(s => s.sex === 'm').length}${list.some(s => s.sex !== 'f' && s.sex !== 'm') ? ` · <b>${list.filter(s => s.sex !== 'f' && s.sex !== 'm').length} sans ♀/♂</b>` : ''}</p>
       <label class="check"><input type="checkbox" data-chg="class-g2" data-cid="${c.id}" ${twoG ? 'checked' : ''} ${list.some(s => s.g2) ? 'disabled' : ''}> <span>Deuxième répartition en demi-groupes <b>Ga / Gb</b> <span class="small muted">(groupes différents de G1 / G2${list.some(s => s.g2) ? ' · videz les Ga / Gb pour la retirer' : ''})</span></span></label>
       <div class="row">
         <button class="btn primary" data-act="imp-open">Importer une liste</button>
@@ -3507,6 +3514,15 @@ async function runSelfTests() {
       const where = id => use.find(u => (r.g[u] || []).includes(id));
       ok(new Set([ids[0], ids[1], ids[2]].map(where)).size === 1, '« Ensemble » : groupe réuni');
       ok(where(ids[3]) !== where(ids[4]), '« À séparer » : élèves séparés');
+      { delete DB.tog[c.id]; const sx0 = ids.map(id => stu(id).sex); ids.forEach((id, i) => { stu(id).sex = i % 5 < 3 ? 'f' : 'm'; });
+        const nf = ids.filter(id => stu(id).sex === 'f').length, nm0 = ids.length - nf, r2 = rooms.find(x => x.id === 'lab-pc2'), u2 = roomUnits(r2).map(u => u.num);
+        const rb = randomPlacement(c.id, 'G1', r2, u2, {bin: true, mix: true}), cells = u2.map(u => rb.g[u] || []);
+        let mixed = 0, lone = 0; cells.forEach(a => { for (let i = 0; i < a.length; i += 2) { if (a[i] && a[i + 1]) { if (stu(a[i]).sex !== stu(a[i + 1]).sex) mixed++; } else if (a[i] || a[i + 1]) lone++; } });
+        ok(cells.flat().filter(Boolean).length === ids.length && mixed === Math.min(nf, nm0) && lone <= 1, 'tirage par binômes : côte à côte, un maximum de binômes fille-garçon (' + mixed + ')');
+        const w2 = id => u2.find(u => (rb.g[u] || []).includes(id)); ok(w2(ids[3]) !== w2(ids[4]), 'tirage par binômes : « à séparer » respecté');
+        const ro = randomPlacement(c.id, 'G1', r2, u2, {mix: true}), imb = u2.map(u => { const a = (ro.g[u] || []).filter(Boolean); return Math.abs(a.filter(id => stu(id).sex === 'f').length * 2 - a.length); });
+        ok(Math.max(...imb) <= Math.abs(nf - nm0) && ro.conflicts === 0, 'tirage un par un avec mixité : îlots équilibrés filles / garçons');
+        ids.forEach((id, i) => { stu(id).sex = sx0[i]; }); }
       delete DB.tog[c.id]; delete DB.sep[c.id];
     });
 
@@ -4305,8 +4321,22 @@ function conflictNums(pl, cid, room) {
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const togGroups = cid => (DB.tog[cid] || []).map(g => g.filter(id => stu(id))).filter(g => g.length > 1);
-/* tirage : seulement dans les îlots choisis (use), élèves « à mettre ensemble » regroupés, paires « à séparer » évitées */
-function randomPlacement(cid, group, room, use) {
+/* tirage : seulement dans les îlots choisis (use), élèves « à mettre ensemble » regroupés, paires « à séparer » évitées
+   4.6 : opt.bin = par binômes (places voisines 0-1, 2-3, 4-5 de chaque îlot / paillasse) · opt.mix = mixité fille-garçon */
+const sexOf = id => { const s = stu(id); return s && (s.sex === 'f' || s.sex === 'm') ? s.sex : ''; };
+function interleaveSex(ids) { const F = ids.filter(id => sexOf(id) === 'f'), M = ids.filter(id => sexOf(id) === 'm'), U = ids.filter(id => !sexOf(id)), out = [];
+  const a = F.length >= M.length ? F : M, b = a === F ? M : F; while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); }
+  U.forEach(id => out.splice(Math.floor(Math.random() * (out.length + 1)), 0, id)); return out; }
+/* places d'une unité : binômes sur (0,1), (2,3)… ; avec mixité, une fille et un garçon par binôme quand c'est possible */
+function arrangeUnit(mem, size, mix) {
+  const slots = shuffle([...Array(Math.floor(size / 2)).keys()]), arr = Array(size).fill(null);
+  const ord = mix ? interleaveSex(shuffle(mem)) : shuffle(mem), pairs = [];
+  for (let i = 0; i < ord.length; i += 2) pairs.push(shuffle(ord.slice(i, i + 2)));
+  pairs.forEach((pr, k) => { const sl = slots[k]; pr.forEach((id, j) => { const at = sl != null && arr[sl * 2 + j] === null ? sl * 2 + j : arr.indexOf(null); if (at >= 0) arr[at] = id; }); });
+  return arr;
+}
+function randomPlacement(cid, group, room, use, opt) {
+  opt = opt || {}; const bin = !!opt.bin, mix = !!opt.mix;
   const ids = studentsOf(cid, group).map(s => s.id), all = roomUnits(room);
   const chosen = use && use.length;
   const units = chosen ? all.filter(u => use.includes(u.num)) : all;
@@ -4317,32 +4347,51 @@ function randomPlacement(cid, group, room, use) {
   if (!chosen) { k = 1; while (k < units.length && units.slice(0, k).reduce((a, u) => a + u.size, 0) < n) k++; }
   const pairs = sepPairs(cid), idSet = new Set(ids);
   const groups = togGroups(cid).map(g => g.filter(id => idSet.has(id))).filter(g => g.length > 1).sort((a, b) => b.length - a.length);
-  let best = null, bestScore = Infinity, bestC = 0, bestT = 0;
+  const nF = ids.filter(id => sexOf(id) === 'f').length, nM = ids.filter(id => sexOf(id) === 'm').length;
+  let best = null, bestScore = Infinity, bestC = 0, bestT = 0, bestNm = 0;
   for (let tr = 0; tr < 600 && bestScore > 0; tr++) {
     const sel = (chosen ? units : shuffle(units).slice(0, k)).slice().sort((a, b) => a.num - b.num);
     const slots = shuffle(sel.map(u => ({u, m: []})));
     const placed = new Set();
     const free = x => x.u.size - x.m.length;
-    for (const g of groups) { // un groupe « ensemble » : de préférence dans un îlot vide qui peut l'accueillir
-      const todo = g.filter(id => !placed.has(id)); if (!todo.length) continue;
-      const cands = shuffle(slots).filter(x => free(x) >= todo.length).sort((a, b) => a.m.length - b.m.length);
-      const tgt = cands[0] || slots.slice().sort((a, b) => free(b) - free(a))[0];
-      todo.forEach(id => { if (free(tgt) > 0) { tgt.m.push(id); placed.add(id); } });
+    if (bin) {
+      /* 1. former les binômes : d'abord les élèves « ensemble », puis fille-garçon, puis le reste */
+      const pool = shuffle(ids).slice(0, n), inPool = new Set(pool), used = new Set(), prs = [];
+      groups.forEach(g => { const t = shuffle(g.filter(id => inPool.has(id) && !used.has(id))); while (t.length >= 2) { const a = t.pop(), b2 = t.pop(); prs.push([a, b2]); used.add(a); used.add(b2); } });
+      let rest = pool.filter(id => !used.has(id));
+      if (mix) { const F = rest.filter(id => sexOf(id) === 'f'), M = rest.filter(id => sexOf(id) === 'm'); while (F.length && M.length) prs.push([F.pop(), M.pop()]); rest = shuffle(F.concat(M, rest.filter(id => !sexOf(id)))); }
+      while (rest.length >= 2) prs.push([rest.pop(), rest.pop()]);
+      const singles = rest;
+      /* 2. un binôme par emplacement de 2 places, toujours vers l'unité la moins remplie */
+      const pslots = x => Math.floor(x.u.size / 2) - Math.floor(x.m.length / 2);
+      shuffle(prs).forEach(pr => { const open = shuffle(slots).filter(x => pslots(x) > 0 && x.m.length % 2 === 0).sort((a, b) => a.m.length - b.m.length);
+        if (open.length) { open[0].m.push(...pr); pr.forEach(id => placed.add(id)); } else singles.push(...pr); });
+      singles.forEach(id => { const open = shuffle(slots).filter(x => free(x) > 0).sort((a, b) => (!a.m.length) - (!b.m.length) || a.m.length - b.m.length); if (open.length) { open[0].m.push(id); placed.add(id); } });
+    } else {
+      for (const g of groups) { // un groupe « ensemble » : de préférence dans un îlot vide qui peut l'accueillir
+        const todo = g.filter(id => !placed.has(id)); if (!todo.length) continue;
+        const cands = shuffle(slots).filter(x => free(x) >= todo.length).sort((a, b) => a.m.length - b.m.length);
+        const tgt = cands[0] || slots.slice().sort((a, b) => free(b) - free(a))[0];
+        todo.forEach(id => { if (free(tgt) > 0) { tgt.m.push(id); placed.add(id); } });
+      }
+      /* les autres : toujours vers l'îlot le moins rempli (répartition équilibrée) ; avec mixité, filles et garçons en alternance */
+      for (const id of (mix ? interleaveSex(shuffle(ids)) : shuffle(ids))) {
+        if (placed.has(id) || placed.size >= n) continue;
+        const open = shuffle(slots).filter(x => free(x) > 0); if (!open.length) break;
+        const x = open.sort((a, b) => a.m.length - b.m.length)[0]; x.m.push(id); placed.add(id);
+      }
     }
-    /* les autres : toujours vers l'îlot le moins rempli (répartition équilibrée) */
-    for (const id of shuffle(ids)) {
-      if (placed.has(id) || placed.size >= n) continue;
-      const open = shuffle(slots).filter(x => free(x) > 0); if (!open.length) break;
-      const x = open.sort((a, b) => a.m.length - b.m.length)[0]; x.m.push(id); placed.add(id);
-    }
-    const g = {}; slots.forEach(x => { const arr = x.m.slice(); while (arr.length < x.u.size) arr.push(null); g[x.u.num] = shuffle(arr); });
+    const g = {}; slots.forEach(x => { if (bin) { const arr = Array(x.u.size).fill(null), ps = shuffle([...Array(Math.floor(x.u.size / 2)).keys()]); for (let i = 0, q = 0; i < x.m.length; i += 2, q++) { const pr = shuffle(x.m.slice(i, i + 2)), sl = ps[q]; pr.forEach((id, j) => { const at = sl != null && sl * 2 + j < x.u.size && arr[sl * 2 + j] == null ? sl * 2 + j : arr.indexOf(null); arr[at] = id; }); } g[x.u.num] = arr; } else g[x.u.num] = arrangeUnit(x.m, x.u.size, mix); });
     let c = 0; Object.values(g).forEach(arr => { const m = new Set(arr); pairs.forEach(([a, b2]) => { if (m.has(a) && m.has(b2)) c++; }); });
     let t = 0; groups.forEach(gr => { const where = new Set(gr.map(id => Object.keys(g).find(num => g[num].includes(id)))); t += where.size - 1; });
     const sz = slots.map(x => x.m.length), spread = Math.max(...sz) - Math.min(...sz);
-    const score = c * 1000 + t * 10 + Math.max(0, spread - 1);
-    if (score < bestScore) { best = g; bestScore = score; bestC = c; bestT = t; }
+    /* mixité : binômes voisins de même sexe, et îlots déséquilibrés */
+    let nm = 0, imb = 0; if (mix) Object.values(g).forEach(arr => { for (let i = 0; i + 1 < arr.length; i += 2) { const a = sexOf(arr[i]), b2 = sexOf(arr[i + 1]); if (a && b2 && a === b2) nm++; } const f = arr.filter(id => sexOf(id) === 'f').length, m = arr.filter(id => sexOf(id) === 'm').length; imb += Math.max(0, Math.abs(f - m) - 1); });
+    const nmMin = mix ? Math.max(0, Math.floor((Math.max(nF, nM) - Math.min(nF, nM)) / 2)) : 0;
+    const score = c * 1000 + t * 10 + Math.max(0, nm - nmMin) * 3 + (bin ? 0 : imb) + Math.max(0, spread - (bin ? 2 : 1));
+    if (score < bestScore) { best = g; bestScore = score; bestC = c; bestT = t; bestNm = nm; }
   }
-  return {g: best, conflicts: bestC, split: bestT, unplaced: ids.length - n};
+  return {g: best, conflicts: bestC, split: bestT, unplaced: ids.length - n, sameSex: bestNm};
 }
 
 /* fantôme des absences (nombre dans le corps) */
@@ -4421,7 +4470,7 @@ function renderRoom(room, o) {
         let inner;
         if (ed) inner = '<span class="seat ghost"></span>';
         else { const sv = validSid(members[q.i], o.cid, o.group); if (sv) filled++; inner = seatHTML(sv, num, q.i, o); }
-        parts.push(`<span class="ss" data-u="${num}" style="${rel(q)}">${inner}</span>`);
+        parts.push(`<span class="ss" data-u="${num}" data-p="${num}-${Math.floor(q.i / 2)}" style="${rel(q)}">${inner}</span>`);
       });
       const lb = L.labels.find(l => l.u === u);
       const longAttr = o.mode === 'plan' && !o.ro ? `data-long="unit" data-num="${num}"` : '';
@@ -4489,7 +4538,10 @@ function viewPlan() {
   const o = {mode: 'plan', pl, sum, conflicts, cid: ctx.cid, group: ctx.group, ses: ctx.ses, edit, selSid: V.selSid, teacher: tv, pick: V.pick || null};
   if (V.pick) { const cap = roomUnits(room).filter(u => V.pick.includes(u.num)).reduce((a, u) => a + u.size, 0);
     ban = `<div class="banner ${cap < studs.length ? 'bad' : 'ok'}"><p><strong>Tirage au sort :</strong> touchez les ${room.kind === 'ilots' ? 'îlots' : 'paillasses'} à occuper (${plural(cap, 'place')} pour ${plural(studs.length, 'élève')}).</p>
-      <button class="btn" data-act="pick-all">Tous</button><button class="btn" data-act="pick-none">Aucun</button><button class="btn ghost" data-act="pick-cancel">Annuler</button><button class="btn primary" data-act="pick-go">Tirer au sort</button></div>`; nb = 1; }
+      <button class="btn" data-act="pick-all">Tous</button><button class="btn" data-act="pick-none">Aucun</button><button class="btn ghost" data-act="pick-cancel">Annuler</button><button class="btn primary" data-act="pick-go">Tirer au sort</button>
+      <div class="drawopt"><div class="seg" role="group" style="--n:2;width:auto"><button type="button" data-act="draw-bin" data-v="0" aria-pressed="${!V.dbin}">Un par un</button><button type="button" data-act="draw-bin" data-v="1" aria-pressed="${!!V.dbin}">Par binômes</button></div>
+        <label class="check"><input type="checkbox" data-act="draw-mix" ${V.dmix ? 'checked' : ''}> <span>Mixité <b class="sx f">♀</b><b class="sx m">♂</b></span></label>
+        ${(() => { const nu = studs.filter(s => s.sex !== 'f' && s.sex !== 'm').length, nf = studs.filter(s => s.sex === 'f').length; return V.dmix ? `<span class="small muted">${nu ? `${plural(nu, 'élève')} sans ♀/♂ : <button type="button" class="linkbtn" data-act="sex-set" data-cid="${ctx.cid}">compléter</button>` : `${plural(nf, 'fille')} · ${plural(studs.length - nf, 'garçon')}`}</span>` : ''; })()}</div></div>`; nb = 2; }
   const tvBtn = `<button class="btn" data-act="tv" aria-pressed="${tv}" title="Basculer entre la vue depuis le tableau (prof) et la vue des élèves">${tv ? 'Vue prof' : 'Vue élèves'}</button>`;
   const word = room.kind === 'ilots' ? 'îlots' : 'binômes';
   const unplHTML = unpl.map(s => `<button type="button" class="seat ${V.selSid === s.id ? 'sel' : ''}" data-act="unpl" data-sid="${s.id}"><span class="sp">${photoHTML(s)}</span><span class="st"><span class="sn">${shortName(s)}</span></span></button>`).join('');
@@ -6009,14 +6061,17 @@ const ACT = {
   'plan-edit': () => { V.edit = !V.edit; V.selSid = null; V.hideFlags = true; renderKeep(); },
   'plan-random-edit': () => { V.edit = true; V.hideFlags = true; ACT['plan-pick'](); },
   'plan-pick': () => { const ctx = planCtx(), room = roomById(ctx.rid); if (!room) return; const pl = getPlace(ctx.cid, ctx.group, room, false), nums = roomUnits(room).map(u => u.num);
-    V.pick = pl && pl.use && pl.use.length ? pl.use.filter(n => nums.includes(n)) : nums; if (!V.pick.length) V.pick = nums; V.selSid = null; renderKeep(); },
+    V.pick = pl && pl.use && pl.use.length ? pl.use.filter(n => nums.includes(n)) : nums; if (!V.pick.length) V.pick = nums; V.dbin = !!(pl && pl.bin); V.dmix = pl && pl.mix != null ? !!pl.mix : true; V.selSid = null; renderKeep(); },
+  'draw-bin': el => { V.dbin = el.dataset.v === '1'; renderKeep(); },
+  'draw-mix': el => { V.dmix = el.checked; renderKeep(); },
+  'sex-set': el => { V.pick = null; go({name: 'settings', tab: 'classes', cid: el.dataset.cid}); },
   'pick-unit': el => { const n = el.dataset.num; V.pick = V.pick.includes(n) ? V.pick.filter(x => x !== n) : V.pick.concat(n); renderKeep(); },
   'pick-all': () => { const room = roomById(planCtx().rid); V.pick = roomUnits(room).map(u => u.num); renderKeep(); },
   'pick-none': () => { V.pick = []; renderKeep(); },
   'pick-cancel': () => { V.pick = null; renderKeep(); },
   'pick-go': () => { if (!V.pick || !V.pick.length) { toast('Choisissez au moins un îlot ou une paillasse.'); return; } const ctx = planCtx(), room = roomById(ctx.rid);
     const nSt = studentsOf(ctx.cid, ctx.group).length; if (V.pick.length > nSt) { const x = V.pick.length - nSt; toast(`${V.pick.length} îlots ou paillasses pour ${nSt} élève${nSt > 1 ? 's' : ''} : désélectionnez-en ${x}.`); return; }
-    const capSel = roomUnits(room).filter(u => V.pick.includes(u.num)).reduce((a, u) => a + u.size, 0); if (capSel < nSt) { toast(`Pas assez de places : ${capSel} places pour ${nSt} élèves : ajoutez des îlots ou paillasses.`); return; } const pl = getPlace(ctx.cid, ctx.group, room, true); pl.use = V.pick.slice(); V.pick = null; ACT['plan-random'](); },
+    const capSel = roomUnits(room).filter(u => V.pick.includes(u.num)).reduce((a, u) => a + u.size, 0); if (capSel < nSt) { toast(`Pas assez de places : ${capSel} places pour ${nSt} élèves : ajoutez des îlots ou paillasses.`); return; } const pl = getPlace(ctx.cid, ctx.group, room, true); pl.use = V.pick.slice(); if (V.dbin) pl.bin = 1; else delete pl.bin; pl.mix = V.dmix ? 1 : 0; V.pick = null; ACT['plan-random'](); },
   'plan-edit-done': () => { V.edit = false; V.selSid = null; renderKeep(); },
   'flags-later': () => { V.hideFlags = true; renderKeep(); },
   'reuse-ok': () => { V.hideReuse = true; renderKeep(); },
@@ -6042,7 +6097,7 @@ const ACT = {
     const ctx = planCtx(), room = roomById(ctx.rid); if (!room) return;
     const pl = getPlace(ctx.cid, ctx.group, room, true), prev = JSON.parse(JSON.stringify(pl));
     const nums = roomUnits(room).map(u => u.num), use = (pl.use || []).filter(n => nums.includes(n));
-    const r = randomPlacement(ctx.cid, ctx.group, room, use); if (!r) { toast('Ce labo n\'a encore aucun îlot ni paillasse.'); return; }
+    const r = randomPlacement(ctx.cid, ctx.group, room, use, {bin: !!pl.bin, mix: pl.mix == null ? false : !!pl.mix}); if (!r) { toast('Ce labo n\'a encore aucun îlot ni paillasse.'); return; }
     pl.g = r.g; pl.flags = {}; pl.upd = todayStr(); V.selSid = null; save(); renderKeep();
     const msg = r.conflicts ? 'Impossible de séparer toutes les paires : vérifiez les groupes en rouge.' : r.split ? 'Certains élèves « ensemble » n\'ont pas pu être regroupés (pas assez de place).' : r.unplaced ? `Pas assez de places : ${r.unplaced} élève(s) non placé(s).` : 'Nouvelle répartition. Touchez « Aléatoire » pour une autre.';
     toast(msg, {label: 'Annuler', fn: () => { Object.assign(pl, prev); save(); renderKeep(); }});
@@ -6727,7 +6782,7 @@ function hwMsgModal() {
     <div class="ft">${ct.pmsg ? '<button class="btn" data-act="hwp-msg-ok" data-clear="1">Effacer</button>' : ''}<button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-msg-ok">Enregistrer</button></div>`);
 }
 /* ---------- tirage au sort « mis en scène » : l'animation aboutit toujours au plan préparé ----------
-   trois animations différentes, tirées au hasard, de même durée (SIM_MS) ; rien n'est modifié dans le plan */
+   quatre animations différentes (tout, îlot par îlot, un par un, binôme par binôme), tirées au hasard, de même durée (SIM_MS) ; rien n'est modifié dans le plan */
 const ICON_DICE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>';
 const SIM_MS = 8000;
 let SIMT = null, SIM_GO = null, SIM_ON = false;
@@ -6741,8 +6796,9 @@ function simDraw() {
   const lock = (x, i) => { set(x, fin[i]); x.classList.remove('simspin'); x.classList.add('simpop'); };
   root.classList.remove('simready'); root.classList.add('simrun'); V.sim = 'run';
   const btn = $('.proj-sim'); if (btn) btn.disabled = true;
-  const kind = Math.floor(Math.random() * 3), t0 = performance.now(), locked = new Set();
+  const kind = Math.floor(Math.random() * 4), t0 = performance.now(), locked = new Set();
   let order = [];
+  if (kind === 3) { const ps = shuffle([...new Set(seats.map(x => x.dataset.p))]); order = ps.map((u, k) => ({at: SIM_MS * (0.25 + 0.75 * (k + 1) / ps.length), idx: seats.map((x, i) => x.dataset.p === u ? i : -1).filter(i => i >= 0)})); }
   if (kind === 1) { const us = shuffle([...new Set(seats.map(x => x.dataset.u))]); order = us.map((u, k) => ({at: SIM_MS * (0.3 + 0.7 * (k + 1) / us.length), idx: seats.map((x, i) => x.dataset.u === u ? i : -1).filter(i => i >= 0)})); }
   if (kind === 2) { const ids = shuffle(seats.map((x, i) => i)); order = ids.map((i, k) => ({at: SIM_MS * (0.12 + 0.88 * (k + 1) / ids.length), idx: [i]})); seats.forEach(x => set(x, '?')); }
   const ov = kind === 2 ? (() => { const d = document.createElement('div'); d.className = 'simroul'; root.appendChild(d); return d; })() : null;

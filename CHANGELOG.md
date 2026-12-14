@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.6 — 14 décembre 2026
+- Devoirs à l'écran : on passe d'abord par un écran de préparation (message, précisions, parties, documents, aperçu), puis « Projeter ». La projection n'affiche plus aucun bouton de modification ; « Fermer » ramène à la préparation. Préparable sur téléphone (sans projection).
+- Annoncer une évaluation : rattachée à une séance (par défaut la prochaine, avec l'autre groupe la même semaine) ou à une date libre (créneau dédié, horaire et lieu), avec « À réviser ». Affichée à chaque projection jusqu'au jour de l'évaluation, et reprise dans le texte pour École Directe. Les évaluations prévues dans la progression peuvent être affichées d'un geste.
+- Correction : les fenêtres ouvertes depuis l'écran des devoirs s'affichaient derrière lui.
+
 ## 4.5 — 10 décembre 2026
 - Synchronisation sûre : les données et le suivi de synchronisation sont enregistrés ensemble, en une seule opération (ils ne peuvent plus se décaler).
 - Garde-fou : si un appareil s'apprête à supprimer 20 éléments ou plus sur les autres appareils, la synchronisation s'arrête et demande confirmation (« Oui, je les ai supprimés » / « Non, les récupérer »).

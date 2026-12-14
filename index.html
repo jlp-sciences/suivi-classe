@@ -1300,6 +1300,36 @@ button.wpill{cursor:pointer}
 .hwbox{border-radius:18px;border:1.5px solid #DCDDE9;background:#F8F8FC}
 .hwbox h2{font-size:calc(clamp(16px,1.6vw,22px)*var(--z));text-transform:uppercase;letter-spacing:.06em;color:#5D6078;padding:calc(14px*var(--z)) calc(24px*var(--z)) 0}
 .hwhid{text-align:center}
+/* 4.6 : sas de préparation, puis projection propre */
+.hwp .grow{flex:1 1 auto}
+body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}body:has(.hwp) #toast{z-index:62}
+.hwp.sas{background:#EEF0F7}
+.hwp-sasbar{row-gap:10px}.hwp-ttl{font-size:17px;font-weight:700;margin-left:4px}
+.hwp-tools{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hwp-bar .btn.primary{background:var(--grad);color:#fff;border-color:transparent}
+.hwsas{max-width:1300px;margin:0 auto;padding:14px clamp(16px,3vw,40px) 0;display:flex;flex-direction:column;gap:12px}
+.hwhint{font-size:14px;color:#5D6078;margin:0}
+.hwplan li{padding:10px 24px}.hwplan .hwtxt{font-size:17px;font-weight:500}.hwplan .btn{background:#fff;border-color:#C5C7D8;color:#1A1B2E}
+.hwp.sas .hwp-in{margin:14px auto 30px;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(26,27,46,.06),0 8px 30px rgba(26,27,46,.08);width:calc(100% - 2*clamp(16px,3vw,40px))}
+.hwp.live .hwx,.hwp.live .hwradd,.hwp.live .hwpart.p-none{display:none}
+.hwp.live .hwtxt,.hwp.live .hwpart,.hwp.live .hwmsg,.hwp.live .hwevb{pointer-events:none}
+.hwp.live .hwp-bar{opacity:.35;transition:opacity .2s}.hwp.live .hwp-bar:hover,.hwp.live .hwp-bar:focus-within{opacity:1}
+@media (max-width:700px){.hwp-go{display:none}.hwp-sasbar .hwp-ttl{display:none}}
+.hwe-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin-top:6px}
+.hwe-c{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border-radius:12px;padding:7px 12px;min-height:0;text-align:left;line-height:1.25}
+.hwe-c small{font-size:12px;opacity:.75;font-weight:500}.hwe-c small.nx{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;opacity:.9}
+.hwplan .hwtxt{display:block}
+@media (max-width:700px){.hwp-sasbar [data-act="hwp-z"]{display:none}}
+.hwev{border-radius:22px;overflow:hidden;border:2px solid #E8A48A}
+.hwevb{display:flex;flex-direction:column;gap:calc(8px*var(--z));width:100%;text-align:left;font:inherit;cursor:pointer;border:0;color:#1A1B2E;background:linear-gradient(135deg,#FFF1EA,#FFE4D6);padding:calc(16px*var(--z)) calc(24px*var(--z))}
+.hwevh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.hwevh .tag{font-size:calc(clamp(14px,1.5vw,20px)*var(--z));font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#D9480F,#B5472F);padding:4px 12px;border-radius:999px}
+.hwevh .lb{font-size:calc(clamp(22px,2.6vw,38px)*var(--z));font-weight:700;color:#7C2D12}
+.hwevd{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;color:#7C2D12}
+.hwevd .dt{font-size:calc(clamp(26px,3.4vw,50px)*var(--z));font-weight:500;line-height:1.1}.hwevd .wd{font-weight:800;text-transform:uppercase;letter-spacing:.02em}.hwevd .ou{font-size:.6em;opacity:.85;margin:0 .2em}
+.hwevd .hr{font-size:calc(clamp(18px,2vw,28px)*var(--z));font-weight:600}
+.hwevd .rel{margin-left:auto;font-size:calc(clamp(16px,1.8vw,26px)*var(--z));font-weight:700;background:#fff;color:#B5472F;padding:4px 14px;border-radius:999px;border:1.5px solid #E8A48A}
+.hwevr{font-size:calc(clamp(18px,2vw,28px)*var(--z));color:#3D3F55;font-weight:500}.hwevr b{color:#7C2D12}
 .hwx{background:#F1F2F8 !important;border-color:#DCDDE9 !important;color:#5D6078 !important}
 .rglist{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.rglist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.rglist .rgl{flex:1 1 160px;font-weight:600}
 .hwradd{display:flex;gap:8px;flex-wrap:wrap;padding:calc(12px*var(--z)) calc(24px*var(--z)) calc(16px*var(--z))}
@@ -1351,8 +1381,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.5', d: '2026-12-10'};
-const SW_CACHE = 'suivi-classe-v47'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.6', d: '2026-12-14'};
+const SW_CACHE = 'suivi-classe-v48'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -3633,6 +3663,14 @@ async function runSelfTests() {
           const tx = hwProjText(); ok(/Calculatrice/.test(tx) && /Manuel p\. 45 : ex\. 3 · partie Exercices/.test(tx) && /Activité 3 · partie Cours, activités et TP/.test(tx), 'devoirs à l\'écran : texte pour École Directe (message, consignes, parties)');
           DB.content[p0.key].rang = [{id: 'r1', label: 'Plan de travail', dp: 'cours'}, {id: 'r2', label: 'Fiche méthode', dp: 'meth', ph: true}];
           const D2 = hwProjData(); ok(D2.items.some(x => x.it.label === 'Plan de travail' && x.man) && !D2.items.some(x => x.it.label === 'Fiche méthode') && D2.hiddenDocs === 1, 'documents distribués : ajoutés (plan de travail…), masquables');
+          const k1 = ss[1].key, c1 = DB.content[k1] || (DB.content[k1] = {items: [], hw: []}); c1.items.push({id: 'ev1', type: 'eval', label: 'Contrôle son', st: 'prev'}); const ev1 = c1.items[c1.items.length - 1];
+          let E = hwEvals(c0.id, p0); ok(!E.anns.length && E.planned.some(x => x.label === 'Contrôle son'), 'évaluation prévue dans la progression : proposée dans le sas, pas encore à l\'écran');
+          ev1.an = 1; ev1.rev = 'Fiche méthode 2'; DB.content[p0.key].ev = [{id: 'f1', label: 'DS commun', date: addDays(p0.date, 5), hr: '8 h'}, {id: 'f2', label: 'Passé', date: addDays(p0.date, -1)}];
+          E = hwEvals(c0.id, p0); const a1 = E.anns.find(x => x.label === 'Contrôle son'), a2 = E.anns.find(x => x.label === 'DS commun');
+          ok(E.anns.length === 2 && a1 && a1.rev === 'Fiche méthode 2' && a1.ds[0] === ss[1].date && a2 && a2.hr === '8 h' && !E.planned.some(x => x.label === 'Contrôle son'), 'évaluation annoncée : séance ou date libre, affichée jusqu\'au jour J (pas après)');
+          ok(/Évaluation : Contrôle son/.test(hwProjText()) && /À réviser : Fiche méthode 2/.test(hwProjText()), 'évaluation annoncée : reprise dans le texte pour École Directe');
+          V.live = false; const hs = viewHwProj(); V.live = true; const hl = viewHwProj(); ok(/hwp sas/.test(hs) && /hwp-live/.test(hs) && /hwp live/.test(hl) && !/hwp-live/.test(hl) && /Contrôle son/.test(hl), 'devoirs à l\'écran : sas de préparation puis projection');
+          evRemove(a1.refs, true); evRemove(a2.refs, true); E = hwEvals(c0.id, p0); ok(!E.anns.length && c1.items.includes(ev1) && !ev1.an && E.planned.some(x => x.label === 'Contrôle son') && DB.content[p0.key].ev.length === 1, 'annonce retirée : l\'évaluation reste dans la progression');
           V = v0; } }
       { const l = [{key: 'a'}, {key: 'b'}, {key: 'c'}, {key: 'd'}, {key: 'e'}];
         const win = (sel, w, today) => { const si = l.findIndex(x => x.key === (sel || today)); let i = l.findIndex(x => x.key === (w || today)); if (i < 0) i = si; if (si < i - 1) i = si + 1; else if (si > i + 1) i = si - 1; return l[i].key; };
@@ -5925,7 +5963,7 @@ const ACT = {
   'room-edit': () => go({name:'roomedit', rid: V.rid, selItem: null}),
   'plan-open': () => { const [cid, g] = V.sg.split('|'); go({name:'plan', cid, group: g, rid: V.rid, selSid: null}); },
   'proj-open-s': () => { if (SIM_ON) { ACT['sim-open'](); return; } const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
-  'hwp-open': () => { const ses = V.ses; if (!ses) return; go({name: 'hwproj', cid: ses.cid, key: ses.key, all: false, rg: true, z: 1}); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
+  'hwp-open': () => { const ses = V.ses; if (!ses) return; go({name: 'hwproj', cid: ses.cid, key: ses.key, all: false, rg: true, z: 1, live: false}); },
   'hwp-all': el => { V.all = el.dataset.v === '1'; render(); },
   'hwp-rg': () => { V.rg = !V.rg; render(); },
   'hwp-z': el => { V.z = Math.max(0.7, Math.min(1.6, Math.round(((V.z || 1) + 0.15 * +el.dataset.n) * 100) / 100)); render(); },
@@ -5934,6 +5972,13 @@ const ACT = {
   'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); render(); },
   'hwp-unhide': () => { const D = hwProjData(); D && D.groups.forEach(g => g.items.forEach(x => { delete x.h.ph; })); save(); render(); },
   'hwp-msg': () => hwMsgModal(),
+  'hwp-live': () => { V.live = true; render(); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
+  'hwp-ev-add': () => hwEvModal(''),
+  'hwp-ev-edit': el => hwEvModal(el.dataset.refs),
+  'hwp-ev-show': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { r.x.an = 1; save(); render(); } },
+  'hwe-pick': el => { EVM.pick = el.dataset.k; evmPaint(); [...document.querySelectorAll('#modal [data-act="hwe-pick"]')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === EVM.pick))); },
+  'hwp-ev-ok': () => { if (!EVM || !evSave()) return; const ed = EVM.edit; EVM = null; save(); closeModal(); render(); toast(ed ? 'Évaluation modifiée' : 'Évaluation annoncée'); },
+  'hwp-ev-del': () => { if (!EVM) return; evRemove(EVM.refs, true); EVM = null; SESS_CACHE = {}; save(); closeModal(); render(); toast('Annonce retirée'); },
   'hwp-doc-add': () => hwDocModal(),
   'hwp-doc-q': el => { $('#hwp-dl').value = el.dataset.l; [...document.querySelectorAll('#modal [data-act="hwp-doc-p"]')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === el.dataset.p))); [...document.querySelectorAll('#modal [data-act="hwp-doc-q"]')].forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
   'hwp-doc-p': el => [...document.querySelectorAll('#modal [data-act="hwp-doc-p"]')].forEach(b => b.setAttribute('aria-pressed', String(b === el))),
@@ -5951,7 +5996,7 @@ const ACT = {
   'sim-open-go': () => { closeModal(); if (SIM_GO) SIM_GO(); SIM_GO = null; },
   'sim-tog': el => { SIM_ON = !!el.checked; },
   'proj-open': () => { if (SIM_ON) { ACT['sim-open'](); return; } const c = planCtx(); openProj(c.cid, c.group, c.rid); },
-  'proj-exit': () => { if (SIMT) { cancelAnimationFrame(SIMT); SIMT = null; } V.sim = null;  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
+  'proj-exit': () => { if (V.name === 'hwproj' && V.live) { V.live = false; try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} render(); return; } if (SIMT) { cancelAnimationFrame(SIMT); SIMT = null; } V.sim = null;  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} back(); },
   'room-pick': el => {
     if (!PEND_SES) return; const {ses, inPlace} = PEND_SES, rid = el.dataset.rid; PEND_SES = null;
     DB.sesRoom[ses.key] = rid; if (rid !== 'none') DB.lastRoom[ses.cid + '|' + ses.group] = rid; save(); closeModal();
@@ -6512,12 +6557,30 @@ function hwProjData() {
     if (V.all ? ds[ds.length - 1] <= p0.date && p.key !== p0.key : false) return;
     const k = ds.join('|'); if (!groups.has(k)) groups.set(k, {ds, items: []}); groups.get(k).items.push({h, ref: p.key + '#' + i});
   }); });
-  const evs = V.all ? list.filter(p => p.date > p0.date && !p.cancelled && DB.content[p.key]).flatMap(p => (DB.content[p.key].items || []).filter(it => it.type === 'eval').map(it => ({date: p.date, label: it.label || 'Évaluation'}))).slice(0, 4) : [];
+  const {anns, planned} = hwEvals(cid, p0);
   const ct0 = DB.content[p0.key] || null;
   const its = ct0 ? (ct0.items || []).map((it, i) => ({it, ref: p0.key + '@' + i})).filter(x => x.it.label || x.it.type).concat((ct0.rang || []).map((it, i) => ({it, ref: p0.key + '$' + i, man: true}))) : [];
-  return {p0, groups: [...groups.values()].sort((a, b) => a.ds[0].localeCompare(b.ds[0])), evs, items: its.filter(x => !x.it.ph), hiddenDocs: its.filter(x => x.it.ph).length, msg: ct0 && ct0.pmsg || ''};
+  return {p0, groups: [...groups.values()].sort((a, b) => a.ds[0].localeCompare(b.ds[0])), anns, planned, items: its.filter(x => !x.it.ph), hiddenDocs: its.filter(x => x.it.ph).length, msg: ct0 && ct0.pmsg || ''};
+}
+/* 4.6 : évaluations annoncées à la classe · affichées à chaque projection jusqu'au jour de l'évaluation
+   - rattachées à une séance : élément « Évaluation » du contenu de cette séance, avec an:1 (et rev : à réviser)
+   - date libre (créneau dédié) : DB.content[clé de la séance où on l'annonce].ev = [{id, label, date, hr, rev}] */
+const evNorm = t => String(t || '').trim().toLowerCase();
+function hwEvals(cid, p0) {
+  const list = classSessions(cid), raw = [], planned = [], lim = addDays(p0.date, 70);
+  list.forEach(p => { const ct = DB.content[p.key]; if (!ct) return;
+    if (!p.cancelled && p.key !== p0.key && p.date >= p0.date) (ct.items || []).forEach((it, i) => { if (it.type !== 'eval') return;
+      const e = {label: it.label || 'Évaluation', date: p.date, rev: it.rev || '', hr: '', ref: p.key + '@' + i, group: p.group};
+      if (it.an) raw.push(e); else if (p.date <= lim) planned.push(e); });
+    (ct.ev || []).forEach((x, i) => { if (x.date >= p0.date) raw.push({label: x.label || 'Évaluation', date: x.date, rev: x.rev || '', hr: x.hr || '', ref: p.key + '%' + i, free: true}); });
+  });
+  const m = new Map();
+  raw.sort((a, b) => a.date.localeCompare(b.date)).forEach(e => { const k = evNorm(e.label) + '|' + evNorm(e.rev) + '|' + evNorm(e.hr);
+    const g = m.get(k); if (g && parseD(e.date) - parseD(g.ds[0]) <= 6 * 864e5) { if (!g.ds.includes(e.date)) g.ds.push(e.date); g.refs.push(e.ref); } else m.set(g ? k + '|' + e.date : k, {label: e.label, rev: e.rev, hr: e.hr, ds: [e.date], refs: [e.ref], free: !!e.free}); });
+  return {anns: [...m.values()].sort((a, b) => a.ds[0].localeCompare(b.ds[0])), planned: planned.slice(0, 6)};
 }
 function hwRef(ref) {
+  if (ref.includes('%')) { const [k, i] = ref.split('%'), ct = DB.content[k]; return ct && ct.ev ? {x: ct.ev[+i], ev: true} : null; }
   if (ref.includes('$')) { const [k, i] = ref.split('$'), ct = DB.content[k]; return ct && ct.rang ? {x: ct.rang[+i], hw: false, man: true} : null; }
   if (ref.includes('#')) { const [k, i] = ref.split('#'), ct = DB.content[k]; return ct && ct.hw ? {x: ct.hw[+i], hw: true} : null; }
   const [k, i] = ref.split('@'), ct = DB.content[k]; return ct && ct.items ? {x: ct.items[+i], hw: false} : null;
@@ -6529,29 +6592,46 @@ function dateTitle(ds) {
 }
 function viewHwProj() {
   const c = cls(V.cid), D = c && hwProjData(); if (!D) { back(); return ''; }
+  const live = !!V.live;
   const vis = D.groups.map(g => ({...g, items: g.items.filter(x => !x.h.ph)})).filter(g => g.items.length);
   const hidden = D.groups.reduce((n, g) => n + g.items.filter(x => x.h.ph).length, 0);
   const item = x => `<li><button type="button" class="hwtxt" data-act="hwp-edit" data-ref="${x.ref}">${esc(hwText(x.h))}${x.h.pc ? `<small>${esc(x.h.pc)}</small>` : ''}</button>${partBadge(partOf(x.h, hwPartDef(x.h)), hwVerb(x.h), x.ref)}</li>`;
-  const rang = V.rg ? `<section class="hwbox hwrang"><h2>Distribué aujourd'hui · à ranger</h2>${D.items.length ? `<ul>${D.items.map(x => `<li><span class="hwtxt">${x.man ? '' : ityChip(x.it.type) + ' '}${esc(x.it.label || (ITYPE[x.it.type] || ITYPE.autre).l)}</span>${partBadge(partOf(x.it, itPartDef(x.it)), '', x.ref)}<button type="button" class="btn icon-btn hwx" data-act="hwp-doc-x" data-ref="${x.ref}" aria-label="${x.man ? 'Retirer' : 'Masquer'} ce document" title="${x.man ? 'Retirer' : 'Masquer à l\'écran'}">${ICON.close}</button></li>`).join('')}</ul>` : ''}
+  const rang = V.rg && (D.items.length || !live) ? `<section class="hwbox hwrang"><h2>Distribué aujourd'hui · à ranger</h2>${D.items.length ? `<ul>${D.items.map(x => `<li><span class="hwtxt">${x.man ? '' : ityChip(x.it.type) + ' '}${esc(x.it.label || (ITYPE[x.it.type] || ITYPE.autre).l)}</span>${partBadge(partOf(x.it, itPartDef(x.it)), '', x.ref)}<button type="button" class="btn icon-btn hwx" data-act="hwp-doc-x" data-ref="${x.ref}" aria-label="${x.man ? 'Retirer' : 'Masquer'} ce document" title="${x.man ? 'Retirer' : 'Masquer à l\'écran'}">${ICON.close}</button></li>`).join('')}</ul>` : ''}
       <div class="hwradd"><button class="btn" data-act="hwp-doc-add">+ Ajouter un document</button>${D.hiddenDocs ? `<button class="btn ghost" data-act="hwp-doc-unhide">Afficher ${plural(D.hiddenDocs, 'document masqué', 'documents masqués')}</button>` : ''}</div></section>` : '';
-  return `<div class="hwp" style="--cc:${ccol(c)};--z:${V.z || 1}">
-    <div class="hwp-bar">
-      <button class="btn" data-act="proj-exit">${ICON.close}Fermer</button>
-      <div class="seg" role="group" style="--n:2;width:auto"><button type="button" data-act="hwp-all" data-v="0" aria-pressed="${!V.all}">Prochaine séance</button><button type="button" data-act="hwp-all" data-v="1" aria-pressed="${!!V.all}">Tout ce qui est à venir</button></div>
-      <button class="btn" data-act="hwp-rg" aria-pressed="${!!V.rg}">${V.rg ? '✓ ' : ''}À ranger</button>
-      <button class="btn" data-act="hwp-msg">${D.msg ? 'Modifier le message' : '+ Message à la classe'}</button>
+  const evs = D.anns.map(e => { const rel = e.ds.length > 1 ? 'selon votre groupe' : relDay(e.ds[0]);
+    return `<section class="hwev"><button type="button" class="hwevb" data-act="hwp-ev-edit" data-refs="${e.refs.join(',')}">
+      <span class="hwevh"><span class="tag">Évaluation</span><span class="lb">${esc(cap(e.label.replace(/^\s*(évaluation|éval\.?)\s*[:–—-]\s*(?=\S)/i, '')))}</span></span>
+      <span class="hwevd"><span class="dt">${dateTitle(e.ds)}</span>${e.hr ? `<span class="hr">${esc(e.hr)}</span>` : ''}${rel ? `<span class="rel">${rel}</span>` : ''}</span>
+      ${e.rev ? `<span class="hwevr"><b>À réviser :</b> ${esc(e.rev).replace(/\n/g, '<br>')}</span>` : ''}</button></section>`; }).join('');
+  const sas = live ? '' : `<div class="hwsas">
+      <p class="hwhint">Aperçu de ce que verra la classe · touchez un élément pour le modifier.</p>
+      ${D.planned.length ? `<section class="hwbox hwplan"><h2>Évaluations prévues dans la progression</h2><ul>${D.planned.map(e => `<li><span class="hwtxt"><b>${esc(e.label)}</b> · ${esc(cap(fmtDay(e.date)))}${e.group !== 'all' ? ' · ' + esc(e.group) : ''}</span><button class="btn" data-act="hwp-ev-show" data-ref="${e.ref}">Afficher à l'écran</button></li>`).join('')}</ul></section>` : ''}
+    </div>`;
+  const zoom = `<button class="btn icon-btn" data-act="hwp-z" data-n="-1" aria-label="Texte plus petit">A−</button><button class="btn icon-btn" data-act="hwp-z" data-n="1" aria-label="Texte plus grand">A+</button>`;
+  const mode = `<div class="seg" role="group" style="--n:2;width:auto"><button type="button" data-act="hwp-all" data-v="0" aria-pressed="${!V.all}">Prochaine séance</button><button type="button" data-act="hwp-all" data-v="1" aria-pressed="${!!V.all}">Tout ce qui est à venir</button></div>`;
+  const bar = live ? `<div class="hwp-bar">
+      <button class="btn" data-act="proj-exit">${ICON.close}Fermer</button>${mode}<span class="grow"></span>${zoom}</div>`
+    : `<div class="hwp-bar hwp-sasbar">
+      <button class="btn" data-act="proj-exit">${ICON.back || '←'}Retour</button><b class="hwp-ttl">Préparer les devoirs</b>
       <span class="grow"></span>
-      <button class="btn icon-btn" data-act="hwp-z" data-n="-1" aria-label="Texte plus petit">A−</button><button class="btn icon-btn" data-act="hwp-z" data-n="1" aria-label="Texte plus grand">A+</button>
       <button class="btn" data-act="hwp-copy" title="Texte prêt à coller dans le cahier de textes">Copier pour École Directe</button>
-    </div>
+      <button class="btn primary hwp-go" data-act="hwp-live">${ICON.proj}Projeter</button>
+      <div class="hwp-tools">${mode}
+        <button class="btn" data-act="hwp-rg" aria-pressed="${!!V.rg}">${V.rg ? '✓ ' : ''}À ranger</button>
+        <button class="btn" data-act="hwp-msg">${D.msg ? 'Modifier le message' : '+ Message à la classe'}</button>
+        <button class="btn" data-act="hwp-ev-add">+ Annoncer une évaluation</button>
+        <span class="grow"></span>${zoom}</div>
+    </div>`;
+  return `<div class="hwp${live ? ' live' : ' sas'}" style="--cc:${ccol(c)};--z:${V.z || 1}">
+    ${bar}${sas}
     <div class="hwp-in">
       <header class="hwp-h"><h1>${dot(c)}${esc(c.name)}${D.p0.group !== 'all' ? ' · ' + esc(D.p0.group) : ''}</h1><span>Travail à faire</span></header>
       ${D.msg ? `<button type="button" class="hwmsg" data-act="hwp-msg">${esc(D.msg).replace(/\n/g, '<br>')}</button>` : ''}
       ${vis.length ? vis.map(g => `<section class="hwday"><div class="hwdate"><span class="pl">Pour le</span><span class="dt">${dateTitle(g.ds)}</span>${g.ds.length === 1 && relDay(g.ds[0]) ? `<span class="rel">${relDay(g.ds[0])}</span>` : g.ds.length > 1 ? '<span class="rel">selon votre groupe</span>' : ''}</div><ul class="hwl">${g.items.map(item).join('')}</ul></section>`).join('')
         : `<section class="hwday"><div class="hwdate"><span class="dt">Pas de travail à faire${V.all ? '' : ' pour la prochaine séance'}</span></div></section>`}
-      ${D.evs.length ? `<section class="hwbox"><h2>À venir</h2><ul>${D.evs.map(e => `<li><span class="hwtxt"><b>${esc(e.label)}</b> · ${esc(cap(fmtDay(e.date)))}</span></li>`).join('')}</ul></section>` : ''}
+      ${evs}
       ${rang}
-      ${hidden ? `<p class="hwhid"><button class="btn ghost" data-act="hwp-unhide">Afficher ${plural(hidden, 'consigne masquée', 'consignes masquées')}</button></p>` : ''}
+      ${hidden && !live ? `<p class="hwhid"><button class="btn ghost" data-act="hwp-unhide">Afficher ${plural(hidden, 'consigne masquée', 'consignes masquées')}</button></p>` : ''}
     </div></div>`;
 }
 function hwProjText() {
@@ -6559,6 +6639,7 @@ function hwProjText() {
   const L = [];
   if (D.msg) L.push(D.msg, '');
   D.groups.forEach(g => { L.push('Pour le ' + g.ds.map(fmtDay).join(' ou le ') + ' :'); g.items.filter(x => !x.h.ph).forEach(x => { const pt = partOf(x.h, hwPartDef(x.h)); L.push('- ' + hwText(x.h) + (x.h.pc ? ' (' + x.h.pc + ')' : '') + (pt ? ' · partie ' + CLP[pt] : '')); }); L.push(''); });
+  D.anns.forEach(e => L.push('Évaluation : ' + e.label + ' · ' + e.ds.map(fmtDay).join(' ou le ') + (e.hr ? ' (' + e.hr + ')' : '') + (e.rev ? '\nÀ réviser : ' + e.rev : ''), ''));
   if (V.rg && D.items.length) { L.push('Distribué aujourd\'hui :'); D.items.forEach(x => { const pt = partOf(x.it, itPartDef(x.it)); L.push('- ' + (x.it.label || (ITYPE[x.it.type] || ITYPE.autre).l) + (pt ? ' · partie ' + CLP[pt] : '')); }); }
   return L.join('\n').trim();
 }
@@ -6581,6 +6662,63 @@ function hwDocModal() {
     <label class="f" style="margin-top:12px">Intitulé<input type="text" id="hwp-dl" placeholder="Plan de travail du chapitre 3"></label>
     <div class="f" style="margin-top:10px">Partie du classeur<div class="seg" role="group" style="--n:4">${CL_PARTS.map(([k, l], i) => `<button type="button" data-act="hwp-doc-p" data-p="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div></div>
     <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-doc-ok">Ajouter</button></div>`);
+}
+/* ---------- annoncer une évaluation ---------- */
+let EVM = null;
+const evChipLbl = x => cap(parseD(x.date).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})) + (x.extra ? '' : ' · ' + fmtT(x.start)) + (x.group !== 'all' ? ' · ' + x.group : '');
+function evTargets() { const p0 = sesByKey(V.cid, V.key); if (!p0) return []; return classSessions(V.cid).filter(x => !x.cancelled && x.date > p0.date && compat(x.group, p0.group)).slice(0, 8); }
+/* séances des autres groupes, la même semaine que la séance choisie (évaluation passée groupe par groupe) */
+function evSiblings(key) {
+  const list = classSessions(V.cid), t = list.find(x => x.key === key), p0 = sesByKey(V.cid, V.key); if (!t || t.group === 'all' || !p0) return [];
+  const gs = [...new Set(list.map(x => x.group).filter(g => g !== 'all' && g !== t.group && !(g[0] === 'G' && t.group[0] === 'G' && g.length === t.group.length && /\d/.test(g) !== /\d/.test(t.group))))];
+  return gs.map(g => list.filter(x => x.group === g && !x.cancelled && x.date > p0.date && Math.abs(parseD(x.date) - parseD(t.date)) <= 6 * 864e5).sort((a, b) => Math.abs(parseD(a.date) - parseD(t.date)) - Math.abs(parseD(b.date) - parseD(t.date)))[0]).filter(Boolean);
+}
+function hwEvModal(refs) {
+  const ts = evTargets(), rs = refs ? refs.split(',') : [], r0 = rs.length ? hwRef(rs[0]) : null, x0 = r0 && r0.x;
+  let pick = ts.length ? ts[0].key : 'free', date = '';
+  if (x0) { if (r0.ev) { pick = 'free'; date = x0.date; } else { const k = rs[0].split('@')[0]; pick = k; } }
+  const also = {}; rs.slice(1).forEach(rf => { const k = rf.split(/[@%]/)[0]; also[k] = true; });
+  EVM = {refs: rs, pick, date, also, edit: !!x0, initAlso: rs.length > 1};
+  openModal(`<h2>${x0 ? 'Évaluation annoncée' : 'Annoncer une évaluation'}</h2>
+    <label class="f">Intitulé<input type="text" id="hwe-l" value="${esc(x0 ? x0.label || '' : '')}" placeholder="Le son (chapitre 3)"></label>
+    <div class="f" style="margin-top:12px">Quand ?<div id="hwe-dyn"></div></div>
+    <label class="f" style="margin-top:12px">À réviser (facultatif)<textarea id="hwe-r" rows="2" placeholder="Fiches méthode 1 et 2 · exercices p. 112">${esc(x0 ? x0.rev || '' : '')}</textarea></label>
+    <p class="muted" style="margin-top:8px;font-size:13px">Affichée à chaque projection des devoirs de la classe, jusqu'au jour de l'évaluation.${ts.length ? ' Rattachée à une séance, elle apparaît aussi dans l\'emploi du temps et la progression.' : ''}</p>
+    <div class="ft">${x0 ? `<button class="btn danger" data-act="hwp-ev-del">${r0.ev || x0.anx ? 'Supprimer' : 'Retirer de l\'écran'}</button><span class="grow"></span>` : ''}<button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-ev-ok">${x0 ? 'Enregistrer' : 'Annoncer'}</button></div>`);
+  evmPaint(x0 && r0.ev ? x0.hr || '' : '');
+}
+function evmPaint(hr) {
+  const el = $('#hwe-dyn'); if (!el || !EVM) return;
+  const h0 = $('#hwe-h'), d0 = $('#hwe-d'); if (h0) hr = h0.value; if (d0) EVM.date = d0.value;
+  const ts = evTargets().slice(0, 7); if (EVM.pick !== 'free' && !ts.some(x => x.key === EVM.pick)) { const t = classSessions(V.cid).find(x => x.key === EVM.pick); if (t) ts.unshift(t); }
+  const sib = EVM.pick === 'free' ? [] : evSiblings(EVM.pick);
+  el.innerHTML = `<div class="hwe-chips">${ts.map((x, i) => `<button type="button" class="gchip hwe-c" data-act="hwe-pick" data-k="${x.key}" aria-pressed="${EVM.pick === x.key}">${i === 0 && !EVM.edit ? '<small class="nx">Prochaine séance</small>' : ''}<b>${esc(cap(parseD(x.date).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})))}</b><small>${x.extra ? 'hors emploi du temps' : esc(fmtT(x.start))}${x.group !== 'all' ? ' · ' + esc(x.group) : ''}</small></button>`).join('')}<button type="button" class="gchip hwe-c" data-act="hwe-pick" data-k="free" aria-pressed="${EVM.pick === 'free'}"><b>Autre date</b><small>créneau dédié</small></button></div>
+    ${EVM.pick === 'free' ? `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><label class="f" style="flex:0 0 170px">Date<input type="date" id="hwe-d" value="${EVM.date || ''}"></label><label class="f" style="flex:1 1 200px">Horaire, lieu (facultatif)<input type="text" id="hwe-h" value="${esc(hr || '')}" placeholder="8 h – 10 h, salle polyvalente"></label></div>` : ''}
+    ${sib.map(x => `<label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" class="hwe-sib" data-k="${x.key}" ${EVM.also[x.key] || !EVM.edit ? 'checked' : ''} style="width:20px;height:20px">Aussi pour le groupe ${esc(x.group)} · ${esc(evChipLbl({...x, group: 'all'}))}</label>`).join('')}`;
+}
+/* retire les annonces existantes (pour les déplacer ou les supprimer) ; renvoie le modèle à réutiliser */
+function evRemove(refs, keepPlanned) {
+  let tpl = null; const byKey = {};
+  refs.forEach(rf => { const ev = rf.includes('%'), [k, i] = rf.split(ev ? '%' : '@'); (byKey[k + (ev ? '%' : '@')] || (byKey[k + (ev ? '%' : '@')] = [])).push(+i); });
+  Object.entries(byKey).forEach(([kk, ix]) => { const ev = kk.endsWith('%'), k = kk.slice(0, -1), ct = DB.content[k]; if (!ct) return; const arr = ev ? ct.ev : ct.items; if (!arr) return;
+    ix.sort((a, b) => b - a).forEach(i => { const x = arr[i]; if (!x) return; if (!tpl) tpl = {...x};
+      if (!ev && !x.anx && keepPlanned) { delete x.an; delete x.rev; } else arr.splice(i, 1); });
+    if (ev && !ct.ev.length) delete ct.ev; });
+  return tpl;
+}
+function evSave() {
+  const label = $('#hwe-l').value.trim() || 'Évaluation', rev = $('#hwe-r').value.trim(), hE = $('#hwe-h'), hr = hE ? hE.value.trim() : '', dE = $('#hwe-d');
+  if (EVM.pick === 'free') { EVM.date = dE ? dE.value : EVM.date; if (!EVM.date) { toast('Choisissez la date de l\'évaluation'); return false; } }
+  const sibs = [...document.querySelectorAll('#modal .hwe-sib')].filter(b => b.checked).map(b => b.dataset.k);
+  /* modification : on garde les éléments déjà en place s'ils restent sur la même séance */
+  const keys = EVM.pick === 'free' ? [] : [EVM.pick, ...sibs];
+  const old = EVM.refs.map(rf => ({rf, ...hwRef(rf)})).filter(o => o.x);
+  const reuse = old.filter(o => !o.ev && keys.includes(o.rf.split('@')[0]));
+  evRemove(old.filter(o => !reuse.includes(o)).map(o => o.rf), true);
+  reuse.forEach(o => { Object.assign(o.x, {label, an: 1}); if (rev) o.x.rev = rev; else delete o.x.rev; });
+  keys.filter(k => !reuse.some(o => o.rf.split('@')[0] === k)).forEach(k => { const ct = DB.content[k] || (DB.content[k] = {items: [], hw: []}); (ct.items || (ct.items = [])).push({id: uid(), type: 'eval', label, st: 'prev', an: 1, anx: 1, ...(rev ? {rev} : {})}); });
+  if (EVM.pick === 'free') { const ct = DB.content[V.key] || (DB.content[V.key] = {items: [], hw: []}); (ct.ev || (ct.ev = [])).push({id: uid(), label, date: EVM.date, ...(hr ? {hr} : {}), ...(rev ? {rev} : {})}); }
+  SESS_CACHE = {}; return true;
 }
 function hwMsgModal() {
   const ct = DB.content[V.key] || {};

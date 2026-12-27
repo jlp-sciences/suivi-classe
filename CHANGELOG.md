@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.7 — 27 décembre 2026
+- Semaines A / B : alternance continue, vacances comprises (l'ancienne règle « parité du n° de semaine » donnait deux semaines B de suite après une année de 53 semaines). Le 4 janvier 2027 est une semaine A. Réglage : « Cette semaine est une semaine A / B ». Les séances déjà préparées à partir d'aujourd'hui suivent l'ordre de la progression (récapitulatif affiché une fois, copie de l'état d'avant gardée).
+- Fiche élève, carte Résultats : moyenne en tête (Écrit et TP à côté), courbe, puis une ligne par évaluation avec la position de l'élève entre la note la plus basse et la plus haute de la classe (trait : moyenne de la classe). Toucher une note : détail. Notes sous 10/20 en rouge, bouton « notes sous la moyenne » pour ne voir qu'elles.
+
 ## 4.6 — 14 décembre 2026
 - Devoirs à l'écran : on passe d'abord par un écran de préparation (message, précisions, parties, documents, aperçu), puis « Projeter ». La projection n'affiche plus aucun bouton de modification ; « Fermer » ramène à la préparation. Préparable sur téléphone (sans projection).
 - Annoncer une évaluation : rattachée à une séance (par défaut la prochaine, avec l'autre groupe la même semaine) ou à une date libre (créneau dédié, horaire et lieu), avec « À réviser ». Affichée à chaque projection jusqu'au jour de l'évaluation, et reprise dans le texte pour École Directe. Les évaluations prévues dans la progression peuvent être affichées d'un geste.

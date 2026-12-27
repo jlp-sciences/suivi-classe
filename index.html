@@ -1306,6 +1306,37 @@ button.wpill{cursor:pointer}
 .hwbox{border-radius:18px;border:1.5px solid #DCDDE9;background:#F8F8FC}
 .hwbox h2{font-size:calc(clamp(16px,1.6vw,22px)*var(--z));text-transform:uppercase;letter-spacing:.06em;color:#5D6078;padding:calc(14px*var(--z)) calc(24px*var(--z)) 0}
 .hwhid{text-align:center}
+.rescard{display:flex;flex-direction:column;gap:12px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.glowbtn{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer;border:1px solid var(--neg-line);background:var(--neg-soft);color:var(--neg-ink)}
+.glowbtn[aria-pressed="true"]{background:var(--neg);color:var(--on-neg);border-color:transparent}
+.gtop{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.gmain{display:flex;align-items:flex-end;gap:8px}.gmain>b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.gmain span{display:flex;flex-direction:column;padding-bottom:4px}.gmain small{font-size:14px;color:var(--muted);font-weight:600}.gmain i{font-style:normal;font-size:13px;color:var(--muted)}
+.gsubs{display:flex;gap:18px;padding-bottom:4px}
+.gsm{display:flex;flex-direction:column;line-height:1.15}.gsm span{font-size:12px;color:var(--muted);font-weight:600}.gsm b{font-size:20px;font-weight:700}.gsm i{font-style:normal;font-size:12px;color:var(--muted)}
+.rescard b.low,.gn.low{color:var(--neg-ink)}
+.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.grow2{border-top:1px solid var(--line)}
+.grw{display:grid;grid-template-columns:52px minmax(0,1fr) 74px minmax(90px,170px);gap:12px;align-items:center;width:100%;padding:10px 2px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.grw:hover{background:var(--hover,rgba(127,127,160,.06))}
+.gd{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gt{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gk{font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
+.gn{font-size:19px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.gn small{font-size:12px;color:var(--muted);font-weight:600}
+.gn.nc{color:#4F8DF5;font-weight:600}.isnc .gt{opacity:.7}
+.gbar{position:relative;display:block;height:6px;border-radius:3px;background:var(--line)}
+.gbar .rg{position:absolute;top:0;bottom:0;border-radius:3px;background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.gbar .av{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--muted)}
+.gbar .me{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--grad,var(--acc));box-shadow:0 0 0 2px var(--surface)}
+.gbar .me.low{background:var(--neg)}.gbar .me.nc{background:#4F8DF5;opacity:.7}
+.gbar.gnone{background:transparent}
+.gbar.demo{display:inline-block;width:64px;vertical-align:middle;margin-right:6px}
+.gdet{display:flex;flex-direction:column;gap:3px;margin:0 0 12px 64px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:14px}
+.gdet .ncl{color:#4F8DF5;font-weight:600}
+.glegend{margin:0;font-size:12px;color:var(--muted)}
+.gd{white-space:nowrap}
+@media (max-width:620px){.grw{grid-template-columns:50px minmax(0,1fr) 64px;row-gap:8px}.grw .gbar{grid-column:2 / 4}.grw .gbar.gnone{display:none}.gt{white-space:normal}.gdet{margin-left:0}}
+
 /* 4.6 : sas de préparation, puis projection propre */
 .hwp .grow{flex:1 1 auto}
 body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}body:has(.hwp) #toast{z-index:62}
@@ -1375,7 +1406,13 @@ const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Dat
 const todayStr = () => dstr(new Date());
 const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
 const isoWeek = s => { const d = parseD(s); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 864e5 + 1) / 7); };
-const weekType = s => ((isoWeek(s) % 2 === 0) === DB.settings.evenIsA) ? 'A' : 'B';
+/* 4.7 : semaines A / B en alternance continue (vacances comprises), comptées depuis une semaine de référence.
+   Avant : parité du n° de semaine, qui cassait l'alternance après une année de 53 semaines (2026 → deux semaines B de suite). */
+const AB_REF0 = '2026-08-31';
+const absWeek = s => { const [y, m, d] = s.split('-').map(Number); return Math.floor((Date.UTC(y, m - 1, d) / 864e5 - 4) / 7); }; // semaines depuis le lundi 5 janvier 1970
+let AB_OLD = false;
+const abRef = () => DB.settings.abRef && DB.settings.abRef.d ? DB.settings.abRef : {d: AB_REF0, t: DB.settings.evenIsA ? 'A' : 'B'};
+const weekType = s => { if (AB_OLD) return ((isoWeek(s) % 2 === 0) === DB.settings.evenIsA) ? 'A' : 'B'; const r = abRef(), n = ((absWeek(s) - absWeek(r.d)) % 2 + 2) % 2; return (n === 0) === (r.t === 'A') ? 'A' : 'B'; };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const fmtLong = s => cap(parseD(s).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'}));
 const fmtShort = s => fmtMemo('s' + s, () => parseD(s).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}));
@@ -1387,8 +1424,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.6', d: '2026-12-14'};
-const SW_CACHE = 'suivi-classe-v48'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.7', d: '2026-12-27'};
+const SW_CACHE = 'suivi-classe-v49'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -2613,16 +2650,35 @@ function gradeSpark(h, cls20) {
     <text x="${Math.min(W - 40, x(n - 1) + 8)}" y="${y(h[n - 1].avg) - 8}" class="ilab gval">${fmtG(h[n - 1].avg)}</text>`;
   return sparkWrap('gspark', W, H, inner, h.map((p, i) => x(i)), h.map(p => y(p.v)), h.map(gradeTip), 'Évolution de la moyenne');
 }
+/* 4.7 : carte Résultats — moyennes, courbe, puis une ligne par évaluation avec la position de l'élève dans la classe.
+   Toucher une ligne : détail. Notes sous 10/20 en rouge, filtre « sous la moyenne ». */
 function resultsCard(s, per) {
   const r = resultsOf(s, per); if (!r.ev.length) return '';
-  const big = (l, v, cv, mo) => `<div class="gbig${mo && v != null ? ' mo' + (v < 10 ? ' low' : v >= 15 ? ' high' : '') : ''}"><span class="lbl" style="margin:0">${l}</span><b class="${v != null && v < 10 ? 'low' : ''}">${fmtG(v)}</b><span class="small muted">classe ${fmtG(cv)}</span></div>`;
-  const rows = r.ev.slice().reverse().map(e => { const v = gradeOf(e, s.id), a = evalAvg(e);
-    return `<tr><td>${fmtShort(e.date)}</td><td>${esc(e.title)}</td><td>${gtyChip(e)}</td><td class="gv ${gradeNC(e, s.id) ? 'nc' : ''}"${gradeNC(e, s.id) ? ' title="Note non comptée dans la moyenne"' : ''}><b>${typeof v === 'number' ? fmtG(v) : v ? esc(v) : '—'}</b><span class="muted">/${fmtG(e.max)}</span>${gradeNC(e, s.id) ? ' <span class="small muted">non comptée</span>' : ''}</td><td class="small muted">coef ${fmtG(e.coef)}</td><td class="small muted">classe ${a != null ? fmtG(a * (e.max || 20) / 20) : '—'}</td></tr>`; }).join('');
-  return `<section class="card rescard"><div class="lbl" style="margin:0">Résultats · ${esc(per.n)}</div>
-    <div class="gbigs">${big('Écrit', r.ecrit, classAvg(s.cid, per, 'ecrit'))}${big('TP', r.tp, classAvg(s.cid, per, 'tp'))}${big('Moyenne', r.moy, classAvg(s.cid, per), true)}</div>
-    ${gradeSpark(r.hist, classAvg(s.cid, per))}
-    <p class="small muted" style="margin:0">Ligne : moyenne de l'élève après chaque évaluation · ● écrit · ○ devoir maison · ■ TP · pointillés : moyenne de la classe. Moyennes sur 20, pondérées par les coefficients.</p>
-    <details class="idet"><summary>Toutes les notes (${r.ev.length})</summary><table class="itab gtab"><tbody>${rows}</tbody></table></details></section>`;
+  const cm = classAvg(s.cid, per), ce = classAvg(s.cid, per, 'ecrit'), ctp = classAvg(s.cid, per, 'tp');
+  const low = e => { const v = gradeNum(e, s.id); return v != null && on20(e, v) < 10; };
+  const nLow = r.ev.filter(low).length, only = V.gLow && nLow;
+  const sm = (l, v, cv) => v == null ? '' : `<span class="gsm"><span>${l}</span><b class="${v < 10 ? 'low' : ''}">${fmtG(v)}</b><i>classe ${fmtG(cv)}</i></span>`;
+  const rows = r.ev.slice().reverse().filter(e => !only || low(e)).map(e => {
+    const v = gradeOf(e, s.id), nc = gradeNC(e, s.id), mx = e.max || 20, st = evalStats(e), isN = typeof v === 'number', lo = low(e), open = V.gOpen === e.id;
+    const pc = x => Math.max(0, Math.min(100, x / mx * 100)).toFixed(1);
+    const bar = st && isN ? `<span class="gbar" aria-hidden="true"><span class="rg" style="left:${pc(st.min)}%;right:${(100 - pc(st.max)).toFixed(1)}%"></span><span class="av" style="left:${pc(st.m)}%"></span><span class="me${lo ? ' low' : ''}${nc ? ' nc' : ''}" style="left:${pc(v)}%"></span></span>` : '<span class="gbar gnone"></span>';
+    const det = !open ? '' : `<div class="gdet">
+      <span><b>${isN ? fmtG(v) : esc(v || '—')}</b> / ${fmtG(mx)}${isN && mx !== 20 ? ` · soit ${fmtG(on20(e, v))} / 20` : ''}${nc ? ' · <span class="ncl">non comptée</span>' : ''}</span>
+      <span>${esc(cap(fmtDay(e.date)))} · ${gtyL(e)} · coef ${fmtG(gCoef(e))}</span>
+      <span>Classe : ${st ? `moy. ${fmtG(st.m)} · min. ${fmtG(st.min)} · max. ${fmtG(st.max)} (${st.n} notes)` : '—'}</span>
+      ${(() => { const h = r.hist.find(x => x.e === e); return h ? `<span>Moyenne de l'élève après cette note : <b>${fmtG(h.avg)}</b></span>` : ''; })()}</div>`;
+    return `<li class="grow2${open ? ' open' : ''}${nc ? ' isnc' : ''}"><button type="button" class="grw" data-act="g-open" data-id="${e.id}" aria-expanded="${open}">
+      <span class="gd">${fmtShort(e.date)}</span>
+      <span class="gt">${esc(e.title)}<span class="gk">${e.type === 'tp' ? 'TP' : e.home ? 'Maison' : 'Écrit'}${gCoef(e) !== 1 ? ' · coef ' + fmtG(gCoef(e)) : ''}</span></span>
+      <span class="gn${lo ? ' low' : ''}${nc ? ' nc' : ''}">${isN ? fmtG(v) : esc(v || '—')}<small>/${fmtG(mx)}</small></span>
+      ${bar}</button>${det}</li>`; }).join('');
+  return `<section class="card rescard"><div class="rhead"><div class="lbl" style="margin:0">Résultats · ${esc(per.n)}</div>
+      ${nLow ? `<button type="button" class="glowbtn" data-act="g-low" aria-pressed="${!!only}">${only ? 'Toutes les notes' : plural(nLow, 'note', 'notes') + ' sous la moyenne'}</button>` : ''}</div>
+    <div class="gtop"><div class="gmain"><b class="${r.moy != null && r.moy < 10 ? 'low' : ''}">${fmtG(r.moy)}</b><span><small>/20</small><i>classe ${fmtG(cm)}</i></span></div>
+      <div class="gsubs">${sm('Écrit', r.ecrit, ce)}${sm('TP', r.tp, ctp)}</div></div>
+    ${gradeSpark(r.hist, cm)}
+    <ul class="glist">${rows}</ul>
+    <p class="glegend"><span class="gbar demo"><span class="rg" style="left:15%;right:15%"></span><span class="av" style="left:50%"></span><span class="me" style="left:72%"></span></span> de la note la plus basse à la plus haute de la classe · trait : moyenne de la classe · touchez une note pour le détail</p></section>`;
 }
 /* import : texte renvoyé par Claude à partir d'une capture du carnet de notes */
 const normN = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -3218,8 +3274,8 @@ function setEdt() {
     return `<div class="egcol" style="height:${H}px" data-act="eg-tap" data-day="${d}" data-t0="${t0}">${blocks}</div>`;
   };
   return `<section class="card" style="display:flex;flex-direction:column;gap:8px">
-      <label class="check"><input type="checkbox" data-chg="parity" ${DB.settings.evenIsA ? 'checked' : ''}> Les semaines paires sont des semaines A</label>
-      <p class="small muted" style="margin:0">Cette semaine : semaine ${wtNow} (semaine n° ${isoWeek(todayStr())}).</p></section>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><span>Cette semaine (du ${esc(dayShort(mondayOf(todayStr())))}) est une</span><div class="seg" role="group" aria-label="Type de la semaine en cours" style="--n:2;width:auto"><button type="button" data-act="ab-set" data-w="A" aria-pressed="${wtNow === 'A'}">semaine A</button><button type="button" data-act="ab-set" data-w="B" aria-pressed="${wtNow === 'B'}">semaine B</button></div></div>
+      <p class="small muted" style="margin:0">Les semaines A et B alternent ensuite sans interruption, vacances comprises. Prochaines semaines : ${[1, 2, 3, 4].map(i => { const d = addDays(mondayOf(todayStr()), 7 * i); return esc(dayShort(d)) + ' ' + weekType(d); }).join(' · ')}.</p></section>
     <section class="card eggrid-card">
       <div class="row" style="gap:10px"><div class="seg" role="group" aria-label="Semaine affichée"><button type="button" data-act="eg-week" data-w="A" aria-pressed="${V.egW === 'A'}">Semaine A</button><button type="button" data-act="eg-week" data-w="B" aria-pressed="${V.egW === 'B'}">Semaine B</button></div>
         <span class="small muted">Double-toucher une case vide : ajouter un cours · double-toucher un cours : le modifier ou le supprimer. Les cours « toutes les semaines » apparaissent en A et en B.</span></div>
@@ -3309,13 +3365,44 @@ function setBackup() {
 }
 /* ---------- copies automatiques : une par jour sur cet appareil, 7 jours gardés ---------- */
 const SNAP_N = 7; let SNAPS = null;
+/* 4.7 : passage à l'alternance continue. Les séances déjà préparées sur l'ancien calendrier (à partir d'aujourd'hui)
+   suivent l'ordre de la progression : la k-ième séance à venir d'une classe et d'un groupe garde son contenu. Une seule fois. */
+let AB_REPORT = null;
+function abMigrate(force) {
+  if (!force && (DB.settings.abRef || IS_DEMO || TESTING)) return;
+  const ref = {d: AB_REF0, t: DB.settings.evenIsA ? 'A' : 'B'}, t0 = todayStr();
+  const seqs = on => { AB_OLD = on; SESS_CACHE = {}; memoClear(); const o = {}; DB.classes.forEach(c => { o[c.id] = classSessions(c.id).filter(x => !x.extra && x.date >= t0); }); AB_OLD = false; SESS_CACHE = {}; memoClear(); return o; };
+  const OLD = seqs(true), NEW = seqs(false), M = {}, moves = [];
+  DB.classes.forEach(c => { const gs = [...new Set(OLD[c.id].map(x => x.group))];
+    gs.forEach(g => { const a = OLD[c.id].filter(x => x.group === g), b = NEW[c.id].filter(x => x.group === g);
+      a.forEach((x, k) => { const y = b[k]; if (y && x.key !== y.key) M[x.key] = {to: y.key, from: x, dst: y, cid: c.id}; }); }); });
+  const keys = Object.keys(M).filter(k => DB.content[k] || DB.sesRoom[k]);
+  if (keys.length) {
+    const ct = {}, rm = {}; keys.forEach(k => { if (DB.content[k]) { ct[k] = DB.content[k]; delete DB.content[k]; } if (DB.sesRoom[k]) { rm[k] = DB.sesRoom[k]; delete DB.sesRoom[k]; } });
+    keys.forEach(k => { const to = M[k].to; if (ct[k]) { if (!DB.content[to]) { DB.content[to] = ct[k]; moves.push(M[k]); } else DB.content[k] = ct[k]; } if (rm[k] && !DB.sesRoom[to]) DB.sesRoom[to] = rm[k]; });
+    const mv = new Map(moves.map(x => [x.from.key, x]));
+    Object.values(DB.content).forEach(x => (x.hw || []).forEach(h => { const t = h.dueKey && mv.get(h.dueKey); if (t) { h.dueKey = t.dst.key; h.due = t.dst.date; } }));
+  }
+  DB.settings.abRef = ref; SESS_CACHE = {}; memoClear();
+  AB_REPORT = moves;
+  return moves;
+}
+function abReportModal() {
+  const m = AB_REPORT; AB_REPORT = null; if (!m || !m.length) return;
+  const hasEv = x => (DB.content[x.dst.key] && (DB.content[x.dst.key].items || []).some(it => it.type === 'eval'));
+  openModal(`<h2>Semaines A / B corrigées</h2>
+    <p>L'alternance continue maintenant sans interruption : le ${esc(dayShort('2027-01-04'))} est une semaine ${weekType('2027-01-04')}. ${plural(m.length, 'séance préparée a suivi', 'séances préparées ont suivi')} la progression :</p>
+    <ul class="log" style="max-height:46vh;overflow:auto">${m.sort((a, b) => a.from.date.localeCompare(b.from.date)).map(x => `<li><span class="n"><b>${esc(cls(x.cid).name)}${x.from.group !== 'all' ? ' · ' + esc(x.from.group) : ''}</b> · ${esc(cap(fmtDay(x.from.date)))} ${esc(fmtT(x.from.start))} → <b>${esc(cap(fmtDay(x.dst.date)))} ${esc(fmtT(x.dst.start))}</b>${hasEv(x) ? ' <span class="chip warn">évaluation : date à vérifier</span>' : ''}</span></li>`).join('')}</ul>
+    <p class="small muted">Une copie de l'état d'avant est gardée dans Réglages › Sauvegarde › Copies automatiques.</p>
+    <div class="ft"><button class="btn primary" data-act="m-close">Compris</button></div>`);
+}
 async function snapDaily() {
   if (IS_DEMO || TESTING || !STORAGE_OK || !DB.classes.length) return;
   try {
     const k = 'snap:' + todayStr();
     const keys = (await Store.run('kv', 'readonly', s => s.getAllKeys())) || [];
     if (!keys.includes(k)) await Store.run('kv', 'readwrite', s => s.put({at: Date.now(), v: APP_VERSION.n, db: JSON.parse(JSON.stringify(DB))}, k));
-    const old = keys.concat(k).filter(x => String(x).startsWith('snap:')).sort().reverse().slice(SNAP_N);
+    const old = keys.concat(k).filter(x => /^snap:\d/.test(String(x))).sort().reverse().slice(SNAP_N);
     if (old.length) await Store.run('kv', 'readwrite', s => old.forEach(x => s.delete(x)));
   } catch (e) { logErr('copie automatique', e); }
 }
@@ -3774,9 +3861,13 @@ async function runSelfTests() {
       GIMP = {cid: 'tA', ...parseGrades('tA', txt.replace('| 12 |', '| 14 |'))}; ACT['gimp-ok']();
       eq([DB.evals.filter(e => e.cid === 'tA').length, gradeOf(ev[0], 'y0')], [2, 14], 'réimport : mise à jour sans doublon');
       { const ps = periodsFor(cls('tA')), dd = ev[0].date; V = {name: 'fiche', sid: 'y0', p: Math.max(0, ps.findIndex(x => dd >= x.s && dd <= x.e)), order: ['y0', 'y1', 'y2']}; }
-      ok(html(viewFiche()).querySelector('.rescard .gspark'), 'fiche : carte Résultats et courbe');
+      { const ab0 = DB.settings.abRef, e0 = DB.settings.evenIsA; delete DB.settings.abRef; DB.settings.evenIsA = true;
+        ok(['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-06-14'].map(weekType).join('') === 'ABABABB', 'semaines A / B : alternance continue après une année de 53 semaines (4 janvier 2027 = A)');
+        DB.settings.abRef = {d: '2027-01-04', t: 'B'}; ok(weekType('2027-01-11') === 'A' && weekType('2026-12-28') === 'A', 'semaines A / B : recalage « cette semaine est une semaine B »');
+        if (ab0) DB.settings.abRef = ab0; else delete DB.settings.abRef; DB.settings.evenIsA = e0; SESS_CACHE = {}; }
+      ok(html(viewFiche()).querySelector('.rescard .gspark') && html(viewFiche()).querySelector('.rescard .glist .gbar'), 'fiche : carte Résultats, courbe et position dans la classe');
       { const f = html(viewFiche()), w = f.querySelector('.rescard .spk'); ok(w && w.querySelectorAll('.sptip').length === w.dataset.xs.split(',').length && /Moyenne après/.test(w.querySelector('.sptip').innerHTML), 'courbe des notes : une bulle de détail par point');
-        ok(f.querySelector('.gbig.mo'), 'fiche : moyenne en pastille pleine'); }
+        ok(f.querySelector('.gtop .gmain b'), 'fiche : moyenne bien visible en tête'); }
       ok(dlIcon({dl: 'd'}).includes('>D<') && dlIcon({dl: 's'}).includes('>S<'), 'délégués : D plein, S en pointillés pour le suppléant');
       ACT['fiche-nav']({dataset: {d: '1'}}); eq(V.sid, 'y1', 'fiche : élève suivant');
       /* export Excel d'École Directe (grille déjà lue) */
@@ -6024,6 +6115,9 @@ const ACT = {
   'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); render(); },
   'hwp-unhide': () => { const D = hwProjData(); D && D.groups.forEach(g => g.items.forEach(x => { delete x.h.ph; })); save(); render(); },
   'hwp-msg': () => hwMsgModal(),
+  'g-open': el => { V.gOpen = V.gOpen === el.dataset.id ? null : el.dataset.id; renderKeep(); },
+  'g-low': () => { V.gLow = !V.gLow; V.gOpen = null; renderKeep(); },
+  'ab-set': el => { if (weekType(todayStr()) === el.dataset.w) return; DB.settings.abRef = {d: mondayOf(todayStr()), t: el.dataset.w}; SESS_CACHE = {}; memoClear(); save(); render(); toast('Alternance recalée : cette semaine est une semaine ' + el.dataset.w); },
   'hwp-live': () => { V.live = true; render(); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
   'hwp-ev-add': () => hwEvModal(''),
   'hwp-ev-edit': el => hwEvModal(el.dataset.refs),
@@ -6892,7 +6986,7 @@ async function showPersist() {
    Les suppressions sont mémorisées pour ne pas réapparaître. */
 const SYNC_ARR = ['classes', 'students', 'slots', 'obs', 'rooms', 'catchup', 'notes', 'evals', 'extra'];
 const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw'];
-const SYNC_SET = ['evenIsA', 'holidays', 'periods', 'hiddenCats', 'impl', 'look'];
+const SYNC_SET = ['evenIsA', 'abRef', 'holidays', 'periods', 'hiddenCats', 'impl', 'look'];
 let SM = {m: {}, init: false, last: 0, etag: null, dirty: false};
 const freshSM = () => ({m: {}, init: false, last: 0, etag: null, dirty: false});
 let SYNC = {state: 'off', busy: false, again: false, msg: '', rootOk: false};
@@ -7384,8 +7478,10 @@ async function init() {
   }
   const loggedNow = !IS_DEMO && await handleAuthRedirect();
   if (!DB.settings.catchInit && DB.classes.length) { backfillCatchups(); save(); }
+  if (!DB.settings.abRef && DB.classes.length && STORAGE_OK && !IS_DEMO && !TESTING) { try { await Store.run('kv', 'readwrite', s => s.put({at: Date.now(), v: APP_VERSION.n, db: JSON.parse(JSON.stringify(DB))}, 'snap:avant-semaines')); } catch (e) {} try { abMigrate(); } catch (e) { logErr('semaines A/B', e); } save(); }
   if (!IS_DEMO) restoreNav();
   render();
+  if (AB_REPORT && AB_REPORT.length) abReportModal(); else AB_REPORT = null;
   snapDaily();
   if (DB.settings.appVersion !== APP_VERSION.n) {
     const first = !DB.settings.appVersion && !DB.classes.length;

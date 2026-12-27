@@ -1337,6 +1337,9 @@ button.wpill{cursor:pointer}
 .gd{white-space:nowrap}
 @media (max-width:620px){.grw{grid-template-columns:50px minmax(0,1fr) 64px;row-gap:8px}.grw .gbar{grid-column:2 / 4}.grw .gbar.gnone{display:none}.gt{white-space:normal}.gdet{margin-left:0}}
 
+/* 4.7 : onglets sur les écrans secondaires */
+.appbar.sub{min-height:48px;padding-top:6px;padding-bottom:6px}.appbar.sub .tb{min-height:36px}
+@media (max-width:700px){.appbar.sub{min-height:0;padding:0;border:0}.appbar.sub>:not(.tbar){display:none}}
 /* 4.6 : sas de préparation, puis projection propre */
 .hwp .grow{flex:1 1 auto}
 body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}body:has(.hwp) #toast{z-index:62}
@@ -1760,6 +1763,7 @@ function renderCore() {
   else if (V.name === 'notes') app.innerHTML = viewNotes();
   else if (V.name === 'settings') app.innerHTML = viewSettings();
   else if (V.name === 'trombi') app.innerHTML = viewTrombi();
+  if (SUB_VIEWS.includes(V.name) && app.firstElementChild && !app.querySelector(':scope > .appbar')) app.insertAdjacentHTML('afterbegin', tabBar(curTab(), true));
   saveNav(); armBack();
   if (V.name === 'today' && V.tab === 'edt' && $('.wkmain')) fitWeek();
   if (V.name === 'today' && V.tab === 'prog') { const r = $('.prow.is-now'), k = V.pcid + '|' + V.pg; if (r && V.pScroll !== k) { V.pScroll = k; r.scrollIntoView({block: 'center'}); } }
@@ -4928,12 +4932,20 @@ function eyeBtn(compact) {
   const h = !!DB.settings.hidePhotos;
   return `<button class="btn eye" data-act="eye" aria-pressed="${h}" aria-label="${h ? 'Afficher les photos' : 'Masquer les photos'}">${h ? ICON.eyeOff : ICON.eye}${compact ? '' : (h ? 'Photos masquées' : 'Photos')}</button>`;
 }
-function tabBar(active) {
+/* 4.7 : onglets visibles partout (sauf écrans projetés). Onglet allumé = celui d'où l'on vient. */
+function curTab() {
+  if (V.name === 'settings') return 'set';
+  if (V.name === 'today') return V.tab || 'edt';
+  for (let i = STACK.length - 1; i >= 0; i--) { const v = STACK[i]; if (v && v.name === 'today') return v.tab || 'edt'; if (v && v.name === 'settings') return 'set'; }
+  return {grid: 'edt', plan: 'salles', roomedit: 'salles', fiche: 'suivi', bul: 'suivi', notes: 'suivi', trombi: 'suivi'}[V.name] || 'edt';
+}
+const SUB_VIEWS = ['grid', 'plan', 'roomedit', 'fiche', 'bul', 'notes', 'settings', 'trombi'];
+function tabBar(active, sub) {
   const T = [['edt', 'Emploi du temps', 'EDT', ICON.tEdt], ['suivi', 'Suivi', 'Suivi', ICON.tSuivi], ['prog', 'Progression', 'Progression', ICON.tProg], ['salles', 'Salles', 'Salles', ICON.tSalles]];
-  const t = ([k, l, sl, ic]) => `<button class="tb" data-act="htab" data-t="${k}" ${active === k ? 'aria-current="page"' : ''}><span class="tbi">${ic}</span><span class="tbl">${l}</span><span class="tbs">${sl}</span></button>`;
+  const t = ([k, l, sl, ic]) => `<button class="tb" data-act="${sub ? 'tab-go' : 'htab'}" data-t="${k}" ${active === k ? 'aria-current="page"' : ''}><span class="tbi">${ic}</span><span class="tbl">${l}</span><span class="tbs">${sl}</span></button>`;
   const cur = T.find(x => x[0] === active);
-  return `<nav class="appbar" aria-label="Onglets"><span class="brand" title="${versionLabel()}"><img src="icon-192.png" alt="" class="blogo">Suivi de classe</span><span class="ptitle"><img src="icon-192.png" alt="" class="blogo">${cur ? cur[1] : ''}</span>
-    <div class="tbar">${T.map(t).join('')}<button class="tb" data-act="settings" data-tab="classes"><span class="tbi">${ICON.tSet}</span><span class="tbl">Réglages</span><span class="tbs">Réglages</span></button></div><span class="grow"></span>${syncPill()}${eyeBtn(false)}</nav>`;
+  return `<nav class="appbar${sub ? ' sub' : ''}" aria-label="Onglets"><span class="brand" title="${versionLabel()}"><img src="icon-192.png" alt="" class="blogo">Suivi de classe</span><span class="ptitle"><img src="icon-192.png" alt="" class="blogo">${cur ? cur[1] : ''}</span>
+    <div class="tbar">${T.map(t).join('')}<button class="tb" data-act="${sub ? 'tab-go' : 'settings'}" data-t="set" data-tab="classes" ${active === 'set' ? 'aria-current="page"' : ''}><span class="tbi">${ICON.tSet}</span><span class="tbl">Réglages</span><span class="tbs">Réglages</span></button></div><span class="grow"></span>${syncPill()}${sub ? '' : eyeBtn(false)}</nav>`;
 }
 
 /* panneau « à modifier » sur un îlot / une paillasse */
@@ -6091,6 +6103,9 @@ const ACT = {
   'tr-skip': el => { const it = TR.items[+el.dataset.i]; it.sid = it.sid === 'skip' ? 'new' : 'skip'; renderKeep(); },
   'tr-cancel': () => { TR = null; back(); },
   'tr-go': () => commitTrombi(),
+  'tab-go': el => { const t = el.dataset.t; if (t === 'set' && V.name === 'settings') return; const base = (V.name === 'today' ? V : STACK.find(v => v && v.name === 'today')) || homeV(); STACK.length = 0; V = base;
+    if (t === 'set') { go({name: 'settings', tab: 'classes'}); return; }
+    V.tab = t; V.sf = null; if (t === 'salles') { const g = salNowGroup(); if (g) V.sg = g.k; } render(); $('.main')?.scrollTo(0, 0); },
   htab: el => { V.tab = el.dataset.t; V.sf = null; if (V.tab === 'salles') { const g = salNowGroup(); if (g) V.sg = g.k; } render(); $('.main')?.scrollTo(0, 0); },
   eye: () => { DB.settings.hidePhotos = !DB.settings.hidePhotos; save(); renderKeep(); toast(DB.settings.hidePhotos ? 'Photos masquées' : 'Photos affichées'); },
   'fiche-open': el => go({name:'fiche', sid: el.dataset.sid, order: [...document.querySelectorAll('[data-act="fiche-open"]')].map(x => x.dataset.sid).filter((x, i, a) => a.indexOf(x) === i)}),

@@ -2,6 +2,7 @@
 
 ## 4.7 — 27 décembre 2026
 - Semaines A / B : alternance continue, vacances comprises (l'ancienne règle « parité du n° de semaine » donnait deux semaines B de suite après une année de 53 semaines). Le 4 janvier 2027 est une semaine A. Réglage : « Cette semaine est une semaine A / B ». Les séances déjà préparées à partir d'aujourd'hui suivent l'ordre de la progression (récapitulatif affiché une fois, copie de l'état d'avant gardée).
+- Onglets toujours visibles : la barre Emploi du temps · Suivi · Progression · Salles · Réglages reste affichée sur la fiche élève, la séance, le plan, les bulletins, les notes et les réglages (en bas sur téléphone). L'onglet d'où l'on vient reste allumé ; les écrans projetés restent en plein écran.
 - Fiche élève, carte Résultats : moyenne en tête (Écrit et TP à côté), courbe, puis une ligne par évaluation avec la position de l'élève entre la note la plus basse et la plus haute de la classe (trait : moyenne de la classe). Toucher une note : détail. Notes sous 10/20 en rouge, bouton « notes sous la moyenne » pour ne voir qu'elles.
 
 ## 4.6 — 14 décembre 2026

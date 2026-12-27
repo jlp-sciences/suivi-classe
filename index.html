@@ -1387,6 +1387,39 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .simroul{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:18px 42px;border-radius:24px;background:linear-gradient(135deg,#3B4CCA,#7B3FE4);color:#fff;font-size:clamp(28px,4.5vw,64px);font-weight:800;box-shadow:0 20px 60px rgba(40,30,120,.45);pointer-events:none;white-space:nowrap}
 .diagt{border-collapse:collapse;min-width:260px}.diagt td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line)}.diagt td.pos{color:var(--pos)}.diagt td.warn{color:var(--warn-ink)}.diagt td.neg{color:var(--neg)}
 .banner.warnb{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn-ink)}
+/* ---- 4.8 : Suivi, tableaux Notes et Implication ---- */
+.suit{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.suit .pseg{flex:0 1 340px} .suit .acts .btn{min-height:44px}
+.suiv button{min-height:40px;padding:0 18px;font-weight:600}
+.linkb{border:0;background:none;padding:0;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer} .bilb{margin-left:auto;min-height:36px}
+.isynth .gchip{min-height:36px;font-size:14px;padding:0 12px}
+.mtbox{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.mtbox.sx{overflow:auto;overscroll-behavior-x:contain} .mtbox:not(.sx) .mt thead th{top:-20px}
+.mt{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.mt th,.mt td{padding:0 8px;height:33px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.mt thead th{position:sticky;top:0;z-index:2;height:auto;padding:10px 6px 8px;vertical-align:bottom;background:var(--surface);font-size:13px;font-weight:600;line-height:1.25;border-bottom:1px solid var(--line-2)}
+.mt thead th:first-child{border-top-left-radius:13px} .mt thead th:last-child{border-top-right-radius:13px}
+.mt tbody tr:last-child td{border-bottom:0} .mt tbody tr:last-child td:first-child{border-bottom-left-radius:13px}
+.mt thead small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
+.mt .sh,.mt .evt,.mt .evs,.mt .mtn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer} .mt .sh{min-height:28px;font-weight:600;white-space:nowrap}
+.mt .evt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal;overflow-wrap:anywhere;margin:0 auto;font-weight:600;text-align:center} .mt .evt:hover,.mt .mtr:hover .mtn{text-decoration:underline;text-underline-offset:3px}
+.mt .evs{min-width:36px;min-height:24px;color:var(--muted);font-size:12px} .mt .evs.on{color:var(--acc-ink)}
+.mt th.ev{min-width:96px}
+.mt .n{position:sticky;left:0;z-index:1;text-align:left;padding-left:16px;background:var(--surface);font-weight:600} .mt thead .n{z-index:3}
+.mt .n .hasnote{margin-left:6px;font-style:normal;color:var(--muted)} .mt .mtn{text-align:left;font-weight:600}
+.mt .m{background:var(--surface-2);font-weight:700;min-width:58px} .mt .m.s{font-weight:500} .mt .itr{font-size:12px;margin-left:2px}
+.mt .im{border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
+.mt .lo,.mt .m.lo{color:var(--neg);font-weight:700} .mt .po{color:var(--pos);font-weight:700} .mt .x{color:var(--muted);font-size:13px} .mt .nc{color:var(--muted);font-style:italic}
+.mt .cl td{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
+.mt .mtr[data-act]{cursor:pointer} .mt .mtr:hover td{background:color-mix(in srgb,var(--acc) 7%,var(--surface))}
+.mt .la{text-align:left;width:40%;max-width:0;font-size:13.5px;color:var(--ink-2)} .mt thead .la{padding-bottom:14px} .lar{display:flex;align-items:center;gap:6px} .lat{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis} .lar .chip{flex:none;font-size:12px}
+.mt .nc1{display:none} .mt td.ed{padding:2px 4px} .mt td.ed input{width:62px;min-height:30px;height:30px;padding:0 4px;text-align:center;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);font:inherit} .mt td.nc input{color:var(--muted);font-style:italic}
+.evsum{font-size:18px} .evcols{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+.evhist{display:flex;gap:12px;align-items:flex-end;margin-top:12px} .evhist div{flex:1;text-align:center} .evhist b{font-size:17px} .evhist i{display:block;margin-top:4px;min-height:2px;border-radius:7px 7px 0 0;background:var(--acc)} .evhist .lo i{background:var(--neg)} .evhist span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.evlow{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px} .evlow li{break-inside:avoid;border-bottom:1px solid var(--line)} .evlow button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:36px;align-items:center;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer} .evlow b{color:var(--neg)}
+.evl{margin:12px 0 0} .card.gedit{padding:14px 20px}
+@media (max-width:700px){.suit .pseg{flex:1 1 100%} .suiv{width:100%;flex-wrap:nowrap} .suiv button{flex:1;padding:0 6px} .mt .hm,.mt .nl{display:none} .mt .nc1{display:inline} .mt th,.mt td{height:42px;padding:0 4px;font-size:14px} .mt thead th{font-size:12.5px} .mtbox:not(.sx) .mt thead th{top:-16px} .mt .n{padding-left:10px} .mt .n .mtn{width:88px;overflow:hidden;text-overflow:ellipsis;display:block} .mt .m{min-width:42px} .sx .mt .itr{display:none} .evcols{grid-template-columns:1fr}
+.suit .acts,.suiw .isynth{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0} .suit .acts>*,.suiw .isynth>*{flex:none} .suiw .isynth{padding:6px 10px;gap:10px;font-size:14px} .suit .acts::-webkit-scrollbar,.suiw .isynth::-webkit-scrollbar{display:none} .suiw .bilb{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1427,8 +1460,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.7', d: '2026-12-27'};
-const SW_CACHE = 'suivi-classe-v49'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.8', d: '2026-12-27'};
+const SW_CACHE = 'suivi-classe-v50'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1766,6 +1799,7 @@ function renderCore() {
   if (SUB_VIEWS.includes(V.name) && app.firstElementChild && !app.querySelector(':scope > .appbar')) app.insertAdjacentHTML('afterbegin', tabBar(curTab(), true));
   saveNav(); armBack();
   if (V.name === 'today' && V.tab === 'edt' && $('.wkmain')) fitWeek();
+  if (V.name === 'today' && V.tab === 'suivi') fitSuivi();
   if (V.name === 'today' && V.tab === 'prog') { const r = $('.prow.is-now'), k = V.pcid + '|' + V.pg; if (r && V.pScroll !== k) { V.pScroll = k; r.scrollIntoView({block: 'center'}); } }
 }
 /* bouton / geste « retour » du téléphone (et « précédent » du navigateur) : revenir en arrière DANS l'application.
@@ -2627,13 +2661,15 @@ const on20 = (e, v) => typeof v === 'number' ? v / (e.max || 20) * 20 : null;
 const fmtG = x => x == null ? '—' : (Math.round(x * 10) / 10).toLocaleString('fr-FR');
 /* moyennes pondérées par les coefficients, sur 20 */
 function avgOf(list, sid) { let a = 0, w = 0; list.forEach(e => { const v = on20(e, gradeNum(e, sid)); if (v == null) return; a += v * gCoef(e); w += gCoef(e); }); return w ? a / w : null; }
+/* 4.8 : la moyenne « Écrit » ne compte que les écrits faits en classe ; le travail maison compte seulement dans la moyenne générale */
+const isEcrit = e => e.type !== 'tp' && !e.home;
 function resultsOf(s, per) {
-  const ev = evalsOf(s.cid, per), ecr = ev.filter(e => e.type !== 'tp'), tp = ev.filter(e => e.type === 'tp');
+  const ev = evalsOf(s.cid, per), ecr = ev.filter(isEcrit), tp = ev.filter(e => e.type === 'tp');
   const hist = []; ev.forEach((e, i) => { const v = gradeNum(e, s.id); if (v == null) return; hist.push({e, v: on20(e, v), avg: avgOf(ev.slice(0, i + 1), s.id)}); });
   return {ev, ecrit: avgOf(ecr, s.id), tp: avgOf(tp, s.id), moy: avgOf(ev, s.id), hist};
 }
 function classAvg(cid, per, kind) {
-  const ev = evalsOf(cid, per).filter(e => !kind || (kind === 'tp' ? e.type === 'tp' : e.type !== 'tp')), list = studentsOf(cid).map(s => avgOf(ev, s.id)).filter(x => x != null);
+  const ev = evalsOf(cid, per).filter(e => !kind || (kind === 'tp' ? e.type === 'tp' : isEcrit(e))), list = studentsOf(cid).map(s => avgOf(ev, s.id)).filter(x => x != null);
   return list.length ? list.reduce((a, b) => a + b, 0) / list.length : null;
 }
 const evalAvg = e => { const l = studentsOf(e.cid).map(s => on20(e, gradeNum(e, s.id))).filter(x => x != null); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
@@ -2794,12 +2830,35 @@ async function gimpFile(file) {
   if (cid !== V.cid) { const c = cls(cid), periods = periodsFor(c); V.cid = cid; if (V.p == null || V.p >= periods.length) V.p = currentPeriodIndex(periods); saveNav(); }
   renderKeep();
 }
+/* 4.8 : détail d'une évaluation — répartition, élèves sous la moyenne, absents ; corrections repliées */
+function viewEval(c, e) {
+  const list = studentsOf(c.id), mx = e.max || 20, st = evalStats(e);
+  const g = list.map(s => ({s, v: gradeNum(e, s.id)})).filter(x => x.v != null).sort((a, b) => a.v - b.v || byName(a.s, b.s));
+  const bins = [0, 1, 2, 3].map(i => ({l: `${fmtG(mx * i / 4)} à ${fmtG(mx * (i + 1) / 4)}`, n: g.filter(x => Math.min(3, Math.floor(x.v / mx * 4 + 1e-9)) === i).length})), top = Math.max(1, ...bins.map(b => b.n));
+  const low = g.filter(x => on20(e, x.v) < 10), txt = v => list.filter(s => gradeOf(e, s.id) === v), abs = txt('Abs'), none = list.filter(s => gradeOf(e, s.id) == null), nc = list.filter(s => gradeNC(e, s.id));
+  const nm = l => l.map(s => `<button type="button" class="linkb" data-act="fiche-open" data-sid="${s.id}">${esc(s.first)} ${esc((s.last || '').slice(0, 1))}.</button>`).join(', ');
+  const line = (l, x) => x.length ? `<p class="evl"><b>${l} :</b> ${nm(x)}</p>` : '';
+  return `
+  <header class="bar"><button class="btn ghost" data-act="back">${ICON.back}Retour</button>
+    <div class="ttl"><h1>${esc(e.title)}</h1><div class="sub">${esc(c.name)} · ${esc(cap(fmtDay(e.date)))} · ${gtyL(e)} · sur ${fmtG(mx)} · coef ${fmtG(gCoef(e))}</div></div></header>
+  <main class="main"><div class="wrap" style="max-width:1100px">
+    <section class="card evsum">${st ? `Moyenne <b>${fmtG(st.m)}</b> / ${fmtG(mx)} · de ${fmtG(st.min)} à ${fmtG(st.max)} · écart type ${fmtG(st.sd)}` : 'Aucune note comptée.'}</section>
+    <div class="evcols"><section class="card"><h2 class="h2s">Répartition · ${plural(g.length, 'note comptée', 'notes comptées')}</h2>
+      <div class="evhist">${bins.map((b, i) => `<div class="${i < 2 ? 'lo' : ''}"><b>${b.n}</b><i style="height:${Math.round(b.n / top * 130)}px"></i><span>${b.l}</span></div>`).join('')}</div></section>
+    <section class="card"><h2 class="h2s">${low.length ? `Sous la moyenne · ${plural(low.length, 'élève')}` : 'Aucun élève sous la moyenne'}</h2>
+      ${low.length ? `<ul class="evlow">${low.map(x => `<li><button type="button" data-act="fiche-open" data-sid="${x.s.id}"><span>${esc(x.s.first)} ${esc(x.s.last)}</span><b>${fmtG(x.v)}</b></button></li>`).join('')}</ul>` : ''}
+      ${line('Absents', abs)}${line('Dispensés', txt('Disp'))}${line('Non notés', txt('NN'))}${line('Sans note', none)}${line('Note non comptée', nc)}</section></div>
+    <section class="card gedit"><details class="idet" ${V.evo ? 'open' : ''}><summary>Modifier cette évaluation</summary>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0 12px">${gtySel(`data-chg="geval" data-id="${e.id}" data-f="type" aria-label="Type"`, e)}<label class="small">sur <input type="number" step="0.5" data-chg="geval" data-id="${e.id}" data-f="max" value="${e.max}"></label><label class="small">coef <input type="number" step="0.25" data-chg="geval" data-id="${e.id}" data-f="coef" value="${e.coef}"></label></div>
+      <p class="small muted" style="margin:0 0 12px">Pour corriger une note : onglet Suivi, « Modifier les notes ».</p>
+      <button class="btn danger" data-act="geval-del" data-id="${e.id}">Supprimer l'évaluation et ses notes</button></details></section>
+  </div></main>`;
+}
 let GIMP = null; // aperçu d'import en cours {cid, evs, rows}
 function viewNotes() {
   const c = cls(V.cid); if (!c) { back(); return ''; }
-  const periods = periodsFor(c); if (V.p == null || V.p >= periods.length) V.p = currentPeriodIndex(periods);
-  const per = periods[V.p], ev = evalsOf(c.id, per), list = studentsOf(c.id);
-  const seg = periods.map((p, i) => `<button type="button" data-act="period" data-i="${i}" aria-pressed="${i === V.p}">${esc(p.n)}</button>`).join('');
+  const evd = V.eid && DB.evals.find(e => e.id === V.eid && e.cid === c.id); if (evd) return viewEval(c, evd);
+  const list = studentsOf(c.id);
   const imp = GIMP && GIMP.cid === c.id ? GIMP : null;
   const gp = imp ? gimpPlan(imp) : null;
   const preview = imp ? `<section class="card"><h2 style="font-size:16px;margin:0 0 6px">Aperçu avant import</h2>
@@ -2816,13 +2875,9 @@ function viewNotes() {
         const nc = r.nc && r.nc[i]; return `<td class="${bad ? 'bad' : ''}${nc ? ' nc' : ''}"${nc ? ' title="Non comptée (en bleu dans École Directe)"' : ''}>${v == null ? '—' : typeof v === 'number' ? fmtG(v) : esc(v.replace(/^\?/, ''))}</td>`; }).join('')}${imp.ed ? (() => { const m = gimpAvg(imp, r), d = m != null && typeof r.ed === 'number' ? Math.abs(m - r.ed) : null; return `<td class="${d != null && d > 0.05 ? 'bad' : ''}">${fmtG(m)}${typeof r.ed === 'number' ? ` <span class="small muted">/ ÉD ${fmtG(r.ed)}</span>` : ''}</td>`; })() : ''}</tr>`).join('')}</tbody></table></div>
       <p class="small muted">${plural(imp.rows.filter(r => r.sid).length, 'élève reconnu', 'élèves reconnus')} sur ${imp.rows.length}${list.length > imp.rows.length ? ` · ${plural(list.length - imp.rows.filter(r => r.sid).length, 'élève de la classe absent', 'élèves de la classe absents')} ${imp.ed ? 'du fichier' : 'de la capture'}` : ''}.</p>
       <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn" data-act="gimp-cancel">Annuler</button><button class="btn ink" data-act="gimp-ok">Valider l'import</button></div></section>` : '';
-  const cards = ev.slice().reverse().map(e => { const a = evalAvg(e), n = list.filter(s => gradeNum(e, s.id) != null).length, open = V.gopen === e.id;
-    return `<li class="gcard ${open ? 'open' : ''}"><button type="button" class="gch" data-act="gopen" data-id="${e.id}"><span class="d">${fmtShort(e.date)}</span><b>${esc(e.title)}</b>${gtyChip(e)}<span class="small muted">sur ${fmtG(e.max)} · coef ${fmtG(e.coef)}</span><span class="grow"></span><span class="small gst">${statTxt(evalStats(e))} · ${plural(n, 'note')}</span></button>
-      ${open ? `<div class="gedit"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">${gtySel(`data-chg="geval" data-id="${e.id}" data-f="type"`, e)}<label class="small">sur <input type="number" step="0.5" data-chg="geval" data-id="${e.id}" data-f="max" value="${e.max}" style="width:70px"></label><label class="small">coef <input type="number" step="0.25" data-chg="geval" data-id="${e.id}" data-f="coef" value="${e.coef}" style="width:70px"></label><span class="grow"></span><button class="btn danger" data-act="geval-del" data-id="${e.id}">Supprimer l'évaluation</button></div>
-        <div class="ggrid">${list.map(st => { const v = gradeOf(e, st.id), nc = gradeNC(e, st.id); return `<label class="${nc ? 'nc' : ''}"${nc ? ' title="Note non comptée dans la moyenne"' : ''}><span>${esc(st.last + ' ' + st.first)}</span><input type="text" inputmode="decimal" data-chg="grade" data-k="${gKey(e.id, st.id)}" data-max="${e.max}" value="${v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : esc(v)}" placeholder="—"></label>`; }).join('')}</div></div>` : ''}</li>`; }).join('');
   return `
   <header class="bar"><button class="btn ghost" data-act="back">${ICON.back}Retour</button>
-    <div class="ttl"><h1>Notes</h1><div class="sub">${esc(c.name)} · ${plural(ev.length, 'évaluation')} · moyenne de la classe ${fmtG(classAvg(c.id, per))}</div></div><span class="grow"></span><div class="seg" role="group" aria-label="Période">${seg}</div></header>
+    <div class="ttl"><h1>Importer des notes</h1><div class="sub">${esc(c.name)}</div></div></header>
   <main class="main"><div class="wrap" style="max-width:1000px;display:flex;flex-direction:column;gap:14px">
     <section class="card gdropcard">
       <label class="gdrop" id="gdrop"><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-chg="gfile" hidden>
@@ -2836,7 +2891,6 @@ function viewNotes() {
       </div></details>
     </section>
     ${preview}
-    <section class="card"><h2 style="font-size:16px;margin:0 0 8px">Évaluations · ${esc(per.n)}</h2>${ev.length ? `<ul class="gcards">${cards}</ul>` : '<p class="muted" style="margin:0">Aucune évaluation importée sur cette période.</p>'}</section>
   </div></main>`;
 }
 
@@ -3639,7 +3693,7 @@ async function runSelfTests() {
       let h = html(viewSuivi());
       ok(h.querySelector('.stile .absgh b') && h.querySelector('.stile .absgh b').textContent === '1', 'vue grille : fantôme avec le nombre d\'absences');
       V.sv = 'list'; h = html(viewSuivi());
-      ok(h.querySelector('.srow .absgh'), 'vue liste : fantôme dans la colonne Abs.');
+      ok(h.querySelector('.mt .absgh'), 'vue liste : fantôme dans la colonne Abs.');
       DB.obs = DB.obs.filter(o => o.id !== 'oa');
     });
 
@@ -3862,6 +3916,13 @@ async function runSelfTests() {
       ok(gradeOf(ev[0], 'y2') == null, 'note impossible (25/20) non importée');
       const per = {n: 't', s: '2000-01-01', e: '2100-01-01'}, rs = resultsOf(stu('y0'), per);
       eq([fmtG(rs.ecrit), fmtG(rs.tp), fmtG(rs.moy)], ['12', '16', '13,3'], 'moyennes écrit, TP et générale (coefficients, ramenées sur 20)');
+      { ev[0].home = true; const rh = resultsOf(stu('y0'), per); eq([rh.ecrit, fmtG(rh.moy), classAvg('tA', per, 'ecrit')], [null, '13,3', null], 'moyenne Écrit sans les devoirs maison, comptés dans la moyenne générale'); ev[0].home = false; }
+      { const ps = periodsFor(cls('tA')), sp = ps.findIndex(x => ev[0].date >= x.s && ev[0].date <= x.e); V = {name: 'today', tab: 'suivi', sv: 'notes', scid: 'tA', sp};
+        let h = html(viewSuivi()); eq([h.querySelectorAll('.mt th.ev').length, h.querySelectorAll('.mt tr.mtr').length, h.querySelectorAll('.mt input').length], [2, studentsOf('tA').length, 0], 'tableau de notes : une colonne par évaluation, une ligne par élève, sans saisie');
+        const y0 = [...h.querySelectorAll('.mt tr.mtr')].find(x => x.dataset.sid === 'y0'); eq([...y0.querySelectorAll('[data-avg]')].map(x => x.textContent.replace(/[↗↘]/, '')), ['13,3', '12', '16'], 'tableau de notes : moyenne, Écrit, TP');
+        V.gTy = 'tp'; eq(html(viewSuivi()).querySelectorAll('.mt th.ev').length, 1, 'tableau de notes : filtre TP'); V.gTy = null;
+        V.gEdit = true; eq(html(viewSuivi()).querySelectorAll('.mt td.ed input').length, 2 * studentsOf('tA').length, 'tableau de notes : saisie après « Modifier les notes »');
+        V = {name: 'notes', cid: 'tA', eid: ev[0].id}; ok(html(viewNotes()).querySelectorAll('.evhist > div').length === 4, 'détail d\'une évaluation'); }
       GIMP = {cid: 'tA', ...parseGrades('tA', txt.replace('| 12 |', '| 14 |'))}; ACT['gimp-ok']();
       eq([DB.evals.filter(e => e.cid === 'tA').length, gradeOf(ev[0], 'y0')], [2, 14], 'réimport : mise à jour sans doublon');
       { const ps = periodsFor(cls('tA')), dd = ev[0].date; V = {name: 'fiche', sid: 'y0', p: Math.max(0, ps.findIndex(x => dd >= x.s && dd <= x.e)), order: ['y0', 'y1', 'y2']}; }
@@ -4200,8 +4261,8 @@ function viewTrombi() {
   </div></main>`;
 }
 function renderKeep() {
-  const m = $('.main'), top = m ? m.scrollTop : 0, wy = window.scrollY;
-  render();
+  const m = $('.main'), top = m ? m.scrollTop : 0, wy = window.scrollY, bx = $('.mtbox'), bl = bx ? bx.scrollLeft : 0, bt = bx ? bx.scrollTop : 0;
+  render(); { const b2 = $('.mtbox'); if (b2) { b2.scrollLeft = bl; b2.scrollTop = bt; } }
   const put = () => { const m2 = $('.main'); if (m2 && Math.abs(m2.scrollTop - top) > 1) m2.scrollTop = top; if (wy && Math.abs(window.scrollY - wy) > 1) window.scrollTo(0, wy); };
   const t0 = Date.now(); put(); requestAnimationFrame(put); setTimeout(() => { if (LAST_TOUCH <= t0) put(); }, 250); // une 2e fois quand les photos sont décodées
 }
@@ -4847,6 +4908,7 @@ function classPicker(act) {
   const {cur, list} = CPICK[act](), classes = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr', {numeric: true}));
   openModal(`<h2 style="margin:0 0 10px">Choisir une classe</h2><div class="cgrid">${classes.map(x => `<button type="button" class="cgi" data-act="${act}" data-cid="${x.id}" aria-pressed="${x.id === cur}" style="--cc:${ccol(x)}"><i></i><span><b>${esc(x.name)}</b><small>${plural(studentsOf(x.id).length, 'élève')}</small></span></button>`).join('')}</div>`, 'sheet');
 }
+const SUI_KEYS = new Set(['name', 'moy', 'impl', 'pos', 'neg', 'dev', 'org', 'ras', 'abs']);
 function viewSuivi() {
   const classes = DB.classes.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr', {numeric: true}));
   if (!V.scid || !cls(V.scid)) V.scid = classes[0] && classes[0].id;
@@ -4882,12 +4944,15 @@ function viewSuivi() {
   const moyCell = r => r.moy < 0 ? '<span class="muted">—</span>' : `<span class="ival mo ${r.moy < 10 ? 'low' : r.moy >= 15 ? 'high' : ''} set" title="Écrit ${fmtG(r.mEcr)} · TP ${fmtG(r.mTp)}">${fmtG(r.moy)}</span>${r.mtr ? `<i class="itr ${r.mtr > 0 ? 'up' : 'down'}">${r.mtr > 0 ? '↗' : '↘'}</i>` : ''}`;
   const implCell = r => r.impl < 0 ? '<span class="muted">—</span>' : `<span class="ival ${r.impl < 10 ? 'low' : r.impl >= 15 ? 'high' : ''} ${r.implSet ? 'set' : ''}" title="${r.implSet ? 'Note retenue' : 'Note proposée'}">${fmtH(r.impl)}</span>${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}`;
   const nS = rows.filter(r => r.surv).length, nP = rows.filter(r => r.peu).length, nD = rows.filter(r => r.disc).length;
-  if (V.sf === 'surv') rows = rows.filter(r => r.surv); else if (V.sf === 'peu') rows = rows.filter(r => r.peu); else if (V.sf === 'disc') rows = rows.filter(r => r.disc);
-  const sk = V.ssk || 'name', sd = V.ssd || (sk === 'name' ? 1 : -1);
-  rows.sort((a, b) => (sk === 'name' ? byName(a.s, b.s) : (a[sk] - b[sk])) * sd || byName(a.s, b.s));
+  if (V.sf === 'surv') rows = rows.filter(r => r.surv); else if (V.sf === 'peu') rows = rows.filter(r => r.peu); else if (V.sf === 'disc') rows = rows.filter(r => r.disc); else if (V.sf === 'mlow') rows = rows.filter(r => r.moy >= 0 && r.moy < 10);
+  const evAll = evalsOf(c.id, per), evs = evAll.filter(e => !V.gTy || (V.gTy === 'tp' ? e.type === 'tp' : isEcrit(e)));
+  const skE = String(V.ssk || '').startsWith('e:') ? evAll.find(e => 'e:' + e.id === V.ssk) : null;
+  const sk = skE ? V.ssk : SUI_KEYS.has(V.ssk) || V.ssk === 'mEcr' || V.ssk === 'mTp' ? V.ssk : 'name', sd = V.ssd || (sk === 'name' ? 1 : -1);
+  const sval = r => { const v = skE ? on20(skE, gradeNum(skE, r.s.id)) : r[sk]; return v == null ? -1 : v; };
+  rows.sort((a, b) => (sk === 'name' ? byName(a.s, b.s) : sval(a) - sval(b)) * sd || byName(a.s, b.s));
   const sh = (k, l, cl) => `<button type="button" class="sh ${cl || ''} ${sk === k ? 'on' : ''}" data-act="sui-sort" data-k="${k}" aria-label="Trier par ${l}">${l}${sk === k ? (sd > 0 ? ' ▲' : ' ▼') : ''}</button>`;
   const seg = (k, items, cur) => `<div class="seg" role="group">${items.map(([v, l]) => `<button type="button" data-act="${k}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join('')}</div>`;
-  const sv = V.sv === 'grid' ? 'grid' : 'list';
+  const sv = V.sv === 'grid' || V.sv === 'list' || V.sv === 'notes' ? V.sv : hasG ? 'notes' : 'list';
   const grid = rows.map(r => { const tot = r.pos + r.neg + r.ras, w = v => tot ? (v / tot * 100).toFixed(1) : 0;
     return `<button class="tile stile" data-act="fiche-open" data-sid="${r.s.id}" aria-label="${esc(r.s.first + ' ' + r.s.last)}">
       <span class="ph">${photoHTML(r.s)}${r.abs ? ghostIcon(r.abs, 'gh-tile') : ''}${r.moy >= 0 ? `<span class="ibadge mb ${r.moy < 10 ? 'low' : r.moy >= 15 ? 'high' : ''}" title="Moyenne (écrit ${fmtG(r.mEcr)}, TP ${fmtG(r.mTp)})">Moy. ${fmtG(r.moy)}</span>` : ''}${r.impl >= 0 ? `<span class="ibadge ${r.impl < 10 ? 'low' : r.impl >= 15 ? 'high' : ''}" title="Note d'implication">Impl. ${fmtH(r.impl)}${r.itr ? (r.itr > 0 ? ' ↗' : ' ↘') : ''}</span>` : ''}${r.look ? '<span class="tag-look">👁 à regarder</span>' : ''}<span class="stags">${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}</span></span>
@@ -4895,37 +4960,67 @@ function viewSuivi() {
       <span class="sumshort" title="${esc(r.sum.line)}">${esc(r.sum.head)}${r.sum.trend ? ` <i class="${/progrès/.test(r.sum.trend) ? 'up' : 'down'}">${/progrès/.test(r.sum.trend) ? '↗' : '↘'}</i>` : ''}${DB.notes.some(n => n.sid === r.s.id) ? ' <i class="hasnote" title="Notes de suivi">✎</i>' : ''}</span>
       <span class="sbar">${tot ? `<i class="sp" style="width:${w(r.pos)}%"></i><i class="sr" style="width:${w(r.ras)}%"></i><i class="sn" style="width:${w(r.neg)}%"></i>` : ''}</span>
       <span class="scnt"><b class="pos">+${r.pos}</b><span>${r.ras} RAS</span><b class="neg">−${r.neg}</b></span></button>`; }).join('');
-  const body = rows.map(r => `<button class="srow" data-act="fiche-open" data-sid="${r.s.id}">
-      <span class="thumb">${photoHTML(r.s)}</span>
-      <span class="nm">${esc(r.s.first)} <span class="muted">${esc(r.s.last)}</span>${amenIcons(r.s)}<span class="sumshort" title="${esc(r.sum.line)}">${esc(r.sum.head)}${r.sum.trend ? ` <i class="${/progrès/.test(r.sum.trend) ? 'up' : 'down'}">${/progrès/.test(r.sum.trend) ? '↗' : '↘'}</i>` : ''}${DB.notes.some(n => n.sid === r.s.id) ? ' <i class="hasnote" title="Notes de suivi">✎</i>' : ''}</span></span>
-      <span class="muted small">${stuGroups(r.s) || '—'}</span>
-      <span class="num icell">${moyCell(r)}</span><span class="num icell">${implCell(r)}</span><span class="num ${r.pos ? 'pos' : 'muted'}">${r.pos ? '+' + r.pos : 0}</span><span class="num ${r.neg ? 'neg' : 'muted'}">${r.neg ? '−' + r.neg : 0}</span><span class="num ${r.dev ? 'neg' : 'muted'}">${r.dev}</span><span class="num ${r.org ? 'neg' : 'muted'}">${r.org}</span><span class="num">${r.ras}</span><span class="num">${r.abs ? ghostIcon(r.abs) : '<span class="muted">0</span>'}</span>
-      <span class="last small">${esc(r.last)}</span>
-      <span class="bdg">${r.look ? '<span class="chip dark">👁 à regarder</span>' : ''}${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}</span></button>`).join('');
+  /* tableaux Notes et Implication : mêmes premières colonnes, puis le détail */
+  const edit = sv === 'notes' && !!V.gEdit, th = (k, l, cl, sub) => `<th class="${cl || ''}" aria-sort="${sk === k ? (sd > 0 ? 'ascending' : 'descending') : 'none'}">${sh(k, l)}${sub ? `<small>${sub}</small>` : ''}</th>`;
+  const lowC = v => v != null && v >= 0 && v < 10 ? ' lo' : '', zc = (v, cl, x) => `<td class="${v ? cl : 'x'} ${x || ''}">${v}</td>`;
+  const nameC = r => `<td class="n"><button type="button" class="mtn" ${edit ? 'data-act="fiche-open" data-sid="' + r.s.id + '"' : ''} aria-label="${esc(r.s.first + ' ' + r.s.last)}"><span class="nl">${esc(r.s.last)} ${esc(r.s.first)}</span><span class="nc1">${esc(r.s.first)} ${esc((r.s.last || '').slice(0, 1))}.</span></button>${amenIcons(r.s)}${DB.notes.some(n => n.sid === r.s.id) ? '<i class="hasnote" title="Notes de suivi">✎</i>' : ''}</td>`;
+  const moyC = r => `<td class="m${lowC(r.moy)}" data-avg="moy">${r.moy < 0 ? '—' : fmtG(r.moy)}${r.mtr && !edit ? `<i class="itr ${r.mtr > 0 ? 'up' : 'down'}">${r.mtr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
+  const impC = r => `<td class="m im${lowC(r.impl)}" title="${r.impl < 0 ? 'Pas assez de séances observées' : r.implSet ? 'Note retenue' : 'Note proposée'}">${r.impl < 0 ? '—' : fmtH(r.impl)}${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
+  const gC = (e, s) => { const v = gradeOf(e, s.id), nc = gradeNC(e, s.id), num = typeof v === 'number';
+    if (edit) return `<td class="ed${nc ? ' nc' : ''}"><input type="text" inputmode="decimal" data-chg="grade" data-k="${gKey(e.id, s.id)}" data-max="${e.max || 20}" value="${v == null ? '' : num ? String(v).replace('.', ',') : esc(v)}" placeholder="—" aria-label="${esc(s.first + ' ' + s.last + ', ' + e.title)}"></td>`;
+    return `<td class="${num ? (nc ? 'nc' : on20(e, v) < 10 ? 'lo' : '') : 'x'}"${nc ? ' title="Note non comptée dans la moyenne"' : ''}>${num ? fmtG(v) : esc(v || '—')}</td>`; };
+  const impOn = implP().on, cA = k => fmtG(classAvg(c.id, per, k)), tr = (r, x) => `<tr class="mtr" ${edit ? `data-row="${r.s.id}"` : `data-act="fiche-open" data-sid="${r.s.id}"`}>${nameC(r)}${x}</tr>`;
+  const nobody = '<p class="muted" style="padding:14px;margin:0">Aucun élève dans ce filtre.</p>';
+  const tabNotes = () => !evAll.length ? `<div class="empty"><p>Aucune note sur cette période.</p><button class="btn primary" data-act="notes-open" data-cid="${c.id}">Importer depuis École Directe</button></div>` : `<div class="mtbox"><table class="mt${edit ? ' editing' : ''}"><thead><tr>${th('name', 'Élève', 'n')}${th('moy', 'Moy.', 'm')}${th('mEcr', 'Écrit', 'm s')}${th('mTp', 'TP', 'm s')}${impOn ? th('impl', 'Impl.', 'm im') : ''}
+      ${evs.map(e => `<th class="ev" aria-sort="${sk === 'e:' + e.id ? (sd > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="evt" data-act="ev-open" data-id="${e.id}" title="${esc(e.title)} : voir le détail">${esc(e.title)}</button><small>${fmtShort(e.date)}${e.type === 'tp' ? ' · TP' : e.home ? ' · maison' : ''}<br>sur ${fmtG(e.max)} · coef ${fmtG(gCoef(e))}</small><button type="button" class="evs ${sk === 'e:' + e.id ? 'on' : ''}" data-act="sui-sort" data-k="e:${e.id}" aria-label="Trier par ${esc(e.title)}">${sk === 'e:' + e.id ? (sd > 0 ? '▲' : '▼') : '↕'}</button></th>`).join('')}</tr></thead>
+      <tbody><tr class="cl"><td class="n">Classe</td><td data-cavg="">${cA()}</td><td data-cavg="ecrit">${cA('ecrit')}</td><td data-cavg="tp">${cA('tp')}</td>${impOn ? `<td>${iAvg != null ? fmtG(iAvg) : '—'}</td>` : ''}${evs.map(e => { const st = evalStats(e); return `<td data-cev="${e.id}">${st ? fmtG(st.m) : '—'}</td>`; }).join('')}</tr>
+      ${rows.map(r => tr(r, `${moyC(r)}<td class="m s${lowC(r.mEcr)}" data-avg="ecrit">${fmtG(r.mEcr)}</td><td class="m s${lowC(r.mTp)}" data-avg="tp">${fmtG(r.mTp)}</td>${impOn ? impC(r) : ''}${evs.map(e => gC(e, r.s)).join('')}`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
+  const badges = r => `${r.look ? '<span class="chip dark">👁 à regarder</span>' : ''}${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}`;
+  const tabImpl = () => `<div class="mtbox"><table class="mt"><thead><tr>${th('name', 'Élève', 'n')}${hasG ? th('moy', 'Moy.', 'm') : ''}${impOn ? th('impl', 'Impl.', 'm im') : ''}${th('pos', '+')}${th('neg', 'Comp.')}${th('dev', 'Dev.', 'hm')}${th('org', 'Oubli', 'hm')}${th('ras', 'RAS', 'hm')}${th('abs', 'Abs.', 'hm')}<th class="la hm">Dernière remarque</th></tr></thead>
+      <tbody>${rows.map(r => tr(r, `${hasG ? moyC(r) : ''}${impOn ? impC(r) : ''}${zc(r.pos, 'po')}${zc(r.neg, 'lo')}${zc(r.dev, 'lo', 'hm')}${zc(r.org, 'lo', 'hm')}<td class="hm">${r.ras}</td><td class="hm">${r.abs ? ghostIcon(r.abs) : '<span class="muted">0</span>'}</td><td class="la hm"><span class="lar"><span class="lat">${esc(r.last)}</span>${badges(r)}</span></td>`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
+  const fl = (v, n, cl, l) => `<button class="gchip" data-act="sui-f" data-v="${v}" aria-pressed="${V.sf === v}"><span class="chip ${cl}">${n}</span> ${l}</button>`;
   return `${tabBar('suivi')}
-  <main class="main"><div class="wrap" style="max-width:1300px">
-    ${classChips(DB.classes, c.id, 'sui-c')}
-    <div class="pseg" style="--n:${periods.length}">${seg('sui-p', periods.map((p, i) => [i, esc(shortPer(p.n))]), V.sp)}</div>
-    <div class="row sflt"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-act="sui-v" data-v="list" aria-pressed="${sv === 'list'}">Liste</button><button type="button" data-act="sui-v" data-v="grid" aria-pressed="${sv === 'grid'}">Grille</button></div>
-      <button class="gchip" data-act="sui-f" data-v="surv" aria-pressed="${V.sf === 'surv'}"><span class="chip neg">${nS}</span> à surveiller</button>
-      <button class="gchip" data-act="sui-f" data-v="peu" aria-pressed="${V.sf === 'peu'}"><span class="chip neu">${nP}</span> peu observé${nP > 1 ? 's' : ''}</button>
-      <button class="gchip" data-act="sui-f" data-v="disc" aria-pressed="${V.sf === 'disc'}"><span class="chip disc">${nD}</span> discret${nD > 1 ? 's' : ''}</button></div>
-    <div class="acts">${(() => { const ks = (c.councils || []).filter(k => k.date >= addDays(todayStr(), -60)).sort((a, b) => a.date.localeCompare(b.date)); const k = ks.filter(x => x.date <= todayStr()).pop() || ks[0]; if (!k) return '';
+  <main class="main"><div class="wrap suiw" style="max-width:1300px">
+    <div class="suit">${classChips(DB.classes, c.id, 'sui-c')}<div class="pseg" style="--n:${periods.length}">${seg('sui-p', periods.map((p, i) => [i, esc(shortPer(p.n))]), V.sp)}</div></div>
+    <div class="suit"><div class="seg suiv" role="group" aria-label="Affichage">${[['notes', 'Notes'], ['list', 'Implication'], ['grid', 'Photos']].map(([k, l]) => `<button type="button" data-act="sui-v" data-v="${k}" aria-pressed="${sv === k}">${l}</button>`).join('')}</div>
+      <div class="acts">${sv === 'notes' ? `<button class="btn" data-act="notes-open" data-cid="${c.id}">Importer</button>${evAll.length ? `<button class="btn ${edit ? 'primary' : ''}" data-act="g-edit" aria-pressed="${edit}">${edit ? 'Terminer' : 'Modifier les notes'}</button>` : ''}` : ''}
+      ${(() => { const ks = (c.councils || []).filter(k => k.date >= addDays(todayStr(), -60)).sort((a, b) => a.date.localeCompare(b.date)); const k = ks.filter(x => x.date <= todayStr()).pop() || ks[0]; if (!k) return '';
         const n = new Set(DB.notes.filter(x => x.ref === k.id && noteHas(x)).map(x => x.sid)).size, N = studentsOf(c.id).length;
         return `<button class="abtn" data-act="nw-open" data-cid="${c.id}" data-id="${k.id}"><span class="aic a-cons">✎</span>${kType(k, c) === 'mi' ? 'Bilan mi-semestre' : 'Bilan conseil'} · ${esc(fmtShort(k.date))}<span class="acnt">${n}/${N}</span></button>`; })()}
-      <button class="abtn" data-act="notes-open" data-cid="${c.id}"><span class="aic a-notes">${ICON.chart}</span>Notes</button>
-      <button class="abtn" data-act="bul-open" data-cid="${c.id}"><span class="aic a-bul">✍</span>Préparer le conseil${per.n !== 'Année' ? `<span class="acnt">${studentsOf(c.id).filter(s => DB.bul[bulKey(s.id, per)]).length}/${studentsOf(c.id).length}</span>` : ''}</button></div>
-    ${hasG ? `<div class="isynth"><span><b>Notes</b> · moyennes des élèves : ${(() => { const st = gStats(moys.map(r => r.moy)); return statTxt(st, ' / 20'); })()}</span><button type="button" class="gchip" data-act="sui-sort" data-k="moy"><span class="chip neg">${mLow}</span> sous 10</button></div>` : ''}
-    ${implP().on ? `<div class="isynth"><span><b>Implication</b> · moyenne ${iAvg != null ? fmtN(Math.round(iAvg * 10) / 10) : '—'} / 20</span><button type="button" class="gchip" data-act="sui-sort" data-k="impl"><span class="chip neg">${nLow}</span> sous 10</button><span><span class="chip dark">${nLook}</span> à regarder</span><span class="small muted">Comptes en séances (une étiquette par séance, RAS automatiques compris). Comp. : bavard, s'amuse, agité, passif, comportement, sécurité · Dev. : devoirs non faits, incomplets, bâclés · Oubli : matériel, blouse, retard.</span></div>` : ''}
-    ${apprBlockHTML(c, per)}
-    ${sv === 'grid' ? `<div class="row" style="gap:8px"><span class="small muted">Trier :</span>${['name', 'moy', 'impl', 'pos', 'neg', 'dev', 'org', 'ras', 'abs'].map(k => `<button type="button" class="gchip" data-act="sui-sort" data-k="${k}" aria-pressed="${sk === k}">${{name: 'Nom', moy: 'Moyenne', impl: 'Implication', pos: 'Positif', neg: 'Comportement', dev: 'Devoirs', org: 'Oublis', ras: 'RAS', abs: 'Absences'}[k]}${sk === k ? (sd > 0 ? ' ▲' : ' ▼') : ''}</button>`).join('')}</div>
-    <div class="tiles stiles">${grid || '<p class="muted">Aucun élève dans ce filtre.</p>'}</div>` : `<section class="card stable-card">
-      <div class="srow head"><span></span>${sh('name', 'Élève')}<span>Gr.</span>${sh('moy', 'Moy.', 'num')}${sh('impl', 'Impl.', 'num')}${sh('pos', '+', 'num')}${sh('neg', 'Comp.', 'num')}${sh('dev', 'Dev.', 'num')}${sh('org', 'Oubli', 'num')}${sh('ras', 'RAS', 'num')}${sh('abs', 'Abs.', 'num')}<span class="last">Dernière remarque</span><span></span></div>
-      ${body || '<p class="muted" style="padding:14px;margin:0">Aucun élève dans ce filtre.</p>'}
-    </section>`}
-    <p class="small muted" style="margin:0">À surveiller : 3 remarques négatives ou plus sur les 14 derniers jours. Discret : seulement des RAS depuis 3 semaines (vu, sans se faire remarquer). Peu observé : aucune observation, RAS compris, depuis 3 semaines. Toucher un élève : sa fiche.</p>
+      <button class="abtn" data-act="bul-open" data-cid="${c.id}"><span class="aic a-bul">✍</span>Préparer le conseil${per.n !== 'Année' ? `<span class="acnt">${studentsOf(c.id).filter(s => DB.bul[bulKey(s.id, per)]).length}/${studentsOf(c.id).length}</span>` : ''}</button></div></div>
+    <div class="isynth">${hasG ? `<span title="${esc((() => { const st = gStats(moys.map(r => r.moy)); return `écart type ${fmtG(st.sd)} · min. ${fmtG(st.min)} · max. ${fmtG(st.max)}`; })())}"><b>Notes</b> ${fmtG(mAvg)}</span>` : ''}
+      ${impOn ? `<span><b>Implication</b> ${iAvg != null ? fmtG(iAvg) : '—'}</span>` : ''}
+      ${hasG ? fl('mlow', mLow, 'neg', 'moyenne sous 10') : ''}
+      ${sv === 'notes' ? (evAll.length ? [['ecrit', 'Écrit'], ['tp', 'TP']].map(([k, l]) => `<button class="gchip" data-act="sui-ty" data-v="${k}" aria-pressed="${V.gTy === k}">${l}</button>`).join('') : '')
+        : fl('surv', nS, 'neg', 'à surveiller') + fl('peu', nP, 'neu', nP > 1 ? 'peu observés' : 'peu observé') + fl('disc', nD, 'disc', nD > 1 ? 'discrets' : 'discret') + (impOn ? `<span><span class="chip dark">${nLook}</span> à regarder</span>` : '')}
+      <button type="button" class="linkb bilb" data-act="sui-bil" aria-expanded="${!!V.sBil}">Bilans de la classe ${V.sBil ? '▴' : '▾'}</button></div>
+    ${V.sBil ? apprBlockHTML(c, per) : ''}
+    ${sv === 'grid' ? `<div class="row" style="gap:8px;flex-wrap:wrap"><span class="small muted">Trier :</span>${['name', 'moy', 'impl', 'pos', 'neg', 'dev', 'org', 'ras', 'abs'].map(k => `<button type="button" class="gchip" data-act="sui-sort" data-k="${k}" aria-pressed="${sk === k}">${{name: 'Nom', moy: 'Moyenne', impl: 'Implication', pos: 'Positif', neg: 'Comportement', dev: 'Devoirs', org: 'Oublis', ras: 'RAS', abs: 'Absences'}[k]}${sk === k ? (sd > 0 ? ' ▲' : ' ▼') : ''}</button>`).join('')}</div>
+    <div class="tiles stiles">${grid || '<p class="muted">Aucun élève dans ce filtre.</p>'}</div>` : sv === 'notes' ? tabNotes() : tabImpl()}
+    ${sv === 'notes' ? (evAll.length ? `<p class="small muted" style="margin:0">${edit ? 'Les notes sont enregistrées au fur et à mesure. Entrée : élève suivant. Abs, Disp ou NN sont acceptés.' : 'Toucher un élève : sa fiche. Toucher le titre d\'une évaluation : son détail ; ↕ : trier.'} Écrit : sans les devoirs maison, qui comptent seulement dans la moyenne générale. En rouge : sous la moyenne. En italique gris : note non comptée.</p>` : '')
+      : `<p class="small muted" style="margin:0">Comptes en séances (une étiquette par séance, RAS automatiques compris). Comp. : bavard, s'amuse, agité, passif, comportement, sécurité · Dev. : devoirs non faits, incomplets, bâclés · Oubli : matériel, blouse, retard.<br>À surveiller : 3 remarques négatives ou plus sur les 14 derniers jours. Discret : seulement des RAS depuis 3 semaines (vu, sans se faire remarquer). Peu observé : aucune observation, RAS compris, depuis 3 semaines. Toucher un élève : sa fiche.</p>`}
   </div></main>`;
 }
+
+/* un tableau plus large que l'écran défile dans son cadre (noms et titres figés) ; sinon il suit la page, titres figés en haut */
+function fitSuivi() {
+  const b = $('.mtbox'), m = $('.main'); if (!b || !m) return;
+  if (b.firstElementChild.scrollWidth <= b.clientWidth + 1) return;
+  const below = m.scrollHeight - (b.getBoundingClientRect().bottom - m.getBoundingClientRect().top + m.scrollTop); // légende et marge sous le tableau
+  b.classList.add('sx'); b.style.maxHeight = Math.max(280, m.clientHeight - below - 8) + 'px';
+}
+/* pendant la saisie : moyennes de l'élève et de la classe remises à jour sans redessiner (le curseur reste en place) */
+function suiAvgs(el) {
+  if (TESTING || V.name !== 'today' || V.tab !== 'suivi' || !el.closest) return;
+  const row = el.closest('tr[data-row]'), c = cls(V.scid); if (!row || !c) return;
+  el.defaultValue = el.value; memoClear();
+  const per = periodsFor(c)[V.sp], r = resultsOf(stu(row.dataset.row), per), eid = el.dataset.k.split('|')[0], e = DB.evals.find(x => x.id === eid);
+  row.querySelectorAll('[data-avg]').forEach(td => { const v = r[td.dataset.avg]; td.textContent = fmtG(v); td.classList.toggle('lo', v != null && v < 10); });
+  document.querySelectorAll('.mt [data-cavg]').forEach(td => { td.textContent = fmtG(classAvg(c.id, per, td.dataset.cavg || undefined)); });
+  const ce = document.querySelector(`.mt [data-cev="${eid}"]`), st = e && evalStats(e); if (ce) ce.textContent = st ? fmtG(st.m) : '—';
+}
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('.mt td.ed input')) return;
+  e.preventDefault(); const td = e.target.closest('td'), nx = td.parentElement.nextElementSibling, i = nx && nx.children[td.cellIndex] && nx.children[td.cellIndex].querySelector('input'); if (i) { i.focus(); i.select(); } else e.target.blur(); });
 
 /* barre d'onglets et œil */
 function eyeBtn(compact) {
@@ -6109,9 +6204,9 @@ const ACT = {
   htab: el => { V.tab = el.dataset.t; V.sf = null; if (V.tab === 'salles') { const g = salNowGroup(); if (g) V.sg = g.k; } render(); $('.main')?.scrollTo(0, 0); },
   eye: () => { DB.settings.hidePhotos = !DB.settings.hidePhotos; save(); renderKeep(); toast(DB.settings.hidePhotos ? 'Photos masquées' : 'Photos affichées'); },
   'fiche-open': el => go({name:'fiche', sid: el.dataset.sid, order: [...document.querySelectorAll('[data-act="fiche-open"]')].map(x => x.dataset.sid).filter((x, i, a) => a.indexOf(x) === i)}),
-  'sui-c': el => { V.scid = el.dataset.cid; V.sp = null; V.sf = null; if ($('#modal').innerHTML) closeModal(); render(); $('.main')?.scrollTo(0, 0); },
+  'sui-c': el => { V.scid = el.dataset.cid; V.sp = null; V.sf = null; V.gEdit = false; if (String(V.ssk).startsWith('e:')) { V.ssk = 'name'; V.ssd = 1; } if ($('#modal').innerHTML) closeModal(); render(); $('.main')?.scrollTo(0, 0); },
   'cpick-open': el => classPicker(el.dataset.pact),
-  'sui-v': el => { V.sv = el.dataset.v; render(); },
+  'sui-v': el => { V.sv = el.dataset.v; V.gEdit = false; V.sf = null; if (V.sv !== 'notes' && !SUI_KEYS.has(V.ssk)) { V.ssk = 'name'; V.ssd = 1; } render(); },
   'sui-p': el => { V.sp = +el.dataset.v; render(); },
   'sui-s': el => { V.ss = el.dataset.v; render(); },
   'sui-f': el => { V.sf = V.sf === el.dataset.v ? null : el.dataset.v; renderKeep(); },
@@ -6471,7 +6566,7 @@ const ACT = {
   'kw-tog': el => { const k = el.dataset.k, w = el.dataset.w, l = ((DB.kw[k] || {}).w || []).slice(), i = l.indexOf(w); if (i >= 0) l.splice(i, 1); else l.push(w); kwSet(k, l); renderKeep(); },
   sex: el => { const s = stu(el.dataset.sid); if (!s) return; s.sex = s.sex === el.dataset.v ? '' : el.dataset.v; s.t = Date.now(); save(); renderKeep(); },
   'bul-copy': async el => { const x = DB.bul[el.dataset.k]; if (!x) return; try { await navigator.clipboard.writeText(x.text); toast('Appréciation copiée'); } catch (e) { toast(x.text); } },
-  'notes-open': el => { const c = cls(el.dataset.cid), periods = periodsFor(c); go({name: 'notes', cid: c.id, p: V.sp != null && V.sp < periods.length ? V.sp : currentPeriodIndex(periods)}); },
+  'notes-open': el => { const c = cls(el.dataset.cid), periods = periodsFor(c); V.gEdit = false; go({name: 'notes', cid: c.id, p: V.sp != null && V.sp < periods.length ? V.sp : currentPeriodIndex(periods)}); },
   'gimp-parse': () => { const t = $('#gimp-in').value; const r = parseGrades(V.cid, t); if (!r.evs.length || !r.rows.length) { toast('Format non reconnu : il faut des lignes [E1] … et des lignes NOM Prénom | note'); return; } GIMP = {cid: V.cid, ...r}; renderKeep(); },
   'gimp-cancel': () => { GIMP = null; renderKeep(); },
   'gimp-ok': () => { const imp = GIMP; if (!imp) return; let nE = 0, nG = 0, nAll = 0, nRm = 0; const gp = gimpPlan(imp);
@@ -6481,11 +6576,20 @@ const ACT = {
       imp.rows.forEach(r => { if (!r.sid) return; const v = r.vals[i]; if (v == null || (typeof v === 'string' && v[0] === '?')) return; if (typeof v === 'number' && (v < 0 || v > e.max)) return;
         const gk = gKey(ex.id, r.sid), old = DB.grades[gk], nc = !!(r.nc && r.nc[i]); nAll++; if (old && old.v === v && !!old.nc === nc) return; DB.grades[gk] = nc ? {v, t: Date.now(), nc: true} : {v, t: Date.now()}; nG++; }); });
     if (imp.rm) gp.missing.forEach(m => { if (DB.grades[m.k]) { delete DB.grades[m.k]; nRm++; } });
-    GIMP = null; save(); renderKeep();
+    GIMP = null; save();
+    /* retour au tableau de la classe importée, sur la période de la dernière évaluation du fichier */
+    const pv = STACK[STACK.length - 1];
+    if (!TESTING && V.name === 'notes' && pv && pv.name === 'today' && pv.tab === 'suivi') {
+      const d = imp.evs.map(e => e.date).sort().pop(), i = periodsFor(cls(imp.cid)).findIndex(p => d >= p.s && d <= p.e);
+      if (pv.scid !== imp.cid) { pv.ssk = 'name'; pv.ssd = 1; } Object.assign(pv, {scid: imp.cid, sv: 'notes', sf: null, gTy: null}); if (i >= 0) pv.sp = i; back();
+    } else renderKeep();
     toast(nG || nE || nRm ? `${plural(nG, 'note ajoutée ou modifiée', 'notes ajoutées ou modifiées')} sur ${nAll} · ${plural(nE, 'nouvelle évaluation', 'nouvelles évaluations')}${nRm ? ' · ' + plural(nRm, 'note retirée', 'notes retirées') : ''}` : `Rien de nouveau : les ${nAll} notes du fichier sont déjà à jour.`); },
-  gopen: el => { V.gopen = V.gopen === el.dataset.id ? null : el.dataset.id; renderKeep(); },
+  'ev-open': el => go({name: 'notes', cid: V.scid, eid: el.dataset.id}),
+  'g-edit': () => { V.gEdit = !V.gEdit; renderKeep(); },
+  'sui-ty': el => { V.gTy = V.gTy === el.dataset.v ? null : el.dataset.v; if (String(V.ssk).startsWith('e:')) { V.ssk = 'name'; V.ssd = 1; } renderKeep(); },
+  'sui-bil': () => { V.sBil = !V.sBil; renderKeep(); },
   'geval-del': el => { const e = DB.evals.find(x => x.id === el.dataset.id); if (!e) return; const saved = {e, g: Object.entries(DB.grades).filter(([k]) => k.startsWith(e.id + '|'))};
-    DB.evals = DB.evals.filter(x => x !== e); saved.g.forEach(([k]) => delete DB.grades[k]); save(); renderKeep();
+    DB.evals = DB.evals.filter(x => x !== e); saved.g.forEach(([k]) => delete DB.grades[k]); save(); if (V.name === 'notes' && V.eid === e.id) back(); else renderKeep();
     toast('Évaluation supprimée', {label: 'Annuler', fn: () => { DB.evals.push(saved.e); saved.g.forEach(([k, v]) => { DB.grades[k] = v; }); save(); renderKeep(); }}); },
   'fiche-nav': el => { const o = V.order || [], i = o.indexOf(V.sid), j = i + (+el.dataset.d); if (j < 0 || j >= o.length) return; V.sid = o[j]; NOTE_EDIT = null; saveNav(); renderKeep(); },
   'look-mode': el => setLookK('mode', el.dataset.v),
@@ -6599,10 +6703,10 @@ const CHG = {
   'gimp-rm': el => { if (GIMP) GIMP.rm = el.checked; },
   gfile: el => { const f = el.files && el.files[0]; el.value = ''; gimpFile(f); },
   'gimp-stu': el => { const r = GIMP && GIMP.rows[+el.dataset.r]; if (r) { r.sid = el.value; renderKeep(); } },
-  geval: el => { const e = DB.evals.find(x => x.id === el.dataset.id); if (!e) return; const f = el.dataset.f; if (f === 'type') setGty(e, el.value); else e[f] = gNumIn(el.value, f); e.t = Date.now(); save(); renderKeep(); },
-  grade: el => { const k = el.dataset.k, raw = el.value.trim(); if (!raw) { delete DB.grades[k]; save(); return; }
-    let v; if (/^abs/i.test(raw)) v = 'Abs'; else if (/^disp/i.test(raw)) v = 'Disp'; else if (/^n\.?\s?n/i.test(raw)) v = 'NN'; else { v = parseFloat(raw.replace(',', '.')); if (isNaN(v) || v < 0 || v > +el.dataset.max) { toast('Note invalide'); el.value = ''; return; } }
-    const old = DB.grades[k]; DB.grades[k] = old && old.nc && old.v === v ? {v, t: Date.now(), nc: true} : {v, t: Date.now()}; save(); },
+  geval: el => { const e = DB.evals.find(x => x.id === el.dataset.id); if (!e) return; const f = el.dataset.f; if (f === 'type') setGty(e, el.value); else e[f] = gNumIn(el.value, f); e.t = Date.now(); if (V.eid) V.evo = true; save(); renderKeep(); },
+  grade: el => { const k = el.dataset.k, raw = el.value.trim(); if (!raw) { delete DB.grades[k]; save(); suiAvgs(el); return; }
+    let v; if (/^abs/i.test(raw)) v = 'Abs'; else if (/^disp/i.test(raw)) v = 'Disp'; else if (/^n\.?\s?n/i.test(raw)) v = 'NN'; else { v = parseFloat(raw.replace(',', '.')); if (isNaN(v) || v < 0 || v > +el.dataset.max) { toast(`Note invalide : un nombre entre 0 et ${fmtG(+el.dataset.max)}, Abs, Disp ou NN`); el.value = el.defaultValue; return; } }
+    const old = DB.grades[k]; DB.grades[k] = old && old.nc && old.v === v ? {v, t: Date.now(), nc: true} : {v, t: Date.now()}; save(); suiAvgs(el); },
   implN: el => { const v = el.value.trim().replace(',', '.'); if (v === '') delete DB.implN[el.dataset.k]; else { const n = Math.max(0, Math.min(20, Math.round(parseFloat(v) * 2) / 2)); if (isNaN(n)) return; DB.implN[el.dataset.k] = {v: n, t: Date.now()}; el.value = n; } save(); },
   impl: el => { const P = {...(DB.settings.impl || {})}; if (el.type === 'checkbox') P[el.dataset.k] = el.checked; else { const n = parseFloat(String(el.value).replace(',', '.')); if (isNaN(n)) return; P[el.dataset.k] = n; } DB.settings.impl = P; save(); },
   'cat-show': el => { const h = new Set(DB.settings.hiddenCats || []); if (el.checked) h.delete(el.dataset.k); else h.add(el.dataset.k); DB.settings.hiddenCats = [...h]; save(); },

@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 4.8 — 27 décembre 2026
+- Suivi : trois affichages dans le même onglet, Notes, Implication et Photos. Notes montre toute la classe façon École Directe : moyenne, moyenne écrite, moyenne de TP et note d'implication, puis une colonne par évaluation, de la plus ancienne à la plus récente. Noms et titres figés, tri par colonne, filtres « moyenne sous 10 », « Écrit » et « TP ».
+- Haut de la page réduit : classe et période sur une ligne, repères sur une ligne, bilans de la classe repliés.
+- « Modifier les notes » : saisie dans le tableau, moyennes recalculées aussitôt. Une saisie invalide ne vide plus la case, l'ancienne note revient.
+- Toucher le titre d'une évaluation : répartition des notes, élèves sous la moyenne, absents ; type, barème, coefficient et suppression.
+- « Importer » remplace la page Notes ; après l'import, retour au tableau de la classe.
+- La moyenne « Écrit » ne compte plus les devoirs maison (Suivi, fiche élève, préparation du conseil). Ils comptent toujours dans la moyenne générale, qui ne change pas.
+
 ## 4.7 — 27 décembre 2026
 - Semaines A / B : alternance continue, vacances comprises (l'ancienne règle « parité du n° de semaine » donnait deux semaines B de suite après une année de 53 semaines). Le 4 janvier 2027 est une semaine A. Réglage : « Cette semaine est une semaine A / B ». Les séances déjà préparées à partir d'aujourd'hui suivent l'ordre de la progression (récapitulatif affiché une fois, copie de l'état d'avant gardée).
 - Onglets toujours visibles : la barre Emploi du temps · Suivi · Progression · Salles · Réglages reste affichée sur la fiche élève, la séance, le plan, les bulletins, les notes et les réglages (en bas sur téléphone). L'onglet d'où l'on vient reste allumé ; les écrans projetés restent en plein écran.

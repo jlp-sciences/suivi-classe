@@ -123,7 +123,7 @@ async def main():
         if openpyxl:
             pg = await page(b, 1280, 860, errs)
             info = await pg.evaluate("(() => { const c = DB.classes.find(x => studentsOf(x.id).length > 5); return {cid: c.id, name: c.name.replace(/^(\\d)e /, '$1ème '), st: studentsOf(c.id).map(s => s.last.toUpperCase() + ' ' + s.first.toUpperCase())}; })()")
-            evs = [("Exercice maison\n15/09/2026 (DL)", 0.5, 10), ("TP conductivité\n17/09/2026 (TP)", 1, 20), ("Interro 1\n01/10/2026 (IE)", 1.5, 20), ("DS1 : chap. 1 & 2\n06/11/2026 (DS)", 3, 20)]
+            evs = [("Exercice maison\n15/09/2026 (DL)", 0.5, 10), ("TP conductivité\n17/09/2026 (TP)", 1, 20), ("Interro 1\n01/10/2026 (IE)", 1.5, 20), ("DS1 : chap. 1 & 2\n06/11/2026 (DS)", 3, 20), ("Implication\n07/11/2026 (OR)", 0.5, 20)]
             wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Les devoirs'
             ws.cell(1, 2, 'M. PROF\nClasse : ' + info['name'] + '\nTrimestre 1\nPHYSIQUE-CHIMIE'); ws.cell(1, 4, 'Moyennes'); ws.cell(1, 6, 'Rang')
             ws.cell(2, 2, 'Coefficients'); ws.cell(3, 2, 'Noté sur')
@@ -131,7 +131,7 @@ async def main():
                 ws.cell(1, 8 + j, t); ws.cell(2, 8 + j, co); ws.cell(3, 8 + j, mx)
             blue = PatternFill('solid', fgColor='C9F0FF'); lav = PatternFill('solid', fgColor='E0E2FE'); expect = {}
             for i, name in enumerate(info['st']):
-                r = 5 + i; vals = [(i % 10) + 0.5, 10 + i % 9, 'Abs' if i == 2 else 8 + i % 11, None]
+                r = 5 + i; vals = [(i % 10) + 0.5, 10 + i % 9, 'Abs' if i == 2 else 8 + i % 11, None, 9 + i % 10]
                 if i == 1: vals[0] = 0
                 ws.cell(r, 2, name)
                 a = w = 0
@@ -151,14 +151,14 @@ async def main():
             await pg.set_input_files('input[data-chg=gfile]', tmp); await pg.wait_for_timeout(500)
             g = await pg.evaluate("(() => ({cid: V.cid, n: GIMP && GIMP.evs.length, kinds: GIMP && GIMP.evs.map(e => e.type + (e.home ? '+maison' : '')), unk: GIMP && GIMP.rows.filter(r => !r.sid).length, ok: !!$('.gcheck.good'), nc: GIMP && GIMP.rows[1].nc[0]}))()")
             check(g['cid'] == info['cid'], 'classe reconnue d\'après l\'en-tête du fichier (« ' + info['name'] + ' »)')
-            check(g['n'] == 3 and g['kinds'] == ['ecrit+maison', 'tp', 'ecrit'], 'évaluations lues (DL = écrit maison, TP, IE) ; DS sans note ignoré')
+            check(g['n'] == 4 and g['kinds'] == ['ecrit+maison', 'tp', 'ecrit', 'impl'], 'évaluations lues (DL = écrit maison, TP, IE, OR = implication) ; DS sans note ignoré')
             check(g['unk'] == 0, 'tous les élèves reconnus')
             check(g['ok'] and g['nc'], 'aperçu : moyennes identiques à École Directe, note en bleu non comptée')
             await pg.click('[data-act=gimp-ok]'); await pg.wait_for_timeout(200)
             app = await pg.evaluate("(cid) => { const ev = DB.evals.filter(e => e.cid === cid); return Object.fromEntries(studentsOf(cid).map(s => [s.last.toUpperCase() + ' ' + s.first.toUpperCase(), avgOf(ev, s.id)])); }", info['cid'])
             check(all(abs(app[k] - v) < 1e-6 for k, v in expect.items()), 'moyennes calculées après import = moyennes École Directe')
             await pg.set_input_files('input[data-chg=gfile]', tmp); await pg.wait_for_timeout(400); await pg.click('[data-act=gimp-ok]'); await pg.wait_for_timeout(200)
-            check(await pg.evaluate("(cid) => DB.evals.filter(e => e.cid === cid).length", info['cid']) == 3, 'réimport du même fichier : pas de doublon')
+            check(await pg.evaluate("(cid) => DB.evals.filter(e => e.cid === cid).length", info['cid']) == 4, 'réimport du même fichier : pas de doublon')
             await pg.close()
 
         print("6. Mise à jour dès l'ouverture")

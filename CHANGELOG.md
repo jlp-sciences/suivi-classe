@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 4.10 — 28 décembre 2026
+- Import École Directe : une note de code OR intitulée « Implication » est reconnue comme note d'implication. Elle devient la note retenue de la colonne « Impl. » et compte dans la moyenne générale avec son coefficient, jamais dans Écrit ni TP. Pour un autre OR (exposé…), l'aperçu demande de choisir le type.
+- Aperçu de l'import : avertissement si une autre note d'implication était déjà retenue pour un élève.
+- Suivi : la note proposée par l'application s'affiche en petit (« prop. ») sous la note retenue. Toucher « coef … » sous le titre « Impl. » ouvre le détail de l'évaluation. « Modifier les notes » permet aussi de corriger la note d'implication importée.
+- Fiche élève et préparation du conseil : modifier la note retenue corrige la note importée, avec un rappel de la reporter dans École Directe.
+
 ## 4.9.2 — 28 décembre 2026
 - Préparer le conseil de classe : liste des mots-clés des élèves refaite (73 mots), avec moins de doublons, des compétences par paires (point fort, difficulté) et les mots ajoutés à la main intégrés à la liste.
 - Conseils rangés en cinq sous-groupes : Réagir (nouveau), Travail, En classe, Évaluations, Encouragement.

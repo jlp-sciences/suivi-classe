@@ -1410,6 +1410,8 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .mt .n{position:sticky;left:0;z-index:1;text-align:left;padding-left:16px;background:var(--surface);font-weight:600} .mt thead .n{z-index:3}
 .mt .n .hasnote{margin-left:6px;font-style:normal;color:var(--muted)} .mt .mtn{text-align:left;font-weight:600}
 .mt .m{background:var(--surface-2);font-weight:700;min-width:58px} .mt .m.s{font-weight:500} .mt .itr{font-size:12px;margin-left:2px}
+.mt .prop{display:block;font-size:11.5px;font-weight:500;font-style:normal;line-height:1.1;color:var(--muted);margin-top:1px} .mt .evi{border:0;background:none;padding:0;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.gty.im{background:var(--acc-soft);color:var(--acc-ink)} .gspark .gim{fill:var(--acc);stroke:var(--surface);stroke-width:1.5} .chip.warnc{background:var(--warn-soft);color:var(--warn-ink)}
 .mt .im{border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
 .mt .lo,.mt .m.lo{color:var(--neg);font-weight:700} .mt .po{color:var(--pos);font-weight:700} .mt .x{color:var(--muted);font-size:13px} .mt .nc{color:var(--muted);font-style:italic}
 .mt .cl td{position:sticky;top:var(--hh,0);z-index:2;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;border-bottom-color:var(--line-2)} .mt .cl .n{left:0;z-index:3} .mtbox:not(.sx) .mt .cl td{top:calc(var(--hh,0px) - 20px)}
@@ -1462,8 +1464,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.9.2', d: '2026-12-28'};
-const SW_CACHE = 'suivi-classe-v53'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.10', d: '2026-12-28'};
+const SW_CACHE = 'suivi-classe-v54'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -2590,7 +2592,21 @@ function implCalc(s, per) {
 }
 const fmtN = x => (Math.round(x * 100) / 100).toLocaleString('fr-FR', {maximumFractionDigits: 2});
 const fmtH = x => (Math.round(x * 2) / 2).toLocaleString('fr-FR');
-const implRet = (sid, per) => DB.implN[implKey(sid, per)];
+/* 4.10 : note d'implication saisie dans École Directe (code OR), importée comme évaluation de type « impl » : elle devient la note retenue */
+const isImpl = e => e.type === 'impl';
+const implEv = (cid, per) => evalsOf(cid, per).filter(isImpl);
+const implED = (sid, per) => { const s = stu(sid); return s ? implEv(s.cid, per).map(e => ({e, v: gradeOf(e, sid)})).filter(x => typeof x.v === 'number') : []; };
+const implRet = (sid, per) => { const l = implED(sid, per); return l.length ? {v: Math.round(l.reduce((a, x) => a + on20(x.e, x.v), 0) / l.length * 100) / 100, ed: l} : DB.implN[implKey(sid, per)]; };
+const implIn = ret => ret && ret.ed && ret.ed.length > 1 ? 'readonly title="Moyenne de plusieurs notes d\'implication importées : à modifier dans Suivi, Notes"' : '';
+/* une note déjà retenue, différente de celle du fichier importé */
+function implDiffs(imp, gp) {
+  const out = [], ps = periodsFor(cls(imp.cid));
+  imp.evs.forEach((e, i) => { if (!isImpl(e)) return; const per = ps.find(p => p.n !== 'Année' && e.date >= p.s && e.date <= p.e), ex = gp.target(i);
+    imp.rows.forEach(r => { const v = r.vals[i]; if (!r.sid || typeof v !== 'number' || v < 0 || v > e.max) return;
+      const g = ex && isImpl(ex) ? gradeOf(ex, r.sid) : null, old = typeof g === 'number' ? on20(ex, g) : per && DB.implN[implKey(r.sid, per)] ? DB.implN[implKey(r.sid, per)].v : null;
+      if (old != null && Math.abs(old - on20(e, v)) > 0.01) out.push({name: r.name, old, v: on20(e, v)}); }); });
+  return out;
+}
 /* courbes avec curseur : glisser le doigt (ou survoler) pour voir le détail d'un point */
 function sparkWrap(cls2, W, H, inner, xs, ys, tips, label) {
   return `<div class="spk" data-w="${W}" data-xs="${xs.map(v => v.toFixed(1)).join(',')}" data-ys="${ys.map(v => v.toFixed(1)).join(',')}"><svg class="${cls2}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${inner}<line class="scur" x1="0" x2="0" y1="2" y2="${H - 2}" style="display:none"/><circle class="sdot" r="6" cx="0" cy="0" style="display:none"/><rect class="shit" x="0" y="0" width="${W}" height="${H}"/></svg><p class="sphint small muted">Glissez le doigt sur la courbe pour voir le détail.</p>${tips.map(t => `<div class="sptip" hidden>${t}</div>`).join('')}</div>`;
@@ -2626,7 +2642,8 @@ function implCard(s, per) {
   return `<section class="card implcard"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
       <div><div class="lbl" style="margin:0">Note d'implication · ${esc(per.n)}</div>
         ${r.note != null ? `<p class="inote">Proposée : <b class="io ${r.note < 10 ? 'low' : r.note >= 15 ? 'high' : ''}">${fmtH(r.note)}</b> / 20</p>` : `<p class="inote muted">Peu observé : à évaluer vous-même</p>`}</div>
-      <label class="iret">Note retenue <input type="number" min="0" max="20" step="0.5" inputmode="decimal" data-chg="implN" data-k="${esc(kk)}" value="${ret ? ret.v : ''}" placeholder="${r.note != null ? fmtH(r.note) : '—'}"></label></div>
+      <label class="iret">Note retenue <input type="number" min="0" max="20" step="0.5" inputmode="decimal" data-chg="implN" data-k="${esc(kk)}" value="${ret ? ret.v : ''}" ${implIn(ret)} placeholder="${r.note != null ? fmtH(r.note) : '—'}"></label></div>
+    ${ret && ret.ed ? `<p class="small muted" style="margin:0">Importée d'École Directe : ${ret.ed.map(x => `${esc(x.e.title)}, ${esc(fmtShort(x.e.date))}, coef ${fmtG(gCoef(x.e))}`).join(' ; ')}. ${ret.ed.some(x => gradeNum(x.e, s.id) != null && gCoef(x.e) > 0) ? 'Elle compte dans la moyenne générale, pas dans Écrit ni TP.' : 'Elle ne compte pas dans la moyenne.'}</p>` : ''}
     ${implSpark(r.hist, P)}
     <p class="iparts"><span class="ipart">Départ ${fmtN(P.base)}</span>${line('Participation', r.bonus, 'pos')}${line('Comportement', r.debt.comp, 'neg')}${line('Devoirs', r.debt.dev, 'neg')}${line('Organisation', r.debt.org, 'neg')}${line('Passivité', r.debt.pas, 'neg')}${line(`RAS isolés (${r.isoTot})`, r.malus, 'neg')}</p>
     ${r.isoTot ? `<p class="small muted" style="margin:0">RAS isolés : ${r.isoTot} (séance sans se manifester, entre deux séances où l'élève s'est manifesté) · malus de ${fmtN(P.isoPen * r.k)} tous les ${P.isoN}, non rattrapable${r.iso ? ` · prochain malus dans ${plural(P.isoN - r.iso, 'RAS isolé', 'RAS isolés')}` : ''}.</p>` : ''}
@@ -2654,25 +2671,25 @@ const gradeNC = (e, sid) => { const g = DB.grades[gKey(e.id, sid)]; return !!(g 
 function gStats(l) { const n = l.length; if (!n) return null; const m = l.reduce((a, b) => a + b, 0) / n; return {n, m, sd: Math.sqrt(l.reduce((a, b) => a + (b - m) * (b - m), 0) / n), min: Math.min(...l), max: Math.max(...l)}; }
 const evalStats = e => gStats(studentsOf(e.cid).map(s => gradeNum(e, s.id)).filter(v => v != null && v >= 0 && v <= (e.max || 20)));
 const statTxt = (st, sfx = '') => st ? `moy. <b>${fmtG(st.m)}</b>${sfx} · σ ${fmtG(st.sd)} · min. ${fmtG(st.min)} · max. ${fmtG(st.max)}` : '—';
-const gtyL = e => e.type === 'tp' ? 'TP' : e.home ? 'Écrit · DM' : 'Écrit';
-const gtyChip = e => `<span class="gty ${e.type === 'tp' ? 'tp' : e.home ? 'dm' : ''}">${gtyL(e)}</span>`;
-const gtySel = (attrs, e) => `<select ${attrs}><option value="ecrit" ${e.type !== 'tp' && !e.home ? 'selected' : ''}>Écrit</option><option value="maison" ${e.type !== 'tp' && e.home ? 'selected' : ''}>Écrit · DM ou remédiation</option><option value="tp" ${e.type === 'tp' ? 'selected' : ''}>TP</option></select>`;
-const setGty = (e, v) => { e.type = v === 'tp' ? 'tp' : 'ecrit'; e.home = v === 'maison'; };
+const gtyL = e => isImpl(e) ? 'Implication' : e.type === 'tp' ? 'TP' : e.home ? 'Écrit · DM' : 'Écrit';
+const gtyChip = e => `<span class="gty ${isImpl(e) ? 'im' : e.type === 'tp' ? 'tp' : e.home ? 'dm' : ''}">${gtyL(e)}</span>`;
+const gtySel = (attrs, e) => `<select ${attrs}><option value="ecrit" ${isEcrit(e) ? 'selected' : ''}>Écrit</option><option value="maison" ${isAutre(e) ? 'selected' : ''}>Écrit · DM ou remédiation</option><option value="tp" ${e.type === 'tp' ? 'selected' : ''}>TP</option><option value="impl" ${isImpl(e) ? 'selected' : ''}>Implication</option></select>`;
+const setGty = (e, v) => { e.type = v === 'tp' || v === 'impl' ? v : 'ecrit'; e.home = v === 'maison'; };
 const gCoef = e => typeof e.coef === 'number' && e.coef >= 0 ? e.coef : 1; // un coefficient 0 est permis : l'évaluation ne compte pas
 const on20 = (e, v) => typeof v === 'number' ? v / (e.max || 20) * 20 : null;
 const fmtG = x => x == null ? '—' : (Math.round(x * 10) / 10).toLocaleString('fr-FR');
 /* moyennes pondérées par les coefficients, sur 20 */
 function avgOf(list, sid) { let a = 0, w = 0; list.forEach(e => { const v = on20(e, gradeNum(e, sid)); if (v == null) return; a += v * gCoef(e); w += gCoef(e); }); return w ? a / w : null; }
 /* 4.8 : « Écrit hors DM » = évaluations écrites ; « Écrit avec DM », en italique = tous les écrits, DM, DL et remédiations compris (repérés par e.home) : l'écart montre l'effet des DM. Tout compte dans la moyenne générale. */
-const isEcrit = e => e.type !== 'tp' && !e.home, isAutre = e => e.type !== 'tp' && !!e.home;
+const isLib = e => e.type !== 'tp' && !isImpl(e), isEcrit = e => isLib(e) && !e.home, isAutre = e => isLib(e) && !!e.home; // isLib : tous les écrits
 function resultsOf(s, per) {
   const ev = evalsOf(s.cid, per), ecr = ev.filter(isEcrit), tp = ev.filter(e => e.type === 'tp');
   const hist = []; ev.forEach((e, i) => { const v = gradeNum(e, s.id); if (v == null) return; hist.push({e, v: on20(e, v), avg: avgOf(ev.slice(0, i + 1), s.id)}); });
-  return {ev, ecrit: avgOf(ecr, s.id), ecrT: ev.some(isAutre) ? avgOf(ev.filter(e => e.type !== 'tp'), s.id) : null, // tous les écrits ; null si la classe n'a aucun DM
+  return {ev, ecrit: avgOf(ecr, s.id), ecrT: ev.some(isAutre) ? avgOf(ev.filter(isLib), s.id) : null, // tous les écrits ; null si la classe n'a aucun DM
     tp: avgOf(tp, s.id), moy: avgOf(ev, s.id), hist};
 }
 function classAvg(cid, per, kind) {
-  const ev = evalsOf(cid, per).filter(e => !kind || (kind === 'tp' ? e.type === 'tp' : kind === 'ecrT' ? e.type !== 'tp' : isEcrit(e))), list = studentsOf(cid).map(s => avgOf(ev, s.id)).filter(x => x != null);
+  const ev = evalsOf(cid, per).filter(e => !kind || (kind === 'tp' ? e.type === 'tp' : kind === 'ecrT' ? isLib(e) : isEcrit(e))), list = studentsOf(cid).map(s => avgOf(ev, s.id)).filter(x => x != null);
   return list.length ? list.reduce((a, b) => a + b, 0) / list.length : null;
 }
 const evalAvg = e => { const l = studentsOf(e.cid).map(s => on20(e, gradeNum(e, s.id))).filter(x => x != null); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
@@ -2686,7 +2703,7 @@ function gradeSpark(h, cls20) {
   if (!h.length) return '';
   const W = 520, H = 92, n = h.length, x = i => 34 + (n === 1 ? (W - 50) / 2 : i / (n - 1) * (W - 50)), y = v => H - 10 - v / 20 * (H - 20);
   const line = h.map((p, i) => `${x(i).toFixed(1)},${y(p.avg).toFixed(1)}`).join(' ');
-  const pts = h.map((p, i) => p.e.type === 'tp' ? `<rect x="${(x(i) - 4).toFixed(1)}" y="${(y(p.v) - 4).toFixed(1)}" width="8" height="8" class="gtp"/>` : `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4.5" class="${p.e.home ? 'gdm' : 'gec'}"/>`).join('');
+  const pts = h.map((p, i) => p.e.type === 'tp' ? `<rect x="${(x(i) - 4).toFixed(1)}" y="${(y(p.v) - 4).toFixed(1)}" width="8" height="8" class="gtp"/>` : `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4.5" class="${isImpl(p.e) ? 'gim' : p.e.home ? 'gdm' : 'gec'}"/>`).join('');
   const inner = `${[0, 10, 20].map(v => `<line x1="30" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="0" y="${y(v) + 4}" class="ilab">${v}</text>`).join('')}
     ${cls20 != null ? `<line x1="30" x2="${W - 8}" y1="${y(cls20)}" y2="${y(cls20)}" class="gcl"/>` : ''}
     ${n > 1 ? `<polyline points="${line}" class="gavg"/>` : ''}${pts}
@@ -2712,7 +2729,7 @@ function resultsCard(s, per) {
       ${(() => { const h = r.hist.find(x => x.e === e); return h ? `<span>Moyenne de l'élève après cette note : <b>${fmtG(h.avg)}</b></span>` : ''; })()}</div>`;
     return `<li class="grow2${open ? ' open' : ''}${nc ? ' isnc' : ''}"><button type="button" class="grw" data-act="g-open" data-id="${e.id}" aria-expanded="${open}">
       <span class="gd">${fmtShort(e.date)}</span>
-      <span class="gt">${esc(e.title)}<span class="gk">${e.type === 'tp' ? 'TP' : e.home ? 'DM' : 'Écrit'}${gCoef(e) !== 1 ? ' · coef ' + fmtG(gCoef(e)) : ''}</span></span>
+      <span class="gt">${esc(e.title)}<span class="gk">${[isImpl(e) ? (/implication/i.test(e.title) ? '' : 'Implication') : e.type === 'tp' ? 'TP' : e.home ? 'DM' : 'Écrit', gCoef(e) !== 1 ? 'coef ' + fmtG(gCoef(e)) : ''].filter(Boolean).join(' · ')}</span></span>
       <span class="gn${lo ? ' low' : ''}${nc ? ' nc' : ''}">${isN ? fmtG(v) : esc(v || '—')}<small>/${fmtG(mx)}</small></span>
       ${bar}</button>${det}</li>`; }).join('');
   return `<section class="card rescard"><div class="rhead"><div class="lbl" style="margin:0">Résultats · ${esc(per.n)}</div>
@@ -2731,7 +2748,7 @@ function parseGrades(cid, text) {
   text.split(/\r?\n/).forEach(line => {
     const m = line.match(/^\s*\[E(\d+)\]\s*(.+)$/);
     if (m) { const f = m[2].split(/\s*[·|]\s*/); const dm = (f[0] || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      const ty = /tp|pratique/i.test(f[2] || '') ? 'tp' : 'ecrit', home = ty === 'ecrit' && /maison|hors|\bdl\b|\bdm\b/i.test(f[2] || ''), mx = parseFloat(String((f[3] || '').replace(/[^\d,.]/g, '')).replace(',', '.')) || 20, cf = parseFloat(String((f[4] || '').replace(/[^\d,.]/g, '')).replace(',', '.')) || 1;
+      const ty = /implication/i.test(f[2] || '') ? 'impl' : /tp|pratique/i.test(f[2] || '') ? 'tp' : 'ecrit', home = ty === 'ecrit' && /maison|hors|\bdl\b|\bdm\b/i.test(f[2] || ''), mx = parseFloat(String((f[3] || '').replace(/[^\d,.]/g, '')).replace(',', '.')) || 20, cf = parseFloat(String((f[4] || '').replace(/[^\d,.]/g, '')).replace(',', '.')) || 1;
       evs[+m[1] - 1] = {date: dm ? `${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}` : todayStr(), title: (f[1] || 'Évaluation ' + m[1]).trim(), type: ty, home, max: mx, coef: cf}; return; }
     if (!line.includes('|') || /^\s*(élève|eleve|nom)\b/i.test(line)) return;
     const cells = line.split('|').map(x => x.trim()); if (!cells[0]) return;
@@ -2784,7 +2801,7 @@ function parseED(grid) {
   (grid[hr] || []).forEach((x, c) => { if (!x || typeof x.v !== 'string') return; const lines = x.v.split(/\r?\n/).map(l => l.trim()).filter(Boolean), last = lines[lines.length - 1] || '', dm = last.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s*\(([^)]*)\))?/); if (!dm) return;
     const code = (dm[4] || '').trim().toUpperCase(), title = (lines.slice(0, -1).join(' ') || last.replace(dm[0], '')).trim() || 'Évaluation';
     const num = r => { if (r < 0) return null; const v = cell(r, c).v; const n = typeof v === 'number' ? v : parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : n; };
-    evs.push({date: `${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`, title, code, type: code === 'TP' ? 'tp' : 'ecrit', home: code === 'DL' || code === 'DM', max: num(rMx) || 20, coef: num(rCo) ?? 1}); cols.push(c); });
+    evs.push({date: `${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`, title, code, type: code === 'TP' ? 'tp' : code === 'OR' && /implication/i.test(title) ? 'impl' : 'ecrit', home: code === 'DL' || code === 'DM', max: num(rMx) || 20, coef: num(rCo) ?? 1}); cols.push(c); });
   const studs = [], start = Math.max(hr, rCo, rMx) + 1;
   for (let r = start; r < grid.length; r++) {
     const row = grid[r] || []; let nc = -1; row.forEach((x, c) => { if (nc < 0 && c < (cols[0] ?? 99) && c !== cMoy && x && typeof x.v === 'string' && x.v.trim()) nc = c; });
@@ -2870,10 +2887,11 @@ function viewNotes() {
         return `<p class="gcheck ${diff.length ? 'bad' : 'good'}">${diff.length ? `Moyenne différente de celle d'École Directe pour ${plural(diff.length, 'élève')} sur ${ok.length} : ${diff.slice(0, 5).map(r => esc(r.name)).join(', ')}${diff.length > 5 ? '…' : ''}. Une évaluation manque peut-être dans le fichier (exportez la période entière), ou un coefficient ou un barème diffère.` : `Moyennes identiques à École Directe pour ${ok.length} élève${ok.length > 1 ? 's' : ''} sur ${ok.length}.`}${nNc ? ` ${plural(nNc, 'note non comptée', 'notes non comptées')} (en bleu dans École Directe), en gris ci-dessous.` : ''}</p>`; })() : ''}
       <p class="small muted" style="margin:0 0 10px">Vérifiez le type, le barème et le coefficient de chaque évaluation, et les élèves surlignés. Rien n'est enregistré avant « Valider ».</p>
       <div class="gimpev">${imp.evs.map((e, i) => `<div class="gie"><b>E${i + 1}</b><input type="date" data-chg="gimp" data-i="${i}" data-f="date" value="${e.date}"><input type="text" data-chg="gimp" data-i="${i}" data-f="title" value="${esc(e.title)}">
-        ${e.code ? `<span class="chip neu" title="Code École Directe">${esc(e.code)}</span>` : ''}${gtySel(`data-chg="gimp" data-i="${i}" data-f="type"`, e)}
+        ${e.code ? `<span class="chip neu" title="Code École Directe">${esc(e.code)}</span>` : ''}${gtySel(`data-chg="gimp" data-i="${i}" data-f="type"`, e)}${e.code === 'OR' && !isImpl(e) ? '<span class="chip warnc">oral : choisissez le type</span>' : ''}
         <label>sur <input type="number" step="0.5" data-chg="gimp" data-i="${i}" data-f="max" value="${e.max}"></label><label>coef <input type="number" step="0.25" data-chg="gimp" data-i="${i}" data-f="coef" value="${e.coef}"></label>
         ${gp.plan[i].ex ? '<span class="chip neu">déjà importée : mise à jour</span>' : gp.plan[i].ren ? `<label class="chip neu gmerge" title="Même date, même barème et mêmes notes qu'une évaluation déjà importée dont l'intitulé a disparu du fichier"><input type="checkbox" data-chg="gimp-merge" data-i="${i}" ${(imp.merge || {})[i] !== false ? 'checked' : ''}> renommée ? était « ${esc(gp.plan[i].ren.title)} » : fusionner</label>` : '<span class="chip pos">nouvelle</span>'}</div>`).join('')}</div>
       ${gp.missing.length ? `<label class="gcheck warn"><input type="checkbox" data-chg="gimp-rm" ${imp.rm ? 'checked' : ''}> ${plural(gp.missing.length, 'note est', 'notes sont')} dans l'application mais plus dans le fichier (${gp.missing.slice(0, 4).map(m => `E${m.i + 1} ${esc(m.name)}`).join(', ')}${gp.missing.length > 4 ? '…' : ''}) : cochez pour ${gp.missing.length > 1 ? 'les' : 'la'} retirer aussi. Sinon, ${gp.missing.length > 1 ? 'elles sont gardées' : 'elle est gardée'}.</label>` : ''}
+      ${(() => { const d = implDiffs(imp, gp); return d.length ? `<p class="gcheck bad"><b>Note d'implication différente de celle déjà retenue</b> pour ${plural(d.length, 'élève')} : ${d.slice(0, 6).map(x => `${esc(x.name)} (${fmtG(x.old)} → ${fmtG(x.v)})`).join(', ')}${d.length > 6 ? '…' : ''}. En validant, la note d'École Directe devient la note retenue.</p>` : ''; })()}
       <div class="gtwrap"><table class="itab gimp"><thead><tr><th>Élève lu</th><th>Élève</th>${imp.evs.map((e, i) => `<th>E${i + 1}</th>`).join('')}${imp.ed ? '<th>Moyenne</th>' : ''}</tr></thead><tbody>${imp.rows.map((r, ri) => `<tr class="${r.sid ? '' : 'bad'}"><td>${esc(r.name)}</td><td><select data-chg="gimp-stu" data-r="${ri}"><option value="">— ignorer —</option>${list.map(s => `<option value="${s.id}" ${s.id === r.sid ? 'selected' : ''}>${esc(s.last + ' ' + s.first)}</option>`).join('')}</select></td>${imp.evs.map((e, i) => { const v = r.vals[i]; const bad = (typeof v === 'number' && (v < 0 || v > e.max)) || (typeof v === 'string' && v[0] === '?');
         const nc = r.nc && r.nc[i]; return `<td class="${bad ? 'bad' : ''}${nc ? ' nc' : ''}"${nc ? ' title="Non comptée (en bleu dans École Directe)"' : ''}>${v == null ? '—' : typeof v === 'number' ? fmtG(v) : esc(v.replace(/^\?/, ''))}</td>`; }).join('')}${imp.ed ? (() => { const m = gimpAvg(imp, r), d = m != null && typeof r.ed === 'number' ? Math.abs(m - r.ed) : null; return `<td class="${d != null && d > 0.05 ? 'bad' : ''}">${fmtG(m)}${typeof r.ed === 'number' ? ` <span class="small muted">/ ÉD ${fmtG(r.ed)}</span>` : ''}</td>`; })() : ''}</tr>`).join('')}</tbody></table></div>
       <p class="small muted">${plural(imp.rows.filter(r => r.sid).length, 'élève reconnu', 'élèves reconnus')} sur ${imp.rows.length}${list.length > imp.rows.length ? ` · ${plural(list.length - imp.rows.filter(r => r.sid).length, 'élève de la classe absent', 'élèves de la classe absents')} ${imp.ed ? 'du fichier' : 'de la capture'}` : ''}.</p>
@@ -2885,11 +2903,11 @@ function viewNotes() {
     <section class="card gdropcard">
       <label class="gdrop" id="gdrop"><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-chg="gfile" hidden>
         <span class="gdi" aria-hidden="true">⇪</span><span><strong>Glissez ici l'export École Directe (.xlsx)</strong><br><span class="small muted">ou touchez pour choisir le fichier · relevé « Les devoirs » de la classe, de préférence la période entière</span></span></label>
-      <p class="small muted" style="margin:8px 0 0">Le fichier est lu sur cet appareil, rien n'est envoyé. Codes : TP → TP, DL et DM → Écrit · DM, autres (IE, DS…) → Écrit. Le type se change dans l'aperçu ou en touchant le titre de l'évaluation. Notes en bleu → non comptées. Évaluations encore vides ignorées. Vous pouvez réimporter le même relevé : pas de doublon.</p>
+      <p class="small muted" style="margin:8px 0 0">Le fichier est lu sur cet appareil, rien n'est envoyé. Codes : TP → TP, DL et DM → Écrit · DM, OR intitulé « Implication » → Implication (colonne « Impl. »), autres (IE, DS…) → Écrit. Le type se change dans l'aperçu ou en touchant le titre de l'évaluation. Notes en bleu → non comptées. Évaluations encore vides ignorées. Vous pouvez réimporter le même relevé : pas de doublon.</p>
       <details class="idet" style="margin-top:8px"><summary>Autre méthode : texte préparé par Claude à partir d'une capture</summary>
       <div class="bulsteps" style="margin-top:8px">
       <div class="bstep"><b>1</b><div><strong>Faire une capture du carnet de notes d'École Directe</strong><p class="small muted">Toute la classe, avec les intitulés, dates, barèmes et coefficients des évaluations si possible.</p></div></div>
-      <div class="bstep"><b>2</b><div><strong>L'envoyer à Claude dans la conversation</strong><p class="small muted">Claude répond au format de l'application : une ligne <code>[E1] date · intitulé · Écrit, Maison ou TP · /barème · coef</code> par évaluation, puis une ligne <code>NOM Prénom | note | note…</code> par élève.</p></div></div>
+      <div class="bstep"><b>2</b><div><strong>L'envoyer à Claude dans la conversation</strong><p class="small muted">Claude répond au format de l'application : une ligne <code>[E1] date · intitulé · Écrit, Maison, TP ou Implication · /barème · coef</code> par évaluation, puis une ligne <code>NOM Prénom | note | note…</code> par élève.</p></div></div>
       <div class="bstep"><b>3</b><div><strong>Coller la réponse ici</strong><textarea id="gimp-in" rows="4" placeholder="[E1] 12/10/2026 · Contrôle ch. 1 · Écrit · /20 · coef 1&#10;ANDRÉ Ambre | 12,5"></textarea><button class="btn ink" data-act="gimp-parse" style="margin-top:6px">Afficher l'aperçu</button></div></div>
       </div></details>
     </section>
@@ -3015,7 +3033,7 @@ function bulExportText(c, per) {
     const cur = DB.bul[bulKey(s.id, per)];
     const rs = resultsOf(s, per), gtxt = rs.ev.length ? ` — Moyennes : ${rs.ecrT != null ? 'écrit hors DM' : 'écrit'} ${fmtG(rs.ecrit)}${rs.ecrT != null ? `, écrit avec DM ${fmtG(rs.ecrT)}` : ''}, TP ${fmtG(rs.tp)}, générale ${fmtG(rs.moy)} (classe ${fmtG(classAvg(c.id, per))})${rs.hist.length >= 2 ? ', évolution ' + rs.hist.map(h => fmtG(h.avg)).join(' → ') : ''}` : '';
     const kw = kwOf(s.id, per).map(w => kwForm(w, s.sex));
-    const ir = implP().on ? implCalc(s, per) : null, ret = implRet(s.id, per), itxt = ret ? ` — Implication (repère du professeur, hors moyenne) : ${fmtH(ret.v)}/20` : ir && ir.note != null ? ` — Implication (repère calculé, hors moyenne) : ${fmtH(ir.note)}/20` : '';
+    const ir = implP().on ? implCalc(s, per) : null, ret = implRet(s.id, per), itxt = ret ? ` — Implication (${ret.ed ? 'note du professeur' : 'repère du professeur, hors moyenne'}) : ${fmtG(ret.v)}/20` : ir && ir.note != null ? ` — Implication (repère calculé, hors moyenne) : ${fmtH(ir.note)}/20` : '';
     return `[${i + 1}] ${stuLabel(s, list)}${s.sex ? ` (${s.sex === 'f' ? 'fille' : 'garçon'})` : ''} — ${kw.length ? 'Mots-clés du professeur : ' + kw.join(', ') + ' — ' : ''}${sm.line}${gtxt}${itxt} — ${sm.detail}${notes.length ? ' — Notes : ' + notes.join(' | ') : ''}${cur ? ' — Appréciation actuelle : ' + cur.text : ''}`;
   });
   return `APPRÉCIATIONS À RÉDIGER — ${c.name} — ${levelOf(c) === '2de' ? 'Physique-chimie Seconde' : levelOf(c) === '1re' ? 'Enseignement scientifique' : 'Physique-chimie'} — ${per.n} (du ${fmtShort(per.s)} au ${fmtShort(per.e)})
@@ -3026,7 +3044,7 @@ Consignes :
 - Ton adapté au profil : encourageant, factuel et positif, ou direct et bienveillant ; jamais condescendant.
 - Phrases complètes, pas de formules toutes faites, pas de chiffres ; ne rien inventer.
 - « Mots-clés du professeur » (dont les conseils) : mes impressions, prioritaires sur le reste des données ; accorder selon fille / garçon.
-- « Implication » : simple repère, hors moyenne, à ne jamais citer.
+- « Implication » : simple repère, à ne jamais citer.
 - Reprendre si elles conviennent mes expressions (une au plus par élève, pas deux fois de suite) : inverser la tendance, changer la dynamique, se donner les moyens, investi(e) dans ses apprentissages, revoir les méthodes de travail, je compte sur vous pour…
 Répondre avec une ligne par élève, au format exact : [numéro] appréciation
 
@@ -3073,7 +3091,7 @@ function viewBul() {
     <section class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:16px;margin:0">Relire et copier vers École Directe</h2>${implP().on ? '<button class="btn" data-act="impl-copy">Copier les notes d\'implication</button>' : ''}</div>
       <ul class="bullist">${(() => { const cust = kwCustom(); return list.map((s, i) => { const k = bulKey(s.id, per), cur = DB.bul[k] ? DB.bul[k].text : '';
         const ir = implP().on ? implCalc(s, per) : null, ret = implRet(s.id, per);
-        return `<li><div class="bh"><span class="thumb">${photoHTML(s)}</span><b>${i + 1}. ${esc(s.first + ' ' + s.last)}</b><span class="small muted sumshort" style="flex:1">${esc(stuSummary(s, per).head)}</span>${(() => { const r = resultsOf(s, per); if (r.moy == null || r.moy < 0) return '<span class="ival mo nomoy" title="Pas encore de note">Moy. —</span>'; const tip = `Écrit ${fmtG(r.ecrit)} · TP ${fmtG(r.tp)}`; return `<button type="button" class="ival mo mtip ${r.moy < 10 ? 'low' : r.moy >= 15 ? 'high' : ''}" data-act="moy-tip" title="${tip}" aria-label="Moyenne ${fmtG(r.moy)} : ${tip}">Moy. ${fmtG(r.moy)}<span class="tipx" role="tooltip">${tip}</span></button>`; })()}${ir ? `<label class="inl iimp" title="Note d'implication : proposée ${ir.note != null ? fmtH(ir.note) : '—'}">Impl. <input type="number" min="0" max="20" step="0.5" data-chg="implN" data-k="${esc(implKey(s.id, per))}" value="${ret ? ret.v : ''}" placeholder="${ir.note != null ? fmtH(ir.note) : '—'}"></label>` : ''}<span class="bulcnt ${cur.length > BUL_MAX ? 'over' : ''}">${cur.length} / ${BUL_MAX}</span><button class="btn" data-act="bul-copy" data-k="${esc(k)}" ${cur ? '' : 'disabled'}>Copier</button></div>
+        return `<li><div class="bh"><span class="thumb">${photoHTML(s)}</span><b>${i + 1}. ${esc(s.first + ' ' + s.last)}</b><span class="small muted sumshort" style="flex:1">${esc(stuSummary(s, per).head)}</span>${(() => { const r = resultsOf(s, per); if (r.moy == null || r.moy < 0) return '<span class="ival mo nomoy" title="Pas encore de note">Moy. —</span>'; const tip = `Écrit ${fmtG(r.ecrit)} · TP ${fmtG(r.tp)}`; return `<button type="button" class="ival mo mtip ${r.moy < 10 ? 'low' : r.moy >= 15 ? 'high' : ''}" data-act="moy-tip" title="${tip}" aria-label="Moyenne ${fmtG(r.moy)} : ${tip}">Moy. ${fmtG(r.moy)}<span class="tipx" role="tooltip">${tip}</span></button>`; })()}${ir ? `<label class="inl iimp" title="Note d'implication : proposée ${ir.note != null ? fmtH(ir.note) : '—'}">Impl. <input type="number" min="0" max="20" step="0.5" data-chg="implN" data-k="${esc(implKey(s.id, per))}" value="${ret ? ret.v : ''}" ${implIn(ret)} placeholder="${ir.note != null ? fmtH(ir.note) : '—'}"></label>` : ''}<span class="bulcnt ${cur.length > BUL_MAX ? 'over' : ''}">${cur.length} / ${BUL_MAX}</span><button class="btn" data-act="bul-copy" data-k="${esc(k)}" ${cur ? '' : 'disabled'}>Copier</button></div>
           ${kwRow(s, per, cust)}
           <textarea rows="2" data-chg="bul" data-k="${esc(k)}" data-count="${BUL_MAX}" placeholder="Pas encore d'appréciation">${esc(cur)}</textarea></li>`; }).join(''); })()}</ul></section>
   </div></main>`;
@@ -3969,6 +3987,23 @@ async function runSelfTests() {
         DB.grades[gKey('tz0', 'y0')] = {v: 10, t: 1}; DB.grades[gKey('tz1', 'y0')] = {v: 20, t: 1};
         eq([avgOf([ea, eb], 'y0'), gNumIn('0', 'coef'), gNumIn('', 'coef'), gNumIn('0', 'max'), gNumIn('2,5', 'coef')], [10, 0, 1, 20, 2.5], 'coefficient 0 : évaluation non comptée dans la moyenne');
         delete DB.grades[gKey('tz0', 'y0')]; delete DB.grades[gKey('tz1', 'y0')]; }
+      /* note d'implication (code OR) */
+      { const g3 = [[C(null), C('M. PROF\nClasse : 2nde 5'), C(null), C('Moyennes'), C(null), C('Rang'), C(null), C('Contrôle\n10/10/2026 (IE)'), C('Implication\n12/10/2026 (OR)'), C('Exposé\n13/10/2026 (OR)')],
+          [C(null), C('Coefficients'), , , , , , C(1), C(0.5), C(1)], [C(null), C('Noté sur'), , , , , , C(20), C(20), C(20)], [], [C(null), C('TEST ÉLÈVE0'), C(null), C(11.33), C(null), C(1), C(null), C(9), C(16), C(null)]], p3 = parseED(g3);
+        eq(p3.evs.map(e => e.type), ['ecrit', 'impl'], 'OR « Implication » reconnu'); g3[4][9] = C(12); eq(parseED(g3).evs[2].type, 'ecrit', 'autre OR (exposé) : type à choisir');
+        const per = periodsFor(cls('tA')).find(p => p.n !== 'Année' && p.s <= '2026-10-12' && p.e >= '2026-10-12');
+        if (per) { const kk = implKey('y0', per), mk = v => ({cid: 'tA', ed: true, merge: {}, evs: JSON.parse(JSON.stringify(p3.evs)), rows: [{name: 'Test', sid: 'y0', vals: [9, v], nc: [], ed: null}]});
+          const n0 = DB.evals.length, a0 = DB.evals.slice(); DB.evals = []; DB.implN[kk] = {v: 14, t: 1};
+          GIMP = mk(16); eq(implDiffs(GIMP, gimpPlan(GIMP)).map(x => [x.old, x.v]), [[14, 16]], 'aperçu : note déjà retenue différente signalée');
+          ok(/Note d'implication différente/.test(html(viewNotesPreviewTest()).textContent), 'aperçu : avertissement affiché');
+          ACT['gimp-ok'](); memoClear(); const r = resultsOf(stu('y0'), per);
+          eq([r.ecrit, fmtG(r.moy), r.tp, r.ecrT, implRet('y0', per).v], [9, '11,3', null, null, 16], 'implication importée : compte dans la moyenne générale, pas dans Écrit ni TP, devient la note retenue');
+          GIMP = mk(16); eq(implDiffs(GIMP, gimpPlan(GIMP)).length, 0, 'réimport identique : pas d\'avertissement'); GIMP = null;
+          V = {name: 'today', tab: 'suivi', sv: 'notes', scid: 'tA', sp: periodsFor(cls('tA')).indexOf(per)}; const h = html(viewSuivi());
+          eq(h.querySelectorAll('.mt th.ev').length, implP().on ? 1 : 2, 'implication : pas de colonne en double'); 
+          CHG.implN({dataset: {k: kk}, value: '15', closest: () => null}); eq([implRet('y0', per).v, DB.implN[kk].v], [15, 14], 'note retenue modifiée : l\'évaluation importée est corrigée');
+          DB.evals = DB.evals.filter(e => !isImpl(e)); eq(implRet('y0', per).v, 14, 'évaluation supprimée : retour à la note retenue d\'avant');
+          DB.evals = a0; delete DB.implN[kk]; Object.keys(DB.grades).forEach(k => { if (!DB.evals.some(e => k.startsWith(e.id + '|')) && /\|y0$/.test(k)) delete DB.grades[k]; }); memoClear(); ok(DB.evals.length === n0, 'état rétabli'); } }
       /* réimport : évaluation renommée dans École Directe, note retirée du fichier */
       { const L5 = studentsOf('tA').slice(0, 6), mk = (title, drop) => ({cid: 'tA', ed: true, merge: {}, rm: false, evs: [{date: '2026-10-01', title, code: 'IE', type: 'ecrit', max: 20, coef: 1}], rows: L5.map((x, i) => ({name: x.first, sid: x.id, vals: [i === drop ? null : 8 + i], nc: [], ed: null}))});
         GIMP = mk('Interro ancienne', -1); ACT['gimp-ok'](); const e1 = DB.evals.find(e => e.cid === 'tA' && e.title === 'Interro ancienne');
@@ -4954,7 +4989,7 @@ function viewSuivi() {
     const look = !!ir && ir.streak >= IP.rasAlert;
     const rs = resultsOf(s, per); let mtr = 0; if (rs.hist.length >= 4) { const dd = rs.hist[rs.hist.length - 1].avg - rs.hist[rs.hist.length - 4].avg; mtr = dd >= 0.5 ? 1 : dd <= -0.5 ? -1 : 0; }
     return {s, moy: rs.moy == null ? -1 : rs.moy, mEcr: rs.ecrit, mAut: rs.ecrT, mTp: rs.tp, mtr, pos, neg: sumC([...DISRUPT, 'passif']), dev: sumC(['devoir', 'devoir_inc', 'devoir_bac']), org: sumC([...ORGC]), ras: cnt.ras || 0, abs: cnt.absent || 0,
-      impl: impl == null ? -1 : impl, implSet: !!ret, itr, look,
+      impl: impl == null ? -1 : impl, implSet: !!ret, implP: ir ? ir.note : null, itr, look,
       last: lastO ? `${fmtShort(lastO.date)} · ${CAT[lastO.cat].l}${lastO.note ? ' — ' + lastO.note : ''}` : '—', surv, peu, disc, sum: stuSummary(s, per)};
   });
   const imps = rows.filter(r => r.impl >= 0), iAvg = imps.length ? imps.reduce((a, r) => a + r.impl, 0) / imps.length : null;
@@ -4964,7 +4999,7 @@ function viewSuivi() {
   const implCell = r => r.impl < 0 ? '<span class="muted">—</span>' : `<span class="ival ${r.impl < 10 ? 'low' : r.impl >= 15 ? 'high' : ''} ${r.implSet ? 'set' : ''}" title="${r.implSet ? 'Note retenue' : 'Note proposée'}">${fmtH(r.impl)}</span>${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}`;
   const nS = rows.filter(r => r.surv).length, nP = rows.filter(r => r.peu).length, nD = rows.filter(r => r.disc).length;
   if (V.sf === 'surv') rows = rows.filter(r => r.surv); else if (V.sf === 'peu') rows = rows.filter(r => r.peu); else if (V.sf === 'disc') rows = rows.filter(r => r.disc); else if (V.sf === 'mlow') rows = rows.filter(r => r.moy >= 0 && r.moy < 10);
-  const evAll = evalsOf(c.id, per), evs = evAll.filter(e => !V.gTy || (V.gTy === 'tp' ? e.type === 'tp' : V.gTy === 'autre' ? isAutre(e) : isEcrit(e))), hasA = evAll.some(isAutre);
+  const evAll = evalsOf(c.id, per), impEv = implP().on ? evAll.filter(isImpl) : [], evs = evAll.filter(e => !impEv.includes(e) && (!V.gTy || (V.gTy === 'tp' ? e.type === 'tp' : V.gTy === 'autre' ? isAutre(e) : isEcrit(e)))), hasA = evAll.some(isAutre);
   const skE = String(V.ssk || '').startsWith('e:') ? evAll.find(e => 'e:' + e.id === V.ssk) : null;
   const sk = skE ? V.ssk : SUI_KEYS.has(V.ssk) || V.ssk === 'mEcr' || (V.ssk === 'mAut' && hasA) || V.ssk === 'mTp' ? V.ssk : 'name', sd = V.ssd || (sk === 'name' ? 1 : -1);
   const sval = r => { const v = skE ? on20(skE, gradeNum(skE, r.s.id)) : r[sk]; return v == null ? -1 : v; };
@@ -4984,16 +5019,18 @@ function viewSuivi() {
   const lowC = v => v != null && v >= 0 && v < 10 ? ' lo' : '', zc = (v, cl, x) => `<td class="${v ? cl : 'x'} ${x || ''}">${v}</td>`;
   const nameC = r => `<td class="n"><span class="nw"><span class="thumb" aria-hidden="true">${photoHTML(r.s)}</span><button type="button" class="mtn" ${edit ? 'data-act="fiche-open" data-sid="' + r.s.id + '"' : ''} aria-label="${esc(r.s.first + ' ' + r.s.last)}"><span class="nl">${esc(r.s.last)} ${esc(r.s.first)}</span><span class="nc1">${esc(r.s.first)} ${esc((r.s.last || '').slice(0, 1))}.</span></button>${amenIcons(r.s)}${DB.notes.some(n => n.sid === r.s.id) ? '<i class="hasnote" title="Notes de suivi">✎</i>' : ''}</span></td>`;
   const moyC = r => `<td class="m${lowC(r.moy)}" data-avg="moy">${r.moy < 0 ? '—' : fmtG(r.moy)}${r.mtr && !edit ? `<i class="itr ${r.mtr > 0 ? 'up' : 'down'}">${r.mtr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
-  const impC = r => `<td class="m im${lowC(r.impl)}" title="${r.impl < 0 ? 'Pas assez de séances observées' : r.implSet ? 'Note retenue' : 'Note proposée'}">${r.impl < 0 ? '—' : fmtH(r.impl)}${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
-  const gC = (e, s) => { const v = gradeOf(e, s.id), nc = gradeNC(e, s.id), num = typeof v === 'number';
-    if (edit) return `<td class="ed${nc ? ' nc' : ''}"><input type="text" inputmode="decimal" data-chg="grade" data-k="${gKey(e.id, s.id)}" data-max="${e.max || 20}" value="${v == null ? '' : num ? String(v).replace('.', ',') : esc(v)}" placeholder="—" aria-label="${esc(s.first + ' ' + s.last + ', ' + e.title)}"></td>`;
+  const propS = r => r.implSet && r.implP != null ? `<small class="prop" title="Note proposée par l'application">prop. ${fmtH(r.implP)}</small>` : '';
+  const impC = r => `<td class="m im${lowC(r.impl)}" title="${r.impl < 0 ? 'Pas assez de séances observées' : r.implSet ? 'Note retenue' : 'Note proposée'}">${r.impl < 0 ? '—' : r.implSet ? fmtG(r.impl) : fmtH(r.impl)}${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}${propS(r)}</td>`;
+  const gC = (e, s, cl, sub) => { const v = gradeOf(e, s.id), nc = gradeNC(e, s.id), num = typeof v === 'number';
+    if (edit) return `<td class="ed${nc ? ' nc' : ''}${cl || ''}"><input type="text" inputmode="decimal" data-chg="grade" data-k="${gKey(e.id, s.id)}" data-max="${e.max || 20}" value="${v == null ? '' : num ? String(v).replace('.', ',') : esc(v)}" placeholder="—" aria-label="${esc(s.first + ' ' + s.last + ', ' + e.title)}">${sub || ''}</td>`;
     return `<td class="${num ? (nc ? 'nc' : on20(e, v) < 10 ? 'lo' : '') : 'x'}"${nc ? ' title="Note non comptée dans la moyenne"' : ''}>${num ? fmtG(v) : esc(v || '—')}</td>`; };
+  const impEd = r => { const e = impEv.length === 1 ? impEv[0] : null; return e ? gC(e, r.s, ' m im', r.implP != null ? `<small class="prop">prop. ${fmtH(r.implP)}</small>` : '') : impC(r); };
   const impOn = implP().on, cA = k => fmtG(classAvg(c.id, per, k)), tr = (r, x) => `<tr class="mtr" ${edit ? `data-row="${r.s.id}"` : `data-act="fiche-open" data-sid="${r.s.id}"`}>${nameC(r)}${x}</tr>`;
   const nobody = '<p class="muted" style="padding:14px;margin:0">Aucun élève dans ce filtre.</p>';
-  const tabNotes = () => !evAll.length ? `<div class="empty"><p>Aucune note sur cette période.</p><button class="btn primary" data-act="notes-open" data-cid="${c.id}">Importer depuis École Directe</button></div>` : `<div class="mtbox nt"><table class="mt${edit ? ' editing' : ''}"><thead><tr>${th('name', 'Élève', 'n')}${th('moy', 'Moy.', 'm')}${th('mEcr', 'Écrit', 'm s', hasA ? 'hors DM' : '')}${hasA ? th('mAut', 'Écrit', 'm s au', 'avec DM') : ''}${th('mTp', 'TP', 'm s')}${impOn ? th('impl', 'Impl.', 'm im') : ''}
+  const tabNotes = () => !evAll.length ? `<div class="empty"><p>Aucune note sur cette période.</p><button class="btn primary" data-act="notes-open" data-cid="${c.id}">Importer depuis École Directe</button></div>` : `<div class="mtbox nt"><table class="mt${edit ? ' editing' : ''}"><thead><tr>${th('name', 'Élève', 'n')}${th('moy', 'Moy.', 'm')}${th('mEcr', 'Écrit', 'm s', hasA ? 'hors DM' : '')}${hasA ? th('mAut', 'Écrit', 'm s au', 'avec DM') : ''}${th('mTp', 'TP', 'm s')}${impOn ? th('impl', 'Impl.', 'm im', impEv.map(e => `<button type="button" class="evi" data-act="ev-open" data-id="${e.id}" title="${esc(e.title)} : voir le détail">coef ${fmtG(gCoef(e))}</button>`).join(' ')) : ''}
       ${evs.map(e => `<th class="ev" aria-sort="${sk === 'e:' + e.id ? (sd > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="evt" data-act="ev-open" data-id="${e.id}" title="${esc(e.title)} : voir le détail">${esc(e.title)}</button><small>${fmtShort(e.date)}${e.type === 'tp' ? ' · TP' : e.home ? ' · <em>DM</em>' : ''}<br>/${fmtG(e.max)} · coef ${fmtG(gCoef(e))}</small><button type="button" class="evs ${sk === 'e:' + e.id ? 'on' : ''}" data-act="sui-sort" data-k="e:${e.id}" aria-label="Trier par ${esc(e.title)}">${sk === 'e:' + e.id ? (sd > 0 ? '▲' : '▼') : '↕'}</button></th>`).join('')}</tr></thead>
-      <tbody><tr class="cl"><td class="n">Classe</td><td data-cavg="">${cA()}</td><td data-cavg="ecrit">${cA('ecrit')}</td>${hasA ? `<td class="au" data-cavg="ecrT">${cA('ecrT')}</td>` : ''}<td data-cavg="tp">${cA('tp')}</td>${impOn ? `<td>${iAvg != null ? fmtG(iAvg) : '—'}</td>` : ''}${evs.map(e => { const st = evalStats(e); return `<td data-cev="${e.id}">${st ? fmtG(st.m) : '—'}</td>`; }).join('')}</tr>
-      ${rows.map(r => tr(r, `${moyC(r)}<td class="m s${lowC(r.mEcr)}" data-avg="ecrit">${fmtG(r.mEcr)}</td>${hasA ? `<td class="m s au${lowC(r.mAut)}" data-avg="ecrT">${fmtG(r.mAut)}</td>` : ''}<td class="m s${lowC(r.mTp)}" data-avg="tp">${fmtG(r.mTp)}</td>${impOn ? impC(r) : ''}${evs.map(e => gC(e, r.s)).join('')}`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
+      <tbody><tr class="cl"><td class="n">Classe</td><td data-cavg="">${cA()}</td><td data-cavg="ecrit">${cA('ecrit')}</td>${hasA ? `<td class="au" data-cavg="ecrT">${cA('ecrT')}</td>` : ''}<td data-cavg="tp">${cA('tp')}</td>${impOn ? `<td ${edit && impEv.length === 1 ? `data-cev="${impEv[0].id}"` : ''}>${iAvg != null ? fmtG(iAvg) : '—'}</td>` : ''}${evs.map(e => { const st = evalStats(e); return `<td data-cev="${e.id}">${st ? fmtG(st.m) : '—'}</td>`; }).join('')}</tr>
+      ${rows.map(r => tr(r, `${moyC(r)}<td class="m s${lowC(r.mEcr)}" data-avg="ecrit">${fmtG(r.mEcr)}</td>${hasA ? `<td class="m s au${lowC(r.mAut)}" data-avg="ecrT">${fmtG(r.mAut)}</td>` : ''}<td class="m s${lowC(r.mTp)}" data-avg="tp">${fmtG(r.mTp)}</td>${impOn ? edit && impEv.length ? impEd(r) : impC(r) : ''}${evs.map(e => gC(e, r.s)).join('')}`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
   const badges = r => `${r.look ? '<span class="chip dark">👁 à regarder</span>' : ''}${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}`;
   const tabImpl = () => `<div class="mtbox"><table class="mt"><thead><tr>${th('name', 'Élève', 'n')}${hasG ? th('moy', 'Moy.', 'm') : ''}${impOn ? th('impl', 'Impl.', 'm im') : ''}${th('pos', '+')}${th('neg', 'Comp.')}${th('dev', 'Dev.', 'hm')}${th('org', 'Oubli', 'hm')}${th('ras', 'RAS', 'hm')}${th('abs', 'Abs.', 'hm')}<th class="la hm">Dernière remarque</th></tr></thead>
       <tbody>${rows.map(r => tr(r, `${hasG ? moyC(r) : ''}${impOn ? impC(r) : ''}${zc(r.pos, 'po')}${zc(r.neg, 'lo')}${zc(r.dev, 'lo', 'hm')}${zc(r.org, 'lo', 'hm')}<td class="hm">${r.ras}</td><td class="hm">${r.abs ? ghostIcon(r.abs) : '<span class="muted">0</span>'}</td><td class="la hm"><span class="lar"><span class="lat">${esc(r.last)}</span>${badges(r)}</span></td>`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
@@ -5016,7 +5053,7 @@ function viewSuivi() {
     ${V.sBil ? apprBlockHTML(c, per) : ''}
     ${sv === 'grid' ? `<div class="row" style="gap:8px;flex-wrap:wrap"><span class="small muted">Trier :</span>${['name', 'moy', 'impl', 'pos', 'neg', 'dev', 'org', 'ras', 'abs'].map(k => `<button type="button" class="gchip" data-act="sui-sort" data-k="${k}" aria-pressed="${sk === k}">${{name: 'Nom', moy: 'Moyenne', impl: 'Implication', pos: 'Positif', neg: 'Comportement', dev: 'Devoirs', org: 'Oublis', ras: 'RAS', abs: 'Absences'}[k]}${sk === k ? (sd > 0 ? ' ▲' : ' ▼') : ''}</button>`).join('')}</div>
     <div class="tiles stiles">${grid || '<p class="muted">Aucun élève dans ce filtre.</p>'}</div>` : sv === 'notes' ? tabNotes() : tabImpl()}
-    ${sv === 'notes' ? (evAll.length ? `<p class="small muted" style="margin:0">${edit ? 'Les notes sont enregistrées au fur et à mesure. Entrée : élève suivant. Abs, Disp ou NN sont acceptés.' : 'Toucher un élève : sa fiche. Toucher le titre d\'une évaluation : son détail ; ↕ : trier.'} ${hasA ? 'Écrit hors DM : évaluations écrites seulement. <em>Écrit avec DM</em> : DM et remédiations compris. Tout compte dans la moyenne générale.' : ''} En rouge : sous la moyenne. En gris : note non comptée.</p>` : '')
+    ${sv === 'notes' ? (evAll.length ? `<p class="small muted" style="margin:0">${edit ? 'Les notes sont enregistrées au fur et à mesure. Entrée : élève suivant. Abs, Disp ou NN sont acceptés.' : 'Toucher un élève : sa fiche. Toucher le titre d\'une évaluation : son détail ; ↕ : trier.'} ${hasA ? 'Écrit hors DM : évaluations écrites seulement. <em>Écrit avec DM</em> : DM et remédiations compris. Tout compte dans la moyenne générale.' : ''} ${impOn ? `Impl. : votre note retenue, avec en petit la note proposée par l'application (« prop. »)${impEv.length ? ' ; importée d\'École Directe, elle compte dans la moyenne générale avec son coefficient' : ''}.` : ''} En rouge : sous la moyenne. En gris : note non comptée.</p>` : '')
       : `<p class="small muted" style="margin:0">Comptes en séances (une étiquette par séance, RAS automatiques compris). Comp. : bavard, s'amuse, agité, passif, comportement, sécurité · Dev. : devoirs non faits, incomplets, bâclés · Oubli : matériel, blouse, retard.<br>À surveiller : 3 remarques négatives ou plus sur les 14 derniers jours. Discret : seulement des RAS depuis 3 semaines (vu, sans se faire remarquer). Peu observé : aucune observation, RAS compris, depuis 3 semaines. Toucher un élève : sa fiche.</p>`}
   </div></main>`;
 }
@@ -6727,7 +6764,17 @@ const CHG = {
   grade: el => { const k = el.dataset.k, raw = el.value.trim(); if (!raw) { delete DB.grades[k]; save(); suiAvgs(el); return; }
     let v; if (/^abs/i.test(raw)) v = 'Abs'; else if (/^disp/i.test(raw)) v = 'Disp'; else if (/^n\.?\s?n/i.test(raw)) v = 'NN'; else { v = parseFloat(raw.replace(',', '.')); if (isNaN(v) || v < 0 || v > +el.dataset.max) { toast(`Note invalide : un nombre entre 0 et ${fmtG(+el.dataset.max)}, Abs, Disp ou NN`); el.value = el.defaultValue; return; } }
     const old = DB.grades[k]; DB.grades[k] = old && old.nc && old.v === v ? {v, t: Date.now(), nc: true} : {v, t: Date.now()}; save(); suiAvgs(el); },
-  implN: el => { const v = el.value.trim().replace(',', '.'); if (v === '') delete DB.implN[el.dataset.k]; else { const n = Math.max(0, Math.min(20, Math.round(parseFloat(v) * 2) / 2)); if (isNaN(n)) return; DB.implN[el.dataset.k] = {v: n, t: Date.now()}; el.value = n; } save(); },
+  implN: el => { const v = el.value.trim().replace(',', '.');
+    /* note importée d'École Directe : on corrige l'évaluation elle-même, une seule note fait foi */
+    const [sid, pn, ps] = el.dataset.k.split('|'), sx = stu(sid), per = sx && periodsFor(cls(sx.cid)).find(p => p.n === pn && p.s === ps), ed = per ? implED(sid, per) : [];
+    if (ed.length) { const {e, v: old} = ed[0], n = Math.max(0, Math.min(20, Math.round(parseFloat(v) * 2) / 2));
+      if (ed.length > 1 || isNaN(n)) { el.value = implRet(sid, per).v; if (ed.length === 1) toast('Note importée d\'École Directe : indiquez un nombre entre 0 et 20'); return; }
+      const nv = Math.round(n / 20 * (e.max || 20) * 100) / 100, k = gKey(e.id, sid); el.value = n; if (nv === old) return;
+      DB.grades[k] = {...DB.grades[k], v: nv, t: Date.now()}; save(); toast(`Note retenue : ${fmtG(n)}. Pensez à la reporter dans École Directe.`);
+      const b = el.closest('li') && el.closest('li').querySelector('.ival.mo'), m = resultsOf(sx, per).moy;
+      if (b && b.firstChild && m != null) { b.firstChild.textContent = `Moy. ${fmtG(m)}`; b.classList.toggle('low', m < 10); b.classList.toggle('high', m >= 15); } else if (V.name === 'fiche') renderKeep();
+      return; }
+    if (v === '') delete DB.implN[el.dataset.k]; else { const n = Math.max(0, Math.min(20, Math.round(parseFloat(v) * 2) / 2)); if (isNaN(n)) return; DB.implN[el.dataset.k] = {v: n, t: Date.now()}; el.value = n; } save(); },
   impl: el => { const P = {...(DB.settings.impl || {})}; if (el.type === 'checkbox') P[el.dataset.k] = el.checked; else { const n = parseFloat(String(el.value).replace(',', '.')); if (isNaN(n)) return; P[el.dataset.k] = n; } DB.settings.impl = P; save(); },
   'cat-show': el => { const h = new Set(DB.settings.hiddenCats || []); if (el.checked) h.delete(el.dataset.k); else h.add(el.dataset.k); DB.settings.hiddenCats = [...h]; save(); },
   'kw-new': el => { const w = el.value.trim().replace(/\s+/g, ' '); if (!w) return; const k = el.dataset.k, l = ((DB.kw[k] || {}).w || []).slice();

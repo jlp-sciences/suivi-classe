@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 4.9.1 — 28 décembre 2026
+- Suivi, Notes et Implication : miniatures des photos un peu plus grandes.
+
 ## 4.9 — 28 décembre 2026
 - Suivi, Notes et Implication : miniature de la photo à côté du nom (initiales si pas de photo, ou si les photos sont masquées).
 - Tableau de notes : colonnes d'évaluation étroites et de même largeur, au lieu de s'étirer sur tout l'écran.

@@ -1406,7 +1406,7 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .mt .evs{min-width:36px;min-height:24px;color:var(--muted);font-size:12px} .mt .evs.on{color:var(--acc-ink)}
 .mt th.ev{min-width:94px} .mt .evt{width:86px}
 .mtbox.nt:not(:has(.empty)){width:fit-content;max-width:100%} .nt .mt{width:auto}
-.mt .nw{display:flex;align-items:center;gap:9px} .mt .thumb{width:30px;height:30px;border-radius:7px} .mt .thumb .ini{font-size:12px}
+.mt .nw{display:flex;align-items:center;gap:9px;padding:3px 0} .mt .thumb{width:38px;height:38px;border-radius:8px} .mt .thumb .ini{font-size:14px}
 .mt .n{position:sticky;left:0;z-index:1;text-align:left;padding-left:16px;background:var(--surface);font-weight:600} .mt thead .n{z-index:3}
 .mt .n .hasnote{margin-left:6px;font-style:normal;color:var(--muted)} .mt .mtn{text-align:left;font-weight:600}
 .mt .m{background:var(--surface-2);font-weight:700;min-width:58px} .mt .m.s{font-weight:500} .mt .itr{font-size:12px;margin-left:2px}
@@ -1420,7 +1420,7 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .evhist{display:flex;gap:12px;align-items:flex-end;margin-top:12px} .evhist div{flex:1;text-align:center} .evhist b{font-size:17px} .evhist i{display:block;margin-top:4px;min-height:2px;border-radius:7px 7px 0 0;background:var(--acc)} .evhist .lo i{background:var(--neg)} .evhist span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .evlow{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px} .evlow li{break-inside:avoid;border-bottom:1px solid var(--line)} .evlow button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:36px;align-items:center;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer} .evlow b{color:var(--neg)}
 .evl{margin:12px 0 0} .card.gedit{padding:14px 20px}
-@media (max-width:700px){.suit .pseg{flex:1 1 100%} .suiv{width:100%;flex-wrap:nowrap} .suiv button{flex:1;padding:0 6px} .mt .hm,.mt .nl{display:none} .mt .nc1{display:inline} .mt th,.mt td{height:42px;padding:0 4px;font-size:14px} .mt thead th{font-size:12.5px} .mtbox:not(.sx) .mt thead th{top:-16px} .mtbox:not(.sx) .mt .cl td{top:calc(var(--hh,0px) - 16px)} .mt .nw{gap:6px} .mt .thumb{width:28px;height:28px} .mt .n{padding-left:10px} .mt .n .mtn{width:70px;overflow:hidden;text-overflow:ellipsis;display:block} .mt .m{min-width:42px} .sx .mt .itr{display:none} .mt th.s small{font-size:10.5px;margin-top:0} .evcols{grid-template-columns:1fr}
+@media (max-width:700px){.suit .pseg{flex:1 1 100%} .suiv{width:100%;flex-wrap:nowrap} .suiv button{flex:1;padding:0 6px} .mt .hm,.mt .nl{display:none} .mt .nc1{display:inline} .mt th,.mt td{height:42px;padding:0 4px;font-size:14px} .mt thead th{font-size:12.5px} .mtbox:not(.sx) .mt thead th{top:-16px} .mtbox:not(.sx) .mt .cl td{top:calc(var(--hh,0px) - 16px)} .mt .nw{gap:6px} .mt .thumb{width:34px;height:34px} .mt .n{padding-left:10px} .mt .n .mtn{width:70px;overflow:hidden;text-overflow:ellipsis;display:block} .mt .m{min-width:42px} .sx .mt .itr{display:none} .mt th.s small{font-size:10.5px;margin-top:0} .evcols{grid-template-columns:1fr}
 .suit .acts,.suiw .isynth{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0} .suit .acts>*,.suiw .isynth>*{flex:none} .suiw .isynth{padding:6px 10px;gap:10px;font-size:14px} .suit .acts::-webkit-scrollbar,.suiw .isynth::-webkit-scrollbar{display:none} .suiw .bilb{margin-left:0}}
 </style>
 </head>
@@ -1462,8 +1462,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.9', d: '2026-12-28'};
-const SW_CACHE = 'suivi-classe-v51'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.9.1', d: '2026-12-28'};
+const SW_CACHE = 'suivi-classe-v52'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {

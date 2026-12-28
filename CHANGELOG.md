@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.9 — 28 décembre 2026
+- Suivi, Notes et Implication : miniature de la photo à côté du nom (initiales si pas de photo, ou si les photos sont masquées).
+- Tableau de notes : colonnes d'évaluation étroites et de même largeur, au lieu de s'étirer sur tout l'écran.
+- Tableau de notes : la ligne « Classe » reste visible sous les titres quand on descend.
+
 ## 4.8 — 27 décembre 2026
 - Suivi : trois affichages dans le même onglet, Notes, Implication et Photos. Notes montre toute la classe façon École Directe : moyenne, moyenne écrite, moyenne de TP et note d'implication, puis une colonne par évaluation, de la plus ancienne à la plus récente. Noms et titres figés, tri par colonne, filtres « moyenne sous 10 », « Écrit » et « TP ».
 - Haut de la page réduit : classe et période sur une ligne, repères sur une ligne, bilans de la classe repliés.

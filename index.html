@@ -1396,7 +1396,7 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .mtbox{background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .mtbox.sx{overflow:auto;overscroll-behavior-x:contain} .mtbox:not(.sx) .mt thead th{top:-20px}
 .mt{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-.mt th,.mt td{padding:0 8px;height:33px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.mt th,.mt td{padding:0 8px;height:36px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .mt thead th{position:sticky;top:0;z-index:2;height:auto;padding:10px 6px 8px;vertical-align:bottom;background:var(--surface);font-size:13px;font-weight:600;line-height:1.25;border-bottom:1px solid var(--line-2)}
 .mt thead th:first-child{border-top-left-radius:13px} .mt thead th:last-child{border-top-right-radius:13px}
 .mt tbody tr:last-child td{border-bottom:0} .mt tbody tr:last-child td:first-child{border-bottom-left-radius:13px}
@@ -1404,13 +1404,15 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .mt .sh,.mt .evt,.mt .evs,.mt .mtn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer} .mt .sh{min-height:28px;font-weight:600;white-space:nowrap}
 .mt .evt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal;overflow-wrap:anywhere;margin:0 auto;font-weight:600;text-align:center} .mt .evt:hover,.mt .mtr:hover .mtn{text-decoration:underline;text-underline-offset:3px}
 .mt .evs{min-width:36px;min-height:24px;color:var(--muted);font-size:12px} .mt .evs.on{color:var(--acc-ink)}
-.mt th.ev{min-width:96px}
+.mt th.ev{min-width:94px} .mt .evt{width:86px}
+.mtbox.nt:not(:has(.empty)){width:fit-content;max-width:100%} .nt .mt{width:auto}
+.mt .nw{display:flex;align-items:center;gap:9px} .mt .thumb{width:30px;height:30px;border-radius:7px} .mt .thumb .ini{font-size:12px}
 .mt .n{position:sticky;left:0;z-index:1;text-align:left;padding-left:16px;background:var(--surface);font-weight:600} .mt thead .n{z-index:3}
 .mt .n .hasnote{margin-left:6px;font-style:normal;color:var(--muted)} .mt .mtn{text-align:left;font-weight:600}
 .mt .m{background:var(--surface-2);font-weight:700;min-width:58px} .mt .m.s{font-weight:500} .mt .itr{font-size:12px;margin-left:2px}
 .mt .im{border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
 .mt .lo,.mt .m.lo{color:var(--neg);font-weight:700} .mt .po{color:var(--pos);font-weight:700} .mt .x{color:var(--muted);font-size:13px} .mt .nc{color:var(--muted);font-style:italic}
-.mt .cl td{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
+.mt .cl td{position:sticky;top:var(--hh,0);z-index:2;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;border-bottom-color:var(--line-2)} .mt .cl .n{left:0;z-index:3} .mtbox:not(.sx) .mt .cl td{top:calc(var(--hh,0px) - 20px)}
 .mt .mtr[data-act]{cursor:pointer} .mt .mtr:hover td{background:color-mix(in srgb,var(--acc) 7%,var(--surface))}
 .mt .la{text-align:left;width:40%;max-width:0;font-size:13.5px;color:var(--ink-2)} .mt thead .la{padding-bottom:14px} .lar{display:flex;align-items:center;gap:6px} .lat{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis} .lar .chip{flex:none;font-size:12px}
 .mt .au{font-style:italic} .mt .nc1{display:none} .mt td.ed{padding:2px 4px} .mt td.ed input{width:62px;min-height:30px;height:30px;padding:0 4px;text-align:center;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);font:inherit} .mt td.nc input{color:var(--muted);font-style:italic}
@@ -1418,7 +1420,7 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .evhist{display:flex;gap:12px;align-items:flex-end;margin-top:12px} .evhist div{flex:1;text-align:center} .evhist b{font-size:17px} .evhist i{display:block;margin-top:4px;min-height:2px;border-radius:7px 7px 0 0;background:var(--acc)} .evhist .lo i{background:var(--neg)} .evhist span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .evlow{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px} .evlow li{break-inside:avoid;border-bottom:1px solid var(--line)} .evlow button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:36px;align-items:center;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer} .evlow b{color:var(--neg)}
 .evl{margin:12px 0 0} .card.gedit{padding:14px 20px}
-@media (max-width:700px){.suit .pseg{flex:1 1 100%} .suiv{width:100%;flex-wrap:nowrap} .suiv button{flex:1;padding:0 6px} .mt .hm,.mt .nl{display:none} .mt .nc1{display:inline} .mt th,.mt td{height:42px;padding:0 4px;font-size:14px} .mt thead th{font-size:12.5px} .mtbox:not(.sx) .mt thead th{top:-16px} .mt .n{padding-left:10px} .mt .n .mtn{width:88px;overflow:hidden;text-overflow:ellipsis;display:block} .mt .m{min-width:42px} .sx .mt .itr{display:none} .mt th.au small{display:none} .evcols{grid-template-columns:1fr}
+@media (max-width:700px){.suit .pseg{flex:1 1 100%} .suiv{width:100%;flex-wrap:nowrap} .suiv button{flex:1;padding:0 6px} .mt .hm,.mt .nl{display:none} .mt .nc1{display:inline} .mt th,.mt td{height:42px;padding:0 4px;font-size:14px} .mt thead th{font-size:12.5px} .mtbox:not(.sx) .mt thead th{top:-16px} .mtbox:not(.sx) .mt .cl td{top:calc(var(--hh,0px) - 16px)} .mt .nw{gap:6px} .mt .thumb{width:28px;height:28px} .mt .n{padding-left:10px} .mt .n .mtn{width:70px;overflow:hidden;text-overflow:ellipsis;display:block} .mt .m{min-width:42px} .sx .mt .itr{display:none} .mt th.au small{display:none} .evcols{grid-template-columns:1fr}
 .suit .acts,.suiw .isynth{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0} .suit .acts>*,.suiw .isynth>*{flex:none} .suiw .isynth{padding:6px 10px;gap:10px;font-size:14px} .suit .acts::-webkit-scrollbar,.suiw .isynth::-webkit-scrollbar{display:none} .suiw .bilb{margin-left:0}}
 </style>
 </head>
@@ -1460,8 +1462,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.8', d: '2026-12-27'};
-const SW_CACHE = 'suivi-classe-v50'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.9', d: '2026-12-28'};
+const SW_CACHE = 'suivi-classe-v51'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -4963,7 +4965,7 @@ function viewSuivi() {
   /* tableaux Notes et Implication : mêmes premières colonnes, puis le détail */
   const edit = sv === 'notes' && !!V.gEdit, th = (k, l, cl, sub) => `<th class="${cl || ''}" aria-sort="${sk === k ? (sd > 0 ? 'ascending' : 'descending') : 'none'}">${sh(k, l)}${sub ? `<small>${sub}</small>` : ''}</th>`;
   const lowC = v => v != null && v >= 0 && v < 10 ? ' lo' : '', zc = (v, cl, x) => `<td class="${v ? cl : 'x'} ${x || ''}">${v}</td>`;
-  const nameC = r => `<td class="n"><button type="button" class="mtn" ${edit ? 'data-act="fiche-open" data-sid="' + r.s.id + '"' : ''} aria-label="${esc(r.s.first + ' ' + r.s.last)}"><span class="nl">${esc(r.s.last)} ${esc(r.s.first)}</span><span class="nc1">${esc(r.s.first)} ${esc((r.s.last || '').slice(0, 1))}.</span></button>${amenIcons(r.s)}${DB.notes.some(n => n.sid === r.s.id) ? '<i class="hasnote" title="Notes de suivi">✎</i>' : ''}</td>`;
+  const nameC = r => `<td class="n"><span class="nw"><span class="thumb" aria-hidden="true">${photoHTML(r.s)}</span><button type="button" class="mtn" ${edit ? 'data-act="fiche-open" data-sid="' + r.s.id + '"' : ''} aria-label="${esc(r.s.first + ' ' + r.s.last)}"><span class="nl">${esc(r.s.last)} ${esc(r.s.first)}</span><span class="nc1">${esc(r.s.first)} ${esc((r.s.last || '').slice(0, 1))}.</span></button>${amenIcons(r.s)}${DB.notes.some(n => n.sid === r.s.id) ? '<i class="hasnote" title="Notes de suivi">✎</i>' : ''}</span></td>`;
   const moyC = r => `<td class="m${lowC(r.moy)}" data-avg="moy">${r.moy < 0 ? '—' : fmtG(r.moy)}${r.mtr && !edit ? `<i class="itr ${r.mtr > 0 ? 'up' : 'down'}">${r.mtr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
   const impC = r => `<td class="m im${lowC(r.impl)}" title="${r.impl < 0 ? 'Pas assez de séances observées' : r.implSet ? 'Note retenue' : 'Note proposée'}">${r.impl < 0 ? '—' : fmtH(r.impl)}${r.itr ? `<i class="itr ${r.itr > 0 ? 'up' : 'down'}">${r.itr > 0 ? '↗' : '↘'}</i>` : ''}</td>`;
   const gC = (e, s) => { const v = gradeOf(e, s.id), nc = gradeNC(e, s.id), num = typeof v === 'number';
@@ -4971,8 +4973,8 @@ function viewSuivi() {
     return `<td class="${num ? (nc ? 'nc' : on20(e, v) < 10 ? 'lo' : '') : 'x'}"${nc ? ' title="Note non comptée dans la moyenne"' : ''}>${num ? fmtG(v) : esc(v || '—')}</td>`; };
   const impOn = implP().on, cA = k => fmtG(classAvg(c.id, per, k)), tr = (r, x) => `<tr class="mtr" ${edit ? `data-row="${r.s.id}"` : `data-act="fiche-open" data-sid="${r.s.id}"`}>${nameC(r)}${x}</tr>`;
   const nobody = '<p class="muted" style="padding:14px;margin:0">Aucun élève dans ce filtre.</p>';
-  const tabNotes = () => !evAll.length ? `<div class="empty"><p>Aucune note sur cette période.</p><button class="btn primary" data-act="notes-open" data-cid="${c.id}">Importer depuis École Directe</button></div>` : `<div class="mtbox"><table class="mt${edit ? ' editing' : ''}"><thead><tr>${th('name', 'Élève', 'n')}${th('moy', 'Moy.', 'm')}${th('mEcr', 'Écrit', 'm s')}${hasA ? th('mAut', 'Écrit', 'm s au', 'hors éval.') : ''}${th('mTp', 'TP', 'm s')}${impOn ? th('impl', 'Impl.', 'm im') : ''}
-      ${evs.map(e => `<th class="ev" aria-sort="${sk === 'e:' + e.id ? (sd > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="evt" data-act="ev-open" data-id="${e.id}" title="${esc(e.title)} : voir le détail">${esc(e.title)}</button><small>${fmtShort(e.date)}${e.type === 'tp' ? ' · TP' : e.home ? ' · hors éval.' : ''}<br>sur ${fmtG(e.max)} · coef ${fmtG(gCoef(e))}</small><button type="button" class="evs ${sk === 'e:' + e.id ? 'on' : ''}" data-act="sui-sort" data-k="e:${e.id}" aria-label="Trier par ${esc(e.title)}">${sk === 'e:' + e.id ? (sd > 0 ? '▲' : '▼') : '↕'}</button></th>`).join('')}</tr></thead>
+  const tabNotes = () => !evAll.length ? `<div class="empty"><p>Aucune note sur cette période.</p><button class="btn primary" data-act="notes-open" data-cid="${c.id}">Importer depuis École Directe</button></div>` : `<div class="mtbox nt"><table class="mt${edit ? ' editing' : ''}"><thead><tr>${th('name', 'Élève', 'n')}${th('moy', 'Moy.', 'm')}${th('mEcr', 'Écrit', 'm s')}${hasA ? th('mAut', 'Écrit', 'm s au', 'hors éval.') : ''}${th('mTp', 'TP', 'm s')}${impOn ? th('impl', 'Impl.', 'm im') : ''}
+      ${evs.map(e => `<th class="ev" aria-sort="${sk === 'e:' + e.id ? (sd > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="evt" data-act="ev-open" data-id="${e.id}" title="${esc(e.title)} : voir le détail">${esc(e.title)}</button><small>${fmtShort(e.date)}${e.type === 'tp' ? ' · TP' : e.home ? '<br><em>hors éval.</em>' : ''}<br>/${fmtG(e.max)} · coef ${fmtG(gCoef(e))}</small><button type="button" class="evs ${sk === 'e:' + e.id ? 'on' : ''}" data-act="sui-sort" data-k="e:${e.id}" aria-label="Trier par ${esc(e.title)}">${sk === 'e:' + e.id ? (sd > 0 ? '▲' : '▼') : '↕'}</button></th>`).join('')}</tr></thead>
       <tbody><tr class="cl"><td class="n">Classe</td><td data-cavg="">${cA()}</td><td data-cavg="ecrit">${cA('ecrit')}</td>${hasA ? `<td class="au" data-cavg="autre">${cA('autre')}</td>` : ''}<td data-cavg="tp">${cA('tp')}</td>${impOn ? `<td>${iAvg != null ? fmtG(iAvg) : '—'}</td>` : ''}${evs.map(e => { const st = evalStats(e); return `<td data-cev="${e.id}">${st ? fmtG(st.m) : '—'}</td>`; }).join('')}</tr>
       ${rows.map(r => tr(r, `${moyC(r)}<td class="m s${lowC(r.mEcr)}" data-avg="ecrit">${fmtG(r.mEcr)}</td>${hasA ? `<td class="m s au${lowC(r.mAut)}" data-avg="autre">${fmtG(r.mAut)}</td>` : ''}<td class="m s${lowC(r.mTp)}" data-avg="tp">${fmtG(r.mTp)}</td>${impOn ? impC(r) : ''}${evs.map(e => gC(e, r.s)).join('')}`)).join('')}</tbody></table>${rows.length ? '' : nobody}</div>`;
   const badges = r => `${r.look ? '<span class="chip dark">👁 à regarder</span>' : ''}${r.surv ? '<span class="chip neg">À surveiller</span>' : ''}${r.peu ? '<span class="chip neu">Peu observé</span>' : ''}${r.disc ? '<span class="chip disc">Discret</span>' : ''}`;
@@ -5005,6 +5007,7 @@ function viewSuivi() {
 /* un tableau plus large que l'écran défile dans son cadre (noms et titres figés) ; sinon il suit la page, titres figés en haut */
 function fitSuivi() {
   const b = $('.mtbox'), m = $('.main'); if (!b || !m) return;
+  b.style.setProperty('--hh', Math.floor(b.querySelector('thead').getBoundingClientRect().height) + 'px'); // la ligne « Classe » se fige juste sous les titres
   if (b.firstElementChild.scrollWidth <= b.clientWidth + 1) return;
   const below = m.scrollHeight - (b.getBoundingClientRect().bottom - m.getBoundingClientRect().top + m.scrollTop); // légende et marge sous le tableau
   b.classList.add('sx'); b.style.maxHeight = Math.max(280, m.clientHeight - below - 8) + 'px';

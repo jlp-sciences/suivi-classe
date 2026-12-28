@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.9.2 — 28 décembre 2026
+- Préparer le conseil de classe : liste des mots-clés des élèves refaite (73 mots), avec moins de doublons, des compétences par paires (point fort, difficulté) et les mots ajoutés à la main intégrés à la liste.
+- Conseils rangés en cinq sous-groupes : Réagir (nouveau), Travail, En classe, Évaluations, Encouragement.
+- Les mots retirés de la liste restent en place chez les élèves où ils étaient cochés.
+
 ## 4.9.1 — 28 décembre 2026
 - Suivi, Notes et Implication : miniatures des photos un peu plus grandes.
 

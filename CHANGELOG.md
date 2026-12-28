@@ -6,7 +6,7 @@
 - « Modifier les notes » : saisie dans le tableau, moyennes recalculées aussitôt. Une saisie invalide ne vide plus la case, l'ancienne note revient.
 - Toucher le titre d'une évaluation : répartition des notes, élèves sous la moyenne, absents ; type, barème, coefficient et suppression.
 - « Importer » remplace la page Notes ; après l'import, retour au tableau de la classe.
-- La moyenne « Écrit » ne compte plus les devoirs maison (Suivi, fiche élève, préparation du conseil). Ils comptent toujours dans la moyenne générale, qui ne change pas.
+- Moyenne « Écrit » : évaluations écrites seulement. Les écrits hors évaluation (DM, activité notée…) ont leur propre moyenne, « Écrit » en italique (Suivi, fiche élève, préparation du conseil). Le type « Écrit · maison » devient « Écrit · hors éval. ». Tout compte dans la moyenne générale, qui ne change pas.
 
 ## 4.7 — 27 décembre 2026
 - Semaines A / B : alternance continue, vacances comprises (l'ancienne règle « parité du n° de semaine » donnait deux semaines B de suite après une année de 53 semaines). Le 4 janvier 2027 est une semaine A. Réglage : « Cette semaine est une semaine A / B ». Les séances déjà préparées à partir d'aujourd'hui suivent l'ordre de la progression (récapitulatif affiché une fois, copie de l'état d'avant gardée).

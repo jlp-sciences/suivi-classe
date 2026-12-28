@@ -4,6 +4,7 @@
 - Suivi, Notes et Implication : miniature de la photo à côté du nom (initiales si pas de photo, ou si les photos sont masquées).
 - Tableau de notes : colonnes d'évaluation étroites et de même largeur, au lieu de s'étirer sur tout l'écran.
 - Tableau de notes : la ligne « Classe » reste visible sous les titres quand on descend.
+- Titres plus clairs : « Écrit hors DM » (évaluations écrites) et « Écrit DM » en italique (DM, DL et remédiations), aussi dans la fiche élève et la préparation du conseil. Les calculs ne changent pas.
 
 ## 4.8 — 27 décembre 2026
 - Suivi : trois affichages dans le même onglet, Notes, Implication et Photos. Notes montre toute la classe façon École Directe : moyenne, moyenne écrite, moyenne de TP et note d'implication, puis une colonne par évaluation, de la plus ancienne à la plus récente. Noms et titres figés, tri par colonne, filtres « moyenne sous 10 », « Écrit » et « TP ».

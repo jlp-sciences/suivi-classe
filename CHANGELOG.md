@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 4.11 — 29 décembre 2026
+- Préparer le conseil de classe : toucher « Moy. » affiche le détail des notes de l'élève sous son nom, au-dessus de son appréciation. Moyennes Écrit et TP comparées à la classe, puis une vignette par note : date, type, coefficient, titre, note et moyenne de la classe. Notes sous 10/20 en rouge, absences et notes non comptées signalées. Toucher de nouveau pour refermer.
+
 ## 4.10 — 28 décembre 2026
 - Import École Directe : une note de code OR intitulée « Implication » est reconnue comme note d'implication. Elle devient la note retenue de la colonne « Impl. » et compte dans la moyenne générale avec son coefficient, jamais dans Écrit ni TP. Pour un autre OR (exposé…), l'aperçu demande de choisir le type.
 - Aperçu de l'import : avertissement si une autre note d'implication était déjà retenue pour un élève.

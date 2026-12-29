@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.12 — 29 décembre 2026
+- Préparer le conseil de classe : symboles PAP et PAI à côté du nom de l'élève ; les toucher affiche le commentaire.
+- Élèves avec un PAP : ligne de mots « Aménagements ». « malgré les aménagements mis en place » est proposé quand la moyenne est sous 10, sans jamais être coché tout seul. Le récapitulatif pour Claude ne contient que le mot coché, jamais le PAP ni le commentaire.
+- « Vos mots » : liste permanente et synchronisée. Un mot ajouté reste proposé même s'il n'est plus coché pour personne. « Ranger mes mots » permet de choisir sa catégorie et sa couleur, de le supprimer (il reste chez les élèves où il est coché) et de copier la liste.
+
 ## 4.11 — 29 décembre 2026
 - Préparer le conseil de classe : toucher « Moy. » affiche le détail des notes de l'élève sous son nom, au-dessus de son appréciation. Moyennes Écrit et TP comparées à la classe, puis une vignette par note : date, type, coefficient, titre, note et moyenne de la classe. Notes sous 10/20 en rouge, absences et notes non comptées signalées. Toucher de nouveau pour refermer.
 

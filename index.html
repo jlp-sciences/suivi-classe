@@ -1101,6 +1101,9 @@ button.wpill{cursor:pointer}
 .sexsel button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .kwpal{display:flex;flex-direction:column;gap:6px;padding:10px;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
 .kwg{display:flex;flex-wrap:wrap;align-items:center;gap:5px} .kwgl{font-size:11.5px;font-weight:700;color:var(--muted);width:108px;flex:none;text-transform:uppercase;letter-spacing:.03em}
+.kwc.hint{border-style:dashed;border-width:2px;color:#2F5E9E;background:rgba(47,109,181,.12)!important} .kwmng{font-size:13px;min-height:34px;padding:4px 12px}
+.kwmy{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto} .kwmy li{display:grid;grid-template-columns:minmax(0,1fr) 132px 142px auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px} .kwmy .kwc{cursor:default;justify-self:start;overflow-wrap:anywhere} .kwmy select{min-width:0;width:100%}
+@media(max-width:560px){.kwmy li{grid-template-columns:1fr 1fr auto} .kwmy .kwc{grid-column:1/-1}}
 .kwsub{font-size:12px;font-style:italic;color:var(--muted);margin-left:4px} .kwpal .kwc{background:var(--surface)} .kwin{flex:1;min-width:180px;padding:5px 9px;font-size:14px}
 .trl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px} .trl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
 .gst b{font-weight:700} .gch .gst{white-space:nowrap}
@@ -1468,8 +1471,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.11', d: '2026-12-29'};
-const SW_CACHE = 'suivi-classe-v55'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.12', d: '2026-12-29'};
+const SW_CACHE = 'suivi-classe-v56'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1560,7 +1563,7 @@ const SEATDEF = {
 const FIXED = {board: [560, 56], desk: [240, 96]};
 const ITEM_LABEL = {ilot: 'Îlot de 4', ilot6: 'Îlot de 6', simple: 'Paillasse de 2', double: 'Paillasses face à face', L: 'Paillasse en L (3)', board: 'Tableau', desk: 'Bureau'};
 const isFixed = it => !!FIXED[it.type];
-const freshDB = () => ({v:1, classes:[], students:[], slots:[], obs:[], cancelled:{}, rooms: defaultRooms(), place:{}, sep:{}, sesRoom:{}, lastRoom:{}, content:{}, chapters:{}, catchup:[], notes:[], evals:[], extra:[], bul:{}, implN:{}, grades:{}, kw:{}, appr:{}, hwOk:{}, hwMove:{}, hwSt:{}, cdt:{}, tog:{}, settings: defaultSettings()});
+const freshDB = () => ({v:1, classes:[], students:[], slots:[], obs:[], cancelled:{}, rooms: defaultRooms(), place:{}, sep:{}, sesRoom:{}, lastRoom:{}, content:{}, chapters:{}, catchup:[], notes:[], evals:[], extra:[], bul:{}, implN:{}, grades:{}, kw:{}, kwMy:{}, appr:{}, hwOk:{}, hwMove:{}, hwSt:{}, cdt:{}, tog:{}, settings: defaultSettings()});
 let DB = freshDB();
 let PHOTOS = {};
 const MIG_STAMP = new Map(); // enregistrements créés par une migration : datés « anciens » pour la synchro (une vraie modification l'emporte toujours)
@@ -1576,7 +1579,7 @@ function migrate(core) {
   if (!Array.isArray(d.notes)) d.notes = [];
   if (!Array.isArray(d.evals)) d.evals = [];
   if (!Array.isArray(d.extra)) d.extra = [];
-  ['place', 'sep', 'sesRoom', 'lastRoom', 'content', 'chapters', 'appr', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
+  ['place', 'sep', 'sesRoom', 'lastRoom', 'content', 'chapters', 'appr', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
   /* labos v3 : on repart des 6 labos par défaut et de plans vides (une seule fois par appareil).
      Les labos par défaut sont marqués « anciens » pour la synchro : une disposition déjà retouchée sur un autre appareil l'emporte. */
   if (!(core && core.settings && core.settings.labsV3)) {
@@ -1591,6 +1594,7 @@ function migrate(core) {
   /* v5 : PC 2 en ligne, imposé (daté « maintenant » pour l'emporter sur une ancienne version retouchée) */
   if (core && core.settings && core.settings.labsV3 && !core.settings.labsV5) { const def = defaultRooms(), i = d.rooms.findIndex(r => r.id === 'lab-pc2'); if (i >= 0) d.rooms[i] = def.find(r => r.id === 'lab-pc2'); }
   d.settings.labsV5 = true;
+  kwKeep(d).forEach(k => MIG_STAMP.set('kwMy:' + k, 1)); // mots déjà écrits à la main (4.12) : un rangement fait sur un autre appareil l'emporte
   if (!Array.isArray(d.settings.holidays)) d.settings.holidays = DEFAULT_HOLIDAYS.map(h => ({...h}));
   d.classes.forEach((c, i) => { if (!c.color) c.color = nextColor(d.classes.slice(0, i)); });
   /* nouvelle détection du niveau : on regroupe les listes de chapitres existantes */
@@ -2952,7 +2956,9 @@ const KW_OLD = [
   ['manipulations soignées', 'pos'], ["mal à l'aise en TP", 'neg'], ['résultats solides', 'pos'], ['convenable', 'neu'], ['passable', 'neu'], ['en difficulté', 'neg'], ['revoir les méthodes de travail', 'cons'], ['se concentrer davantage en classe', 'cons'],
   ['être plus attentif/être plus attentive', 'cons'], ['approfondir le travail en classe', 'cons'], ['approfondir le travail à la maison', 'cons'], ["ne pas hésiter à demander de l'aide en cas de difficulté", 'cons'], ["s'accrocher", 'cons'], ['courage', 'cons'], ['ne pas se décourager', 'cons'],
   ['satisfasant', 'pos', 'satisfaisant'], ['capacités', 'pos'], ['peut faire mieux', 'neu'], ["préparation à l'écrit", 'cons']];
-const KW = {}; KW_G.flatMap(([, l]) => l).forEach(([f, t]) => { const [m, w] = f.split('/'); KW[m] = {m, f: w || m, t}; });
+/* ligne proposée seulement aux élèves avec un PAP */
+const KW_AM = [['malgré les aménagements mis en place', 'neu'], ['tire profit des aménagements', 'pos']], KW_AM0 = KW_AM[0][0], AM_LOW = 10;
+const KW = {}; [...KW_G.flatMap(([, l]) => l), ...KW_AM].forEach(([f, t]) => { const [m, w] = f.split('/'); KW[m] = {m, f: w || m, t}; });
 KW_OLD.forEach(([f, t, lbl]) => { const [m, w] = f.split('/'); KW[m] = {m: lbl || m, f: lbl || w || m, t}; });
 /* forme accordée : garçon, fille, ou écriture inclusive si non précisé */
 function kwForm(id, sex) {
@@ -2961,7 +2967,16 @@ function kwForm(id, sex) {
   let i = 0; while (i < a[j].length && a[j][i] === b[j][i]) i++; a[j] = a[j] + '·' + b[j].slice(i); return a.join(' ');
 }
 const kwOf = (sid, per) => (DB.kw[bulKey(sid, per)] || {}).w || [];
-const kwCustom = () => [...new Set(Object.entries(DB.kw).filter(([k]) => !k.startsWith(CLS_PFX)).flatMap(([, x]) => x.w || []).filter(w => !KW[w]))].sort((a, b) => a.localeCompare(b, 'fr'));
+/* « Vos mots » : liste permanente DB.kwMy, « e|mot » (élèves) ou « c|mot » (classe) → {g: catégorie, s: pos/neu/neg, x: masqué}.
+   Un mot supprimé est masqué ({x: 1}) et reste chez les élèves où il est coché. */
+const kwScope = k => k.startsWith(CLS_PFX) ? 'c' : 'e';
+function kwKeep(d) { /* inscrit les mots écrits à la main qui n'y sont pas encore ; renvoie les ajouts */
+  const add = []; Object.entries(d.kw).forEach(([k, x]) => { const sc = kwScope(k), D = sc === 'c' ? KWC : KW; ((x && x.w) || []).forEach(w => { const id = sc + '|' + w; if (!D[w] && !d.kwMy[id]) { d.kwMy[id] = {g: '', s: 'neu'}; add.push(id); } }); });
+  return add;
+}
+const kwMine = sc => Object.entries(DB.kwMy).filter(([k, x]) => k.startsWith(sc + '|') && x && !x.x && !(sc === 'c' ? KWC : KW)[k.slice(2)]).map(([k, x]) => ({k, w: k.slice(2), g: x.g || '', s: x.s || 'neu'})).sort((a, b) => a.w.localeCompare(b.w, 'fr'));
+const kwTone = (w, sc) => { const D = sc === 'c' ? KWC : KW, x = DB.kwMy[sc + '|' + w]; return D[w] ? D[w].t : x ? (x.g === 'Conseils' ? 'cons' : x.s || 'neu') : 'neu'; };
+const kwCustom = () => kwMine('e');
 /* appréciation et mots-clés de la CLASSE : rangés comme ceux d'un élève, sous un identifiant « cls~<classe> » */
 const CLS_PFX = 'cls~', clsKey = (cid, per) => bulKey(CLS_PFX + cid, per);
 const KWC_G = [
@@ -2970,15 +2985,15 @@ const KWC_G = [
   ['Niveau', [['bon niveau', 'pos'], ['groupe de tête solide', 'pos'], ['en progrès', 'pos'], ['niveau correct', 'neu'], ['niveau hétérogène', 'neu'], ['résultats fragiles', 'neg'], ['plusieurs élèves en difficulté', 'neg'], ['en baisse', 'neg']]],
   ['Conseils', [['maintenir cette dynamique', 'cons'], ['approfondir le travail personnel', 'cons'], ['apprendre régulièrement les leçons', 'cons'], ['participer davantage', 'cons'], ['gagner en concentration', 'cons'], ["s'investir davantage", 'cons']]]];
 const KWC = {}; KWC_G.forEach(([, l]) => l.forEach(([w, t]) => { KWC[w] = {m: w, f: w, t}; }));
-const kwcCustom = () => [...new Set(Object.entries(DB.kw).filter(([k]) => k.startsWith(CLS_PFX)).flatMap(([, x]) => x.w || []).filter(w => !KWC[w]))].sort((a, b) => a.localeCompare(b, 'fr'));
+const kwcCustom = () => kwMine('c');
 function kwRowC(c, per) {
   const id = CLS_PFX + c.id, k = clsKey(c.id, per), sel = (DB.kw[k] || {}).w || [], open = V.kwOpen === id;
-  const chip = (w, on) => `<button type="button" class="kwc ${KWC[w] ? KWC[w].t : 'neu'}${on ? ' on' : ''}" data-act="kw-tog" data-k="${esc(k)}" data-sid="${id}" data-w="${esc(w)}" aria-pressed="${on}">${esc(w)}${on ? ' ×' : ''}</button>`;
-  const cust = open ? kwcCustom().filter(w => !sel.includes(w)) : [];
+  const chip = (w, on) => `<button type="button" class="kwc ${kwTone(w, 'c')}${on ? ' on' : ''}" data-act="kw-tog" data-k="${esc(k)}" data-sid="${id}" data-w="${esc(w)}" aria-pressed="${on}">${esc(w)}${on ? ' ×' : ''}</button>`;
+  const cust = open ? kwcCustom().filter(x => !sel.includes(x.w)) : [], mine = g => cust.filter(x => x.g === g).map(x => chip(x.w, false)).join(''), rest = mine('');
   return `<div class="kwrow">${sel.map(w => chip(w, true)).join('')}<button type="button" class="kwc add" data-act="kw-open" data-sid="${id}" aria-expanded="${open}">${open ? 'Fermer' : '+ Mots-clés de la classe'}</button></div>
-    ${open ? `<div class="kwpal">${KWC_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([w]) => w).filter(w => !sel.includes(w)).map(w => chip(w, false)).join('')}</div>`).join('')}
-      ${cust.length ? `<div class="kwg"><span class="kwgl">Vos mots</span>${cust.map(w => chip(w, false)).join('')}</div>` : ''}
-      <div class="kwg"><span class="kwgl">Autre</span><input type="text" class="kwin" data-chg="kw-new" data-k="${esc(k)}" data-sid="${id}" placeholder="Écrire un mot puis Entrée" maxlength="60"></div></div>` : ''}`;
+    ${open ? `<div class="kwpal">${KWC_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([w]) => w).filter(w => !sel.includes(w)).map(w => chip(w, false)).join('')}${mine(g)}</div>`).join('')}
+      ${rest ? `<div class="kwg"><span class="kwgl">Vos mots</span>${rest}</div>` : ''}
+      <div class="kwg"><span class="kwgl">Autre</span><input type="text" class="kwin" data-chg="kw-new" data-k="${esc(k)}" data-sid="${id}" placeholder="Écrire un mot puis Entrée" maxlength="60"><button type="button" class="btn kwmng" data-act="kw-mine" data-sc="c">Ranger mes mots</button></div></div>` : ''}`;
 }
 /* repères chiffrés de la classe sur la période */
 function classStats(c, per) {
@@ -3004,16 +3019,30 @@ function classStatsText(x) {
 }
 function kwRow(s, per, cust0) {
   const k = bulKey(s.id, per), sel = kwOf(s.id, per), open = V.kwOpen === s.id;
-  const chip = (w, on) => `<button type="button" class="kwc ${KW[w] ? KW[w].t : 'neu'}${on ? ' on' : ''}" data-act="kw-tog" data-k="${esc(k)}" data-sid="${s.id}" data-w="${esc(w)}" aria-pressed="${on}">${esc(kwForm(w, s.sex))}${on ? ' ×' : ''}</button>`;
-  const cust = open ? (cust0 || kwCustom()).filter(w => !sel.includes(w)) : [];
+  const chip = (w, on) => `<button type="button" class="kwc ${kwTone(w, 'e')}${on ? ' on' : ''}" data-act="kw-tog" data-k="${esc(k)}" data-sid="${s.id}" data-w="${esc(w)}" aria-pressed="${on}">${esc(kwForm(w, s.sex))}${on ? ' ×' : ''}</button>`;
+  const cust = open ? (cust0 || kwCustom()).filter(x => !sel.includes(x.w)) : [], mine = g => cust.filter(x => x.g === g).map(x => chip(x.w, false)).join(''), rest = mine('');
+  const am = s.pap ? KW_AM.map(([w]) => w).filter(w => !sel.includes(w)) : [], moy = am.includes(KW_AM0) ? resultsOf(s, per).moy : null, hint = moy != null && moy < AM_LOW;
+  const amChip = w => hint && w === KW_AM0 ? chip(w, false).replace('class="kwc ', 'title="Proposé : PAP et moyenne sous 10" class="kwc hint ').replace(/>([^<]*)<\/button>$/, '>+ $1</button>') : chip(w, false);
   return `<div class="kwrow"><span class="sexsel" role="group" aria-label="Accord des mots">${['m', 'f'].map(x => `<button type="button" data-act="sex" data-sid="${s.id}" data-v="${x}" aria-pressed="${s.sex === x}" title="${x === 'm' ? 'Garçon' : 'Fille'}">${x === 'm' ? '♂' : '♀'}</button>`).join('')}</span>
-    ${sel.map(w => chip(w, true)).join('')}
+    ${sel.map(w => chip(w, true)).join('')}${hint && !open ? amChip(KW_AM0) : ''}
     <button type="button" class="kwc add" data-act="kw-open" data-sid="${s.id}" aria-expanded="${open}">${open ? 'Fermer' : '+ Mots-clés'}</button></div>
-    ${open ? `<div class="kwpal">${KW_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([f, , sub]) => [f.split('/')[0], sub]).filter(([w]) => !sel.includes(w)).map(([w, sub], i, a) => (sub && (!i || a[i - 1][1] !== sub) ? `<span class="kwsub">${sub}</span>` : '') + chip(w, false)).join('')}</div>`).join('')}
-      ${cust.length ? `<div class="kwg"><span class="kwgl">Vos mots</span>${cust.map(w => chip(w, false)).join('')}</div>` : ''}
-      <div class="kwg"><span class="kwgl">Autre</span><input type="text" class="kwin" data-chg="kw-new" data-k="${esc(k)}" data-sid="${s.id}" placeholder="Écrire un mot puis Entrée" maxlength="60"></div></div>` : ''}`;
+    ${open ? `<div class="kwpal">${am.length ? `<div class="kwg"><span class="kwgl">Aménagements</span>${am.map(amChip).join('')}</div>` : ''}${KW_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([f, , sub]) => [f.split('/')[0], sub]).filter(([w]) => !sel.includes(w)).map(([w, sub], i, a) => (sub && (!i || a[i - 1][1] !== sub) ? `<span class="kwsub">${sub}</span>` : '') + chip(w, false)).join('')}${mine(g)}</div>`).join('')}
+      ${rest ? `<div class="kwg"><span class="kwgl">Vos mots</span>${rest}</div>` : ''}
+      <div class="kwg"><span class="kwgl">Autre</span><input type="text" class="kwin" data-chg="kw-new" data-k="${esc(k)}" data-sid="${s.id}" placeholder="Écrire un mot puis Entrée" maxlength="60"><button type="button" class="btn kwmng" data-act="kw-mine" data-sc="e">Ranger mes mots</button></div></div>` : ''}`;
 }
-function kwSet(k, list) { if (list.length) DB.kw[k] = {w: list, t: Date.now()}; else delete DB.kw[k]; save(); }
+/* fenêtre « Ranger mes mots » : catégorie, couleur, suppression, copie */
+function kwMineModal(sc) {
+  const L = kwMine(sc), G = (sc === 'c' ? KWC_G : KW_G).map(([g]) => g);
+  openModal(`<h2>Mes mots${sc === 'c' ? ' · classe' : ''}</h2><p class="small muted" style="margin:0 0 8px">Chaque mot reste ici, même s'il n'est coché pour personne et après chaque mise à jour. Choisissez sa catégorie pour le retrouver à sa place dans la liste.</p>
+    ${L.length ? `<ul class="kwmy">${L.map(x => `<li><span class="kwc ${kwTone(x.w, sc)}">${esc(x.w)}</span>
+      <select data-chg="kw-my-g" data-k="${esc(x.k)}" aria-label="Catégorie de « ${esc(x.w)} »"><option value="">Vos mots</option>${G.map(g => `<option ${x.g === g ? 'selected' : ''}>${g}</option>`).join('')}</select>
+      ${x.g === 'Conseils' ? '<span></span>' : `<select data-chg="kw-my-s" data-k="${esc(x.k)}" aria-label="Couleur de « ${esc(x.w)} »">${[['pos', 'Positif'], ['neu', 'Neutre'], ['neg', 'À améliorer']].map(([v, l]) => `<option value="${v}" ${x.s === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`}
+      <button type="button" class="btn ghost" data-act="kw-my-del" data-k="${esc(x.k)}" aria-label="Supprimer « ${esc(x.w)} »">✕</button></li>`).join('')}</ul>` : '<p class="muted">Aucun mot ajouté pour l\'instant. Écrivez-en un dans la case « Autre ».</p>'}
+    <div class="ft">${L.length ? `<button class="btn" data-act="kw-my-copy" data-sc="${sc}">Copier mes mots</button>` : ''}<button class="btn ink" data-act="m-close">Fermer</button></div>`);
+}
+const kwMineText = sc => `Mes mots (${sc === 'c' ? 'classe' : 'élèves'})\n` + kwMine(sc).map(x => `- ${x.w} (${x.g || 'non rangé'}${x.g === 'Conseils' ? '' : ', ' + {pos: 'positif', neu: 'neutre', neg: 'à améliorer'}[x.s]})`).join('\n');
+function kwMyEdit(k, o) { if (!DB.kwMy[k]) return; DB.kwMy[k] = {...DB.kwMy[k], ...o}; save(); renderKeep(); if (!TESTING) kwMineModal(k[0]); }
+function kwSet(k, list) { if (list.length) DB.kw[k] = {w: list, t: Date.now()}; else delete DB.kw[k]; kwKeep(DB); save(); }
 function clsExportText(c, per) {
   return `APPRÉCIATION DE LA CLASSE À RÉDIGER — ${c.name} — ${levelOf(c) === '2de' ? 'Physique-chimie Seconde' : levelOf(c) === '1re' ? 'Enseignement scientifique' : 'Physique-chimie'} — ${per.n} (du ${fmtShort(per.s)} au ${fmtShort(per.e)})
 Consignes :
@@ -3049,7 +3078,7 @@ Consignes :
 - Phrases complètes, pas de formules toutes faites, pas de chiffres ; ne rien inventer.
 - « Mots-clés du professeur » (dont les conseils) : mes impressions, prioritaires sur le reste des données ; accorder selon fille / garçon.
 - « Implication » : simple repère, à ne jamais citer.
-- Reprendre si elles conviennent mes expressions (une au plus par élève, pas deux fois de suite) : inverser la tendance, changer la dynamique, se donner les moyens, investi(e) dans ses apprentissages, revoir les méthodes de travail, je compte sur vous pour…
+${/aménagements/.test(lines.join('\n')) ? '- « Aménagements » : à mentionner seulement pour les élèves qui ont ce mot-clé, comme un constat et jamais comme un reproche ; ne nommer ni dispositif ni trouble.\n' : ''}- Reprendre si elles conviennent mes expressions (une au plus par élève, pas deux fois de suite) : inverser la tendance, changer la dynamique, se donner les moyens, investi(e) dans ses apprentissages, revoir les méthodes de travail, je compte sur vous pour…
 Répondre avec une ligne par élève, au format exact : [numéro] appréciation
 
 ${lines.join('\n')}`;
@@ -3110,7 +3139,7 @@ function viewBul() {
     <section class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:16px;margin:0">Relire et copier vers École Directe</h2>${implP().on ? '<button class="btn" data-act="impl-copy">Copier les notes d\'implication</button>' : ''}</div>
       <ul class="bullist">${(() => { const cust = kwCustom(); return list.map((s, i) => { const k = bulKey(s.id, per), cur = DB.bul[k] ? DB.bul[k].text : '';
         const ir = implP().on ? implCalc(s, per) : null, ret = implRet(s.id, per);
-        return `<li><div class="bh"><span class="thumb">${photoHTML(s)}</span><b>${i + 1}. ${esc(s.first + ' ' + s.last)}</b><span class="small muted sumshort" style="flex:1">${esc(stuSummary(s, per).head)}</span>${bulMoy(s, per)}${ir ? `<label class="inl iimp" title="Note d'implication : proposée ${ir.note != null ? fmtH(ir.note) : '—'}">Impl. <input type="number" min="0" max="20" step="0.5" data-chg="implN" data-k="${esc(implKey(s.id, per))}" value="${ret ? ret.v : ''}" ${implIn(ret)} placeholder="${ir.note != null ? fmtH(ir.note) : '—'}"></label>` : ''}<span class="bulcnt ${cur.length > BUL_MAX ? 'over' : ''}">${cur.length} / ${BUL_MAX}</span><button class="btn" data-act="bul-copy" data-k="${esc(k)}" ${cur ? '' : 'disabled'}>Copier</button></div>
+        return `<li><div class="bh"><span class="thumb">${photoHTML(s)}</span><b>${i + 1}. ${esc(s.first + ' ' + s.last)}${amenIcons0(s)}</b><span class="small muted sumshort" style="flex:1">${esc(stuSummary(s, per).head)}</span>${bulMoy(s, per)}${ir ? `<label class="inl iimp" title="Note d'implication : proposée ${ir.note != null ? fmtH(ir.note) : '—'}">Impl. <input type="number" min="0" max="20" step="0.5" data-chg="implN" data-k="${esc(implKey(s.id, per))}" value="${ret ? ret.v : ''}" ${implIn(ret)} placeholder="${ir.note != null ? fmtH(ir.note) : '—'}"></label>` : ''}<span class="bulcnt ${cur.length > BUL_MAX ? 'over' : ''}">${cur.length} / ${BUL_MAX}</span><button class="btn" data-act="bul-copy" data-k="${esc(k)}" ${cur ? '' : 'disabled'}>Copier</button></div>
           ${bulGrades(s, per)}
           ${kwRow(s, per, cust)}
           <textarea rows="2" data-chg="bul" data-k="${esc(k)}" data-count="${BUL_MAX}" placeholder="Pas encore d'appréciation">${esc(cur)}</textarea></li>`; }).join(''); })()}</ul></section>
@@ -3777,6 +3806,27 @@ async function runSelfTests() {
       eq([r.n, r.bad], [2, ['99']], 'import des appréciations');
       eq(DB.bul[bulKey('y1', per)].text, 'Des efforts à poursuivre.', 'appréciation rangée au bon élève (nom retiré)');
       ok(recordsOf(DB, {}).has('bul:' + bulKey('y0', per)), 'appréciations synchronisées');
+      /* « Vos mots » permanents, rangement, synchronisation ; aménagements (PAP) */
+      { const so = stu('y0'), kz = bulKey('y0', per), my0 = DB.kwMy, kw0 = DB.kw, ev0 = DB.evals, g0 = DB.grades, pap0 = so.pap, am0 = so.amen, kp0 = V.kwOpen; DB.kwMy = {}; DB.kw = {};
+        try {
+          CHG['kw-new']({value: 'mot durable', dataset: {k: kz, sid: 'y0'}}); ACT['kw-tog']({dataset: {k: kz, sid: 'y0', w: 'mot durable'}});
+          eq([kwOf('y0', per).length, kwCustom().map(x => x.w)], [0, ['mot durable']], 'mot ajouté : gardé même décoché chez tous les élèves');
+          CHG['kw-my-g']({value: 'Travail', dataset: {k: 'e|mot durable'}}); CHG['kw-my-s']({value: 'neg', dataset: {k: 'e|mot durable'}});
+          V.kwOpen = 'y0'; const row = () => html(kwRow(so, per)), g = [...row().querySelectorAll('.kwg')].find(x => x.querySelector('.kwgl').textContent === 'Travail');
+          ok([...g.querySelectorAll('.kwc.neg')].some(b => b.textContent === 'mot durable') && !/Vos mots/.test(row().textContent), 'mot rangé dans sa catégorie, avec sa couleur');
+          ok(recordsOf(DB, {}).has('kwMy:e|mot durable') && syncKnown('kwMy:e|mot durable'), 'liste de mots synchronisée');
+          ok(/- mot durable \(Travail, à améliorer\)/.test(kwMineText('e')), 'copie des mots');
+          const old = {kw: {[kz]: {w: ['ancien mot', 'bavard'], t: 1}}}, m1 = migrate(JSON.parse(JSON.stringify(old)));
+          eq([m1.kwMy, MIG_STAMP.get('kwMy:e|ancien mot')], [{'e|ancien mot': {g: '', s: 'neu'}}, 1], 'mots écrits avant la 4.12 repris dans la liste, datés « anciens »'); MIG_STAMP.delete('kwMy:e|ancien mot');
+          DB.kw[kz] = {w: ['mot durable'], t: 1}; kwMyEdit('e|mot durable', {x: 1}); eq([kwCustom().length, kwOf('y0', per)], [0, ['mot durable']], 'mot supprimé : plus proposé, mais gardé chez l\'élève');
+          CHG['kw-new']({value: 'mot durable', dataset: {k: kz, sid: 'y0'}}); eq(kwCustom().map(x => x.g), ['Travail'], 'mot supprimé puis réécrit : de nouveau proposé');
+          DB.kw = {}; DB.evals = [{id: 'am1', cid: 'tA', date: per.s, title: 'x', type: 'ecrit', max: 20, coef: 1, t: 1}]; DB.grades = {[gKey('am1', 'y0')]: {v: 8, t: 1}}; memoClear();
+          delete so.pap; V.kwOpen = 'y0'; ok(!/ménagements/.test(row().textContent), 'aménagements : rien sans PAP');
+          so.pap = true; so.amen = 'secret-dys'; ok(/Aménagements/.test(row().textContent) && row().querySelector('.kwc.hint'), 'PAP et moyenne sous 10 : mot proposé'); V.kwOpen = null; ok(row().querySelector('.kwc.hint') && !kwOf('y0', per).length, 'mot proposé palette fermée, jamais coché tout seul');
+          DB.grades[gKey('am1', 'y0')].v = 10; memoClear(); ok(!row().querySelector('.kwc.hint'), 'moyenne à 10 : pas de proposition');
+          let ex = bulExportText(cls('tA'), per); ok(!/ménagements|secret-dys|\bPAP\b/.test(ex), 'récapitulatif : PAP et commentaire jamais copiés');
+          DB.kw[kz] = {w: [KW_AM0], t: 1}; ex = bulExportText(cls('tA'), per); ok(/malgré les aménagements mis en place/.test(ex) && /jamais comme un reproche/.test(ex) && !/secret-dys|\bPAP\b/.test(ex), 'récapitulatif : seul le mot coché, avec sa consigne');
+        } finally { DB.kwMy = my0; DB.kw = kw0; DB.evals = ev0; DB.grades = g0; V.kwOpen = kp0; if (pap0) so.pap = pap0; else delete so.pap; if (am0) so.amen = am0; else delete so.amen; memoClear(); } }
       /* détail des notes sous le nom de l'élève */
       { const sg = stu('y0'), mk = (id, o, v) => { DB.evals.push({id, cid: 'tA', date: per.s, title: id, type: 'ecrit', max: 20, coef: 1, t: 1, ...o}); if (v !== undefined) DB.grades[gKey(id, 'y0')] = {t: 1, ...v}; };
         const ev0 = DB.evals, g0 = DB.grades, gb = V.gBul; DB.evals = []; DB.grades = {}; memoClear();
@@ -3797,7 +3847,7 @@ async function runSelfTests() {
         eq([all.length, new Set([...all, ...old]).size], [73, 73 + old.length], 'liste des mots : 73 mots, sans doublon ni mot retiré');
         DB.kw[ko] = {w: ['motivé', 'satisfasant'], t: 1}; so.sex = 'f'; V.kwOpen = 'y0'; const h = html(kwRow(so, per)), on = [...h.querySelectorAll('.kwc.on')], pal = [...h.querySelectorAll('.kwpal .kwc')].map(b => b.textContent);
         eq(on.map(b => b.textContent + (b.classList.contains('pos') ? '+' : '')), ['motivée ×+', 'satisfaisant ×+'], 'mot retiré déjà coché : gardé, accordé et en couleur');
-        ok(!pal.includes('dynamique') && !pal.includes('motivée') && !kwCustom().includes('motivé'), 'mots retirés : plus proposés');
+        ok(!pal.includes('dynamique') && !pal.includes('motivée') && !kwCustom().some(x => x.w === 'motivé'), 'mots retirés : plus proposés');
         eq([...h.querySelectorAll('.kwsub')].map(x => x.textContent), ['Réagir', 'Travail', 'En classe', 'Évaluations', 'Encouragement'], 'conseils rangés par sous-groupes');
         delete DB.kw[ko]; so.sex = sx; V.kwOpen = null; }
       ok(/Constat à la troisième personne en commençant par le prénom/.test(bulExportText(cls('tA'), per)), 'consigne : constat à la 3e personne, conseil en vouvoyant');
@@ -3838,7 +3888,7 @@ async function runSelfTests() {
       { const cA = cls('tA'), ck = clsKey('tA', per);
         ACT['kw-tog']({dataset: {k: ck, sid: CLS_PFX + 'tA', w: 'agréable'}}); CHG['kw-new']({value: 'Investie', dataset: {k: ck, sid: CLS_PFX + 'tA'}}); CHG['kw-new']({value: 'groupe soudé', dataset: {k: ck, sid: CLS_PFX + 'tA'}});
         eq(DB.kw[ck].w, ['agréable', 'investie', 'groupe soudé'], 'mots-clés de la classe (liste de classe, mot connu reconnu, mot libre)');
-        ok(!kwCustom().includes('groupe soudé') && kwcCustom().includes('groupe soudé'), 'mots libres de la classe séparés de ceux des élèves');
+        ok(!kwCustom().some(x => x.w === 'groupe soudé') && kwcCustom().some(x => x.w === 'groupe soudé'), 'mots libres de la classe séparés de ceux des élèves');
         const ex = clsExportText(cA, per); ok(/\n\[classe\] .* — Mots-clés du professeur : agréable, investie, groupe soudé — /.test(ex) && /À la troisième personne/.test(ex) && !/\n\[1\]/.test(ex), 'récapitulatif de la classe : à part, avec mots-clés et consigne');
         ok(!/\[classe\]/.test(bulExportText(cA, per)), 'récapitulatif des élèves : sans la classe');
         const r = bulImport(cA, per, '[classe] Autre texte\n[1] Bien.'); ok(r.cl && r.n === 1 && !DB.bul[ck], 'import des élèves : ligne [classe] ignorée');
@@ -6651,6 +6701,9 @@ const ACT = {
   'bul-import': () => { const c = cls(V.cid), per = periodsFor(c)[V.p], t = $('#bul-in').value; const r = bulImport(c, per, t);
     if (!r.n) { toast('Aucune ligne « [classe] … » ou « [numéro] … » trouvée'); return; } renderKeep(); toast(`${plural(r.n, 'appréciation importée', 'appréciations importées')}${r.cl ? ' · ligne [classe] ignorée : importez-la dans la carte « Appréciation de la classe »' : ''}${r.bad.length ? ' · numéros inconnus : ' + r.bad.join(', ') : ''}`); },
   'bul-grades': el => { V.gBul = V.gBul === el.dataset.sid ? null : el.dataset.sid; renderKeep(); },
+  'kw-mine': el => kwMineModal(el.dataset.sc),
+  'kw-my-del': el => { const k = el.dataset.k, o = DB.kwMy[k]; if (!o) return; kwMyEdit(k, {x: 1}); toast(`« ${k.slice(2)} » retiré de la liste`, {label: 'Annuler', fn: () => { DB.kwMy[k] = o; save(); renderKeep(); if ($('#modal .kwmy, #modal [data-act="m-close"]')) kwMineModal(k[0]); }}); },
+  'kw-my-copy': async el => { const t = kwMineText(el.dataset.sc); try { await navigator.clipboard.writeText(t); toast('Vos mots sont copiés'); } catch (e) { openModal(`<h2>Mots à copier</h2><textarea rows="12" style="width:100%" readonly>${esc(t)}</textarea><div class="ft"><button class="btn ink" data-act="m-close">Fermer</button></div>`); } },
   'kw-open': el => { V.kwOpen = V.kwOpen === el.dataset.sid ? null : el.dataset.sid; renderKeep(); },
   'kw-tog': el => { const k = el.dataset.k, w = el.dataset.w, l = ((DB.kw[k] || {}).w || []).slice(), i = l.indexOf(w); if (i >= 0) l.splice(i, 1); else l.push(w); kwSet(k, l); renderKeep(); },
   sex: el => { const s = stu(el.dataset.sid); if (!s) return; s.sex = s.sex === el.dataset.v ? '' : el.dataset.v; s.t = Date.now(); save(); renderKeep(); },
@@ -6809,8 +6862,10 @@ const CHG = {
     if (v === '') delete DB.implN[el.dataset.k]; else { const n = Math.max(0, Math.min(20, Math.round(parseFloat(v) * 2) / 2)); if (isNaN(n)) return; DB.implN[el.dataset.k] = {v: n, t: Date.now()}; el.value = n; } save(); },
   impl: el => { const P = {...(DB.settings.impl || {})}; if (el.type === 'checkbox') P[el.dataset.k] = el.checked; else { const n = parseFloat(String(el.value).replace(',', '.')); if (isNaN(n)) return; P[el.dataset.k] = n; } DB.settings.impl = P; save(); },
   'cat-show': el => { const h = new Set(DB.settings.hiddenCats || []); if (el.checked) h.delete(el.dataset.k); else h.add(el.dataset.k); DB.settings.hiddenCats = [...h]; save(); },
+  'kw-my-g': el => kwMyEdit(el.dataset.k, {g: el.value}),
+  'kw-my-s': el => kwMyEdit(el.dataset.k, {s: el.value}),
   'kw-new': el => { const w = el.value.trim().replace(/\s+/g, ' '); if (!w) return; const k = el.dataset.k, l = ((DB.kw[k] || {}).w || []).slice();
-    const D = k.startsWith(CLS_PFX) ? KWC : KW, id = Object.keys(D).find(x => normN(x) === normN(w) || normN(D[x].f) === normN(w)) || w; if (!l.includes(id)) l.push(id); el.value = ''; kwSet(k, l); renderKeep(); setTimeout(() => { const n = document.querySelector(`.kwin[data-sid="${el.dataset.sid}"]`); if (n) n.focus(); }, 60); },
+    const D = k.startsWith(CLS_PFX) ? KWC : KW, id = Object.keys(D).find(x => normN(x) === normN(w) || normN(D[x].f) === normN(w)) || w; const mk = kwScope(k) + '|' + id; if (DB.kwMy[mk] && DB.kwMy[mk].x) { DB.kwMy[mk] = {...DB.kwMy[mk]}; delete DB.kwMy[mk].x; } if (!l.includes(id)) l.push(id); el.value = ''; kwSet(k, l); renderKeep(); setTimeout(() => { const n = document.querySelector(`.kwin[data-sid="${el.dataset.sid}"]`); if (n) n.focus(); }, 60); },
   bul: el => { const k = el.dataset.k; const v = el.value.trim(); if (v) DB.bul[k] = {text: v, t: Date.now()}; else delete DB.bul[k]; save(); },
   'class-pt': el => { cls(el.dataset.cid).pt = el.value; save(); },
   'class-g2': el => { const c = cls(el.dataset.cid); if (el.checked) c.g2 = true; else delete c.g2; save(); render(); },
@@ -7203,7 +7258,7 @@ async function showPersist() {
    Deux appareils fusionnent en gardant, enregistrement par enregistrement, la version la plus récente.
    Les suppressions sont mémorisées pour ne pas réapparaître. */
 const SYNC_ARR = ['classes', 'students', 'slots', 'obs', 'rooms', 'catchup', 'notes', 'evals', 'extra'];
-const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw'];
+const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy'];
 const SYNC_SET = ['evenIsA', 'abRef', 'holidays', 'periods', 'hiddenCats', 'impl', 'look'];
 let SM = {m: {}, init: false, last: 0, etag: null, dirty: false};
 const freshSM = () => ({m: {}, init: false, last: 0, etag: null, dirty: false});

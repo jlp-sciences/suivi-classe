@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 4.12.1 — 29 décembre 2026
+- Préparer le conseil de classe : six mots de « Mes mots » intégrés à la liste officielle (79 mots) : « difficultés à l'écrit », « difficultés en évaluation », « s'impliquer davantage en classe », « se donner les moyens de réussir », « continuer dans cette voie », « je compte sur vous ». Ils quittent « Mes mots » et restent cochés chez les élèves.
+
 ## 4.12 — 29 décembre 2026
 - Préparer le conseil de classe : symboles PAP et PAI à côté du nom de l'élève ; les toucher affiche le commentaire.
 - Élèves avec un PAP : ligne de mots « Aménagements ». « malgré les aménagements mis en place » est proposé quand la moyenne est sous 10, sans jamais être coché tout seul. Le récapitulatif pour Claude ne contient que le mot coché, jamais le PAP ni le commentaire.

@@ -1471,8 +1471,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.12', d: '2026-12-29'};
-const SW_CACHE = 'suivi-classe-v56'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.12.1', d: '2026-12-29'};
+const SW_CACHE = 'suivi-classe-v57'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -2942,20 +2942,21 @@ const KW_G = [
   ['Travail', [['travail régulier', 'pos'], ['soigneux/soigneuse', 'pos'], ['rigoureux/rigoureuse', 'pos'], ['bonne méthode', 'pos'], ['efficace en groupe', 'pos'],
     ['travail irrégulier', 'neg'], ['travail superficiel', 'neg'], ['leçons non apprises', 'neg'], ['devoirs non faits', 'neg'], ['manque de méthode', 'neg'], ['manque de rigueur', 'neg'], ['oublis de matériel', 'neg']]],
   ['Compétences', [['bon raisonnement', 'pos'], ['bonne analyse des documents', 'pos'], ['bonne rédaction', 'pos'], ["à l'aise en calcul", 'pos'], ["à l'aise en TP", 'pos'],
-    ['difficultés de raisonnement', 'neg'], ['difficultés à analyser un document', 'neg'], ['difficultés de rédaction', 'neg'], ['difficultés en calcul', 'neg'], ['difficultés en TP', 'neg']]],
+    ['difficultés de raisonnement', 'neg'], ['difficultés à analyser un document', 'neg'], ['difficultés de rédaction', 'neg'], ['difficultés en calcul', 'neg'], ['difficultés en TP', 'neg'], ["difficultés à l'écrit", 'neg'], ['difficultés en évaluation', 'neg']]],
   ['Résultats', [['très bons résultats', 'pos'], ['bon ensemble', 'pos'], ['satisfaisant', 'pos'], ['correct', 'neu'], ['résultats fragiles', 'neg'], ['insuffisant', 'neg'],
     ['en progrès', 'pos'], ['résultats irréguliers', 'neg'], ['en baisse', 'neg'], ['décrochage', 'neg'], ['efforts visibles', 'pos'], ['a des capacités', 'pos'], ['peut mieux faire', 'neu']]],
-  ['Conseils', [['inverser la tendance', 'cons', 'Réagir'], ['adopter une attitude plus positive', 'cons', 'Réagir'], ['retrouver une dynamique plus positive', 'cons', 'Réagir'], ['suivre les conseils donnés', 'cons', 'Réagir'], ['se ressaisir', 'cons', 'Réagir'], ["s'investir davantage", 'cons', 'Réagir'], ['confirmer les progrès', 'cons', 'Réagir'],
+  ['Conseils', [['inverser la tendance', 'cons', 'Réagir'], ['adopter une attitude plus positive', 'cons', 'Réagir'], ['retrouver une dynamique plus positive', 'cons', 'Réagir'], ['suivre les conseils donnés', 'cons', 'Réagir'], ['se ressaisir', 'cons', 'Réagir'], ["s'investir davantage", 'cons', 'Réagir'], ['confirmer les progrès', 'cons', 'Réagir'], ['se donner les moyens de réussir', 'cons', 'Réagir'],
     ['apprendre régulièrement les leçons', 'cons', 'Travail'], ['faire le travail demandé', 'cons', 'Travail'], ['approfondir le travail personnel', 'cons', 'Travail'], ['revoir la méthode de travail', 'cons', 'Travail'], ['gagner en rigueur', 'cons', 'Travail'],
-    ['participer davantage', 'cons', 'En classe'], ['gagner en concentration', 'cons', 'En classe'], ['mieux préparer les écrits', 'cons', 'Évaluations'], ["s'entraîner à rédiger", 'cons', 'Évaluations'],
-    ['poursuivre les efforts', 'cons', 'Encouragement'], ['viser plus haut', 'cons', 'Encouragement'], ['garder confiance', 'cons', 'Encouragement'], ["demander de l'aide en cas de difficulté", 'cons', 'Encouragement']]]];
+    ['participer davantage', 'cons', 'En classe'], ["s'impliquer davantage en classe", 'cons', 'En classe'], ['gagner en concentration', 'cons', 'En classe'], ['mieux préparer les écrits', 'cons', 'Évaluations'], ["s'entraîner à rédiger", 'cons', 'Évaluations'],
+    ['poursuivre les efforts', 'cons', 'Encouragement'], ['continuer dans cette voie', 'cons', 'Encouragement'], ['je compte sur vous', 'cons', 'Encouragement'], ['viser plus haut', 'cons', 'Encouragement'], ['garder confiance', 'cons', 'Encouragement'], ["demander de l'aide en cas de difficulté", 'cons', 'Encouragement']]]];
 /* mots retirés de la liste (4.9.2) : plus proposés, mais toujours reconnus (couleur, accord) chez les élèves où ils sont cochés. Ne pas les supprimer. */
 const KW_OLD = [
   ['motivé/motivée', 'pos'], ['attentif/attentive', 'pos'], ["à l'écoute", 'pos'], ['dynamique', 'pos'], ['respectueux/respectueuse', 'pos'], ['dissipé/dissipée', 'neg'], ['dispersé/dispersée', 'neg'], ['nonchalant/nonchalante', 'neg'],
   ['irrégulier/irrégulière', 'neg'], ['réservé/réservée', 'neu'], ['timide', 'neu'], ['participations ponctuelles', 'neu'], ['appliqué/appliquée', 'pos'], ['travail approfondi', 'pos'], ['sérieux en activité de groupe/sérieuse en activité de groupe', 'pos'], ['manque de soin', 'neg'],
   ['manipulations soignées', 'pos'], ["mal à l'aise en TP", 'neg'], ['résultats solides', 'pos'], ['convenable', 'neu'], ['passable', 'neu'], ['en difficulté', 'neg'], ['revoir les méthodes de travail', 'cons'], ['se concentrer davantage en classe', 'cons'],
   ['être plus attentif/être plus attentive', 'cons'], ['approfondir le travail en classe', 'cons'], ['approfondir le travail à la maison', 'cons'], ["ne pas hésiter à demander de l'aide en cas de difficulté", 'cons'], ["s'accrocher", 'cons'], ['courage', 'cons'], ['ne pas se décourager', 'cons'],
-  ['satisfasant', 'pos', 'satisfaisant'], ['capacités', 'pos'], ['peut faire mieux', 'neu'], ["préparation à l'écrit", 'cons']];
+  ['satisfasant', 'pos', 'satisfaisant'], ['capacités', 'pos'], ['peut faire mieux', 'neu'], ["préparation à l'écrit", 'cons'],
+  ['compte sur vous', 'cons', 'je compte sur vous'], ['se donner les moyens pour réussir', 'cons', 'se donner les moyens de réussir']];
 /* ligne proposée seulement aux élèves avec un PAP */
 const KW_AM = [['malgré les aménagements mis en place', 'neu'], ['tire profit des aménagements', 'pos']], KW_AM0 = KW_AM[0][0], AM_LOW = 10;
 const KW = {}; [...KW_G.flatMap(([, l]) => l), ...KW_AM].forEach(([f, t]) => { const [m, w] = f.split('/'); KW[m] = {m, f: w || m, t}; });
@@ -3026,7 +3027,7 @@ function kwRow(s, per, cust0) {
   return `<div class="kwrow"><span class="sexsel" role="group" aria-label="Accord des mots">${['m', 'f'].map(x => `<button type="button" data-act="sex" data-sid="${s.id}" data-v="${x}" aria-pressed="${s.sex === x}" title="${x === 'm' ? 'Garçon' : 'Fille'}">${x === 'm' ? '♂' : '♀'}</button>`).join('')}</span>
     ${sel.map(w => chip(w, true)).join('')}${hint && !open ? amChip(KW_AM0) : ''}
     <button type="button" class="kwc add" data-act="kw-open" data-sid="${s.id}" aria-expanded="${open}">${open ? 'Fermer' : '+ Mots-clés'}</button></div>
-    ${open ? `<div class="kwpal">${am.length ? `<div class="kwg"><span class="kwgl">Aménagements</span>${am.map(amChip).join('')}</div>` : ''}${KW_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([f, , sub]) => [f.split('/')[0], sub]).filter(([w]) => !sel.includes(w)).map(([w, sub], i, a) => (sub && (!i || a[i - 1][1] !== sub) ? `<span class="kwsub">${sub}</span>` : '') + chip(w, false)).join('')}${mine(g)}</div>`).join('')}
+    ${open ? `<div class="kwpal">${am.length ? `<div class="kwg"><span class="kwgl">Aménagements</span>${am.map(amChip).join('')}</div>` : ''}${KW_G.map(([g, l]) => `<div class="kwg"><span class="kwgl">${g}</span>${l.map(([f, , sub]) => [f.split('/')[0], sub]).filter(([w]) => !sel.some(x => x === w || (KW[x] && KW[x].m === w))).map(([w, sub], i, a) => (sub && (!i || a[i - 1][1] !== sub) ? `<span class="kwsub">${sub}</span>` : '') + chip(w, false)).join('')}${mine(g)}</div>`).join('')}
       ${rest ? `<div class="kwg"><span class="kwgl">Vos mots</span>${rest}</div>` : ''}
       <div class="kwg"><span class="kwgl">Autre</span><input type="text" class="kwin" data-chg="kw-new" data-k="${esc(k)}" data-sid="${s.id}" placeholder="Écrire un mot puis Entrée" maxlength="60"><button type="button" class="btn kwmng" data-act="kw-mine" data-sc="e">Ranger mes mots</button></div></div>` : ''}`;
 }
@@ -3814,6 +3815,7 @@ async function runSelfTests() {
           CHG['kw-my-g']({value: 'Travail', dataset: {k: 'e|mot durable'}}); CHG['kw-my-s']({value: 'neg', dataset: {k: 'e|mot durable'}});
           V.kwOpen = 'y0'; const row = () => html(kwRow(so, per)), g = [...row().querySelectorAll('.kwg')].find(x => x.querySelector('.kwgl').textContent === 'Travail');
           ok([...g.querySelectorAll('.kwc.neg')].some(b => b.textContent === 'mot durable') && !/Vos mots/.test(row().textContent), 'mot rangé dans sa catégorie, avec sa couleur');
+          DB.kwMy['e|compte sur vous'] = {g: 'Conseils', s: 'neu'}; eq([kwCustom().map(x => x.w), kwForm('compte sur vous')], [['mot durable'], 'je compte sur vous'], 'mot intégré à la liste officielle : quitte « Mes mots », corrigé chez les élèves'); delete DB.kwMy['e|compte sur vous'];
           ok(recordsOf(DB, {}).has('kwMy:e|mot durable') && syncKnown('kwMy:e|mot durable'), 'liste de mots synchronisée');
           ok(/- mot durable \(Travail, à améliorer\)/.test(kwMineText('e')), 'copie des mots');
           const old = {kw: {[kz]: {w: ['ancien mot', 'bavard'], t: 1}}}, m1 = migrate(JSON.parse(JSON.stringify(old)));
@@ -3844,10 +3846,10 @@ async function runSelfTests() {
         ['impliqué', 'impliquée', 'impliqué·e', 'sérieux·se', 'attentif·ve', 'discret·ète', 'volontaire', 'mot perso'], 'mots-clés : accord garçon, fille ou écriture inclusive');
       eq([kwForm('sérieux en activité de groupe'), kwForm('être plus attentif'), kwForm('être plus attentif', 'f'), KW['courage'].t], ['sérieux·se en activité de groupe', 'être plus attentif·ve', 'être plus attentive', 'cons'], 'mots-clés de plusieurs mots et catégorie Conseils');
       { const all = KW_G.flatMap(([, l]) => l.map(([f]) => f.split('/')[0])), old = KW_OLD.map(([f]) => f.split('/')[0]), ko = bulKey('y0', per), so = stu('y0'), sx = so.sex;
-        eq([all.length, new Set([...all, ...old]).size], [73, 73 + old.length], 'liste des mots : 73 mots, sans doublon ni mot retiré');
+        eq([all.length, new Set([...all, ...old]).size], [79, 79 + old.length], 'liste des mots : 79 mots, sans doublon ni mot retiré');
         DB.kw[ko] = {w: ['motivé', 'satisfasant'], t: 1}; so.sex = 'f'; V.kwOpen = 'y0'; const h = html(kwRow(so, per)), on = [...h.querySelectorAll('.kwc.on')], pal = [...h.querySelectorAll('.kwpal .kwc')].map(b => b.textContent);
         eq(on.map(b => b.textContent + (b.classList.contains('pos') ? '+' : '')), ['motivée ×+', 'satisfaisant ×+'], 'mot retiré déjà coché : gardé, accordé et en couleur');
-        ok(!pal.includes('dynamique') && !pal.includes('motivée') && !kwCustom().some(x => x.w === 'motivé'), 'mots retirés : plus proposés');
+        ok(!pal.includes('satisfaisant'), 'mot corrigé déjà coché : pas proposé une seconde fois'); ok(!pal.includes('dynamique') && !pal.includes('motivée') && !kwCustom().some(x => x.w === 'motivé'), 'mots retirés : plus proposés');
         eq([...h.querySelectorAll('.kwsub')].map(x => x.textContent), ['Réagir', 'Travail', 'En classe', 'Évaluations', 'Encouragement'], 'conseils rangés par sous-groupes');
         delete DB.kw[ko]; so.sex = sx; V.kwOpen = null; }
       ok(/Constat à la troisième personne en commençant par le prénom/.test(bulExportText(cls('tA'), per)), 'consigne : constat à la 3e personne, conseil en vouvoyant');

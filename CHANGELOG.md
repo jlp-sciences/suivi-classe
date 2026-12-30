@@ -7,6 +7,12 @@
 - Les éléments cochés sont des devoirs ordinaires de la séance : progression, vérification et « Copier pour École Directe » les reprennent. Les données existantes ne changent pas.
 - Téléphone : le plan se fait défiler, et « Projeter » devient « Aperçu ».
 - Une synchronisation pendant l'affichage des devoirs ne ramène plus à l'emploi du temps.
+- Progression en une seule vue : pour chaque séance, ce qui est à vérifier, fait en classe et à faire pour la suite. Filtres « Devoirs seulement », « Reste à vérifier » et par chapitre. Bouton « Importer un plan de travail ».
+- Contenu de séance : activités et TP du plan à cocher dans le déroulé, « Finir… » proposé quand une activité est faite en partie, et mêmes cases du plan pour le travail à faire. C'est le même devoir partout : contenu de séance, écran des devoirs, progression, vérification. L'ajout à la main reste possible.
+- Cases du plan : une ligne par date ; un texte modifié à la main n'est jamais réécrit ; confirmation avant de modifier un devoir déjà vérifié ; les devoirs recopiés entre demi-groupes restent liés ; un exercice retiré du plan reste décochable.
+- « Dupliquer une séance » entière, dans les deux sens : reprendre la séance d'une autre classe ou d'un autre groupe, ou copier vers plusieurs séances. Une séance déjà remplie n'est plus remplacée sans confirmation ; l'opération peut être annulée.
+- Protection des données : une même séance modifiée sur deux appareils, ou pendant que sa fenêtre est ouverte, est réunie au lieu d'être écrasée ; décaler la suite en fin d'année ne perd plus la dernière séance.
+- Correction : le bouton « Pas fait » du déroulé est de nouveau visible.
 
 ## 4.12.1 — 29 décembre 2026
 - Préparer le conseil de classe : six mots de « Mes mots » intégrés à la liste officielle (79 mots) : « difficultés à l'écrit », « difficultés en évaluation », « s'impliquer davantage en classe », « se donner les moyens de réussir », « continuer dans cette voie », « je compte sur vous ». Ils quittent « Mes mots » et restent cochés chez les élèves.

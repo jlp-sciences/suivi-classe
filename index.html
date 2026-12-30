@@ -164,7 +164,7 @@ button.pgblk.cur.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,trans
 .ctlist,.hwlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ctitem{border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
 .ctitem input{min-height:40px;flex:1 1 auto;min-width:0}
-.seg.mini{padding:3px;gap:2px;flex-wrap:nowrap}
+.seg.mini{padding:3px;gap:2px;flex-wrap:nowrap;width:auto;aspect-ratio:auto;overflow:visible;border-radius:12px} /* .mini seul : vignette de salle */
 .seg.mini button{min-height:36px;padding:0 9px;font-size:13px}
 .seg.mini button.st-done[aria-pressed="true"]{background:var(--g-pos);color:#fff;border-color:transparent}
 .seg.mini button.st-part[aria-pressed="true"]{background:var(--g-warn);color:#2B2000;border-color:transparent}
@@ -184,18 +184,20 @@ button.pgblk.cur.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,trans
 .hwform .check{flex:0 0 auto;white-space:nowrap;min-height:40px}
 .psep{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--surface-2);border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2)}
 .psep .btn{min-height:36px;font-size:14px}
-.prow{width:100%;display:grid;grid-template-columns:110px 80px 56px minmax(0,2.2fr) minmax(0,1.4fr) 110px;align-items:center;gap:0 12px;padding:8px 16px;border:none;border-top:1px solid var(--line);background:transparent;text-align:left;font-size:14px;min-height:52px}
-.prow .pi{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
-.prow .ph{display:flex;flex-direction:column;gap:2px;min-width:0}
-.prow .hwl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
-.prow .hwl b{color:var(--ink);font-weight:600}
-.prow .hwl.hwv b{color:#B07A12}
-.prow .ps{text-align:right;font-weight:600}
-.prow .ps.pos{color:var(--pos)}.prow .ps.warn{color:#B07A12}
+.prow,.phead{display:grid;grid-template-columns:172px repeat(3,minmax(0,1fr));gap:4px 18px;padding:10px 16px}
+.p3 .prow,.p3 .phead{grid-template-columns:172px repeat(2,minmax(0,1fr))}
+.phead{background:var(--surface-2);font-size:14px;font-weight:700;color:var(--ink)}
+.prow{width:100%;align-items:start;border:none;border-top:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-size:14px;min-height:52px}
+.prow .pnote{white-space:normal}.prow .pd,.prow .pcol{display:flex;flex-direction:column;gap:7px;min-width:0}.prow .pd{gap:4px;align-items:flex-start}.prow .pd>b{font-size:15px}
+.prow small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}.prow .pok{color:var(--pos)}
+.prow .pli{display:flex;align-items:flex-start;gap:8px;line-height:1.35}.prow .pli>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.prow .pli b{font-weight:600}
+.pbd{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.pbd.ok{background:var(--pos-soft);color:var(--pos-ink)}.pbd.todo{background:var(--warn-soft);color:var(--warn-ink)}.pbd.no{background:var(--neg-soft);color:var(--neg-ink)}.pbd.rep{background:color-mix(in srgb,var(--acc) 13%,var(--surface));color:var(--acc-ink)}
 .prow.is-cancel{opacity:.5}
 .prow.more{display:block;text-align:center;color:var(--acc);font-weight:600;min-height:44px}
 .st-part{color:#B07A12}.st-not{color:var(--neg)}
-@media (max-width:900px){.prow{grid-template-columns:90px 64px 44px minmax(0,1fr) 90px}.prow .ph{display:none}}
+@media (max-width:820px){.pview .phead{display:none}.pview .prow{grid-template-columns:minmax(0,1fr);gap:10px}.prow .pd{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px}.prow .pd small{margin:0}
+  .prow .pcol.none{display:none}.prow .pcol::before{content:attr(data-l);font-size:12.5px;font-weight:700;color:var(--muted)}}
 /* Onglets */
 .appbar{display:flex;align-items:center;gap:6px;padding:8px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex:none;min-height:56px;flex-wrap:wrap}
 .appbar .brand{display:flex;align-items:center;font-family:var(--serif);font-size:19px;font-weight:600;margin-right:14px}
@@ -1260,10 +1262,13 @@ button.wpill{cursor:pointer}
   .drail::-webkit-scrollbar{display:none}.drail .lbl{display:none}
   .drit{flex:none;padding:6px 10px}.drit .drt{width:auto}
 }
-.cpl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
-.cpl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
-.cpk{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;cursor:pointer}.cpk input{width:20px;height:20px;accent-color:var(--acc)}
-.cpl select{width:auto;max-width:100%}
+.dupl{display:grid;gap:8px;max-height:44vh;overflow:auto;flex:none}.dupo{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.dupo.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--surface))}.dupo>span{flex:1;min-width:0}.dupo small{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}.dupo select{width:auto;max-width:100%;margin-top:4px}
+.dupo i{flex:none;display:block;width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;color:#fff;font-style:normal;font-size:14px;line-height:16px;text-align:center}.dupo i.r{border-radius:50%;margin-top:2px}.dupo.on i{background:var(--acc);border-color:var(--acc)}.dupo.on i.r{box-shadow:inset 0 0 0 3px var(--surface)}
+.dupc{flex:none;background:none;border:0;padding:12px;margin:-10px -10px -10px -12px;cursor:pointer}
+.dupw{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--warn-soft);color:var(--warn-ink);font-size:14px;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+@media (max-width:700px){.dupl{max-height:none}.pfilt{width:100%;flex-wrap:nowrap}.pfilt button{flex:1 1 auto;padding:0 6px;font-size:13.5px}.ctsec .plr{flex-direction:column;gap:2px}.ctsec .plr>span{line-height:22px;width:auto}}
+.dupi{margin:0;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13.5px;line-height:1.5}
 /* 3.25 : colonne « agenda » du jour à côté de la séance (PC, tablette) */
 .drail{display:none}
 .dagenda{position:sticky;top:12px;width:230px;flex:none;margin-top:16px;max-height:calc(100vh - 180px);overflow:auto;scrollbar-width:thin}
@@ -1383,6 +1388,12 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .plf{display:flex;gap:8px;width:100%}.plf input{flex:1;min-width:0}
 .plx{list-style:none;margin:0;padding:0}.plx li{display:flex;align-items:center;gap:8px;font-weight:600}.plx span{flex:1}
 .hwp-go .g2{display:none}
+/* les mêmes cases dans « Contenu de la séance » (suit le thème) */
+.plct{display:flex;flex-direction:column;gap:8px;margin-top:4px}.plcr{display:flex;flex-wrap:wrap;gap:8px}.plman{margin:10px 0 0}
+.ctsec .plb{background:var(--surface);border-color:var(--line);padding:8px 12px 10px}.ctsec .plb h3{font-size:15.5px}.ctsec :is(.plr>span,.plpg,.plb h3 small){color:var(--muted)}
+.ctsec .plk{background:var(--surface);border-color:var(--line-2);color:var(--ink)}.ctsec .plk small{color:var(--muted)}
+.ctsec .plk.old{background:color-mix(in srgb,var(--pos) 9%,var(--surface));border-color:color-mix(in srgb,var(--pos) 40%,var(--surface))}.ctsec .plk.old small{color:var(--pos-ink,var(--pos))}
+.ctsec .plk.on{background:color-mix(in srgb,var(--acc) 12%,var(--surface));border-color:var(--acc);color:var(--acc-ink)}.ctsec .plk.on i{background:var(--acc);border-color:var(--acc)}
 /* importer et corriger un plan */
 .pliw{max-width:1200px;display:flex;flex-direction:column;gap:14px}.pliw .card{display:flex;flex-direction:column;gap:12px}
 #pli-tex{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;width:100%}
@@ -3835,10 +3846,15 @@ async function runSelfTests() {
       V = {name: 'today', tab: 'prog', pcid: 'tA', pg: 'tout', pAll: true};
       let p = html(viewProg());
       ok(p.querySelector('.prow.has-eval .btag.ev'), 'évaluation : cadre et étiquette ÉVAL');
-      ok([...p.querySelectorAll('.hwv')].some(x => /À vérifier/.test(x.textContent)), 'travail encore à vérifier affiché');
+      const cell = (k, l) => p.querySelector(`[data-key="${k}"] [data-l="${l}"]`).textContent;
+      ok(/devoir progression/.test(cell(We.key, 'À vérifier')) && /à vérifier/.test(cell(We.key, 'À vérifier')) && /devoir progression/.test(cell(Ta.key, 'À faire pour la suite')), 'même devoir : à faire à la séance où il est donné, à vérifier à la suivante');
+      ok(/Contrôle/.test(cell(We.key, 'Fait en classe')), 'fait en classe : déroulé affiché');
       setHwSt(We, d0.mk, {v: 1}); p = html(viewProg());
-      ok(![...p.querySelectorAll('.hwv')].some(x => /devoir progression/.test(x.textContent) && x.closest('[data-key="' + We.key + '"]')), 'travail vérifié masqué dans la Progression');
-      ok(!p.textContent.includes('Vérifié ✓'), 'aucune ligne « Vérifié »');
+      ok(/✓ vérifié/.test(cell(We.key, 'À vérifier')), 'travail vérifié : marqué dans la séance');
+      V.pf = 'todo'; p = html(viewProg()); ok(!p.querySelector(`[data-key="${We.key}"]`) && !p.querySelector(`[data-key="${Ta.key}"]`), 'filtre « Reste à vérifier » : tout est vérifié, rien à afficher');
+      V.pf = 'hw'; p = html(viewProg()); ok(p.querySelector(`[data-key="${Ta.key}"]`) && !p.querySelector('[data-l="Fait en classe"]'), 'filtre « Devoirs seulement »');
+      V.pf = null; V.pcf = 1; p = html(viewProg()); ok(p.querySelector(`[data-key="${We.key}"]`) && !p.querySelector(`[data-key="${Ta.key}"]`), 'filtre par chapitre'); V.pcf = null;
+      ok(p.querySelector('[data-act="pli-open"]'), 'import d\'un plan de travail depuis la Progression');
       setHwSt(We, d0.mk, null); delete DB.content[Ta.key]; delete DB.content[We.key];
     });
 
@@ -4005,7 +4021,7 @@ async function runSelfTests() {
           if (g1) { DB.content[g1.key] = {ch: 3, items: [{id: 'i1', type: 'tp', label: 'TP 3', st: 'done', rep: '2026-01-01'}], hw: [{id: 'h1', kind: 'autre', text: 'exos', due: '2030-01-01', dueKey: 'x', ln: 'L'}], note: 'n', ready: true};
             const tg = copyTargets(g1, c0.id), o = tg.find(x => x.c.id === c0.id && x.g !== g1.group);
             ok(!!o && o.list.every(y => y.date >= g1.date), 'copie : l\'autre groupe de la même classe est proposé, séances suivantes');
-            if (o && o.list[0]) { const to = (o.def || o.list[0]).key; copyContent(g1.key, to); const r = DB.content[to];
+            if (o && o.list[0]) { const to = (o.def || o.list[0]).key; DB.content[to] = dupContent(DB.content[g1.key], {key: g1.key, cid: c0.id}, {key: to, cid: o.c.id}); const r = DB.content[to];
               eq([r.ch, r.items[0].label, r.items[0].st, 'rep' in r.items[0], r.hw[0].text, 'due' in r.hw[0], 'ln' in r.hw[0], r.note, !!r.ready], [3, 'TP 3', 'prev', false, 'exos', false, false, 'n', false], 'copie : chapitre, activités, travail (date recalée), commentaire ; ni « prête » ni coches'); } } } }
       { const s0 = DB.students[0], n = obsOf(s0.id).length; DB.obs.push({id: 'zz', sid: s0.id, cid: s0.cid, date: todayStr(), cat: 'ras', t: 1});
         ok(obsOf(s0.id).length === n + 1, 'cache des observations : une nouvelle observation est prise en compte tout de suite');
@@ -4112,6 +4128,51 @@ async function runSelfTests() {
           r = two(base, {...base, hw: [...base.hw, H('t', 'T')]}, {...base, hw: [...base.hw, H('o', 'O')]}, true); eq(T(r), 'A,B,T,O', '… premier échange après la mise à jour : rien n\'est perdu');
           delete DB.content[k]; }
       } finally { SM = sm0; TRASH = tr0; }
+    });
+    await group('Tout est lié : cases du plan, contenu de séance, demi-groupes', () => {
+      const c = DB.classes.find(x => levelOf(x) && new Set(classSessions(x.id).map(y => y.group)).size > 2), lvl = levelOf(c), sv = JSON.stringify([DB.content, DB.chapters, DB.plans, DB.hwSt]), v0 = V, cf = window.confirm;
+      const L = classSessions(c.id).filter(x => !x.cancelled && !x.extra && x.date >= todayStr()), a = L.find(x => x.group !== 'all' && otherGroupSession({...x, cid: c.id})); if (!a) return; const S = {...a, cid: c.id}, og = otherGroupSession(S);
+      const tx = k => ((DB.content[k] || {}).hw || []).map(h => h.text), proj = () => { CT = null; closeLayer(); V = {name: 'hwproj', cid: c.id, key: a.key, pch: 2, rg: true, z: 1}; };
+      let asked = 0; window.confirm = () => { asked++; return true; };
+      try {
+        DB.content = {}; DB.hwSt = {}; const R = parsePlanTex(String.raw`\titrechapitre{2}{T}{}{Plan de travail}\begin{plantravail}\partie{A}{Activité 1}{\ex{1}{10} \ex{2}{10}}{\ex{3}{11}}{}\partie{B}{TP 1}{\ex{4}{12}}{}{}\end{plantravail}`); planSave(lvl, 2, R.t, R.parts); SESS_CACHE = {};
+        /* cocher dans le contenu de séance = cocher à l'écran */
+        openContent(S); CT.data.ch = 2; renderContent(); plItToggle('tx:TP 1'); CT.data.items[0].st = 'part'; plToggle('fin', 'tx:TP 1'); plToggle('exo', 'ex:1:10');
+        eq([CT.data.items.map(i => i.type + ':' + i.label), CT.data.hw.map(h => h.text), !!DB.content[a.key]], [['tp:TP 1'], ['Finir le TP 1', 'Ex. 1 p. 10'], false], 'contenu de séance : activité et devoirs du plan, dans le brouillon seulement');
+        ok($('#layer [data-act="pl-t"][data-id="ex:1:10"]').getAttribute('aria-checked') === 'true' && $('#layer [data-act="pl-it"][data-id="tx:TP 1"]').getAttribute('aria-checked') === 'true', 'contenu de séance : cases cochées');
+        const far = L.filter(x => x.date > a.date && compat(x.group, a.group))[1]; CT.pdue = far.key; plToggle('exo', 'ex:2:10'); eq(CT.data.hw.filter(h => h.pl.c === 'exo').map(h => [h.text, h.dueKey || '']), [['Ex. 1 p. 10', ''], ['Ex. 2 p. 10', far.key]], 'une ligne par date');
+        plToggle('exo', 'ex:2:10'); CT.other = false; saveContent(); proj();
+        ok(plLine(plCtx(), 'exo', 2, 'ex:1:10') && plLine(plCtx(), 'fin', 2, 'tx:TP 1'), 'enregistré : coché aussi à l\'écran des devoirs');
+        plToggle('exo', 'ex:1:10'); openContent(S); ok(!CT.data.hw.some(h => h.pl.c === 'exo'), 'décoché à l\'écran : décoché dans le contenu de séance'); proj();
+        /* texte modifié à la main */
+        plToggle('exo', 'ex:1:10'); const h = DB.content[a.key].hw.find(x => x.pl.c === 'exo'); hwOwnText(h, 'Ex. 1 p. 10, question 1 seulement'); plToggle('exo', 'ex:3:11');
+        eq(tx(a.key).slice(1), ['Ex. 1 p. 10, question 1 seulement', 'Ex. 3 p. 11'], 'texte modifié à la main : jamais réécrit'); asked = 0; plToggle('exo', 'ex:1:10'); eq([asked, tx(a.key).slice(1)], [0, ['Ex. 3 p. 11']], '… et retiré en entier quand on le décoche');
+        /* vérifié */
+        DB.hwSt[DB.content[a.key].hw[1].id + '@' + far.key] = {v: 1}; plToggle('exo', 'ex:4:12'); eq(tx(a.key).slice(1), ['Ex. 3 p. 11', 'Ex. 4 p. 12'], 'devoir déjà vérifié : l\'ajout va sur une nouvelle ligne');
+        window.confirm = () => { asked++; return false; }; plToggle('exo', 'ex:3:11'); eq([asked, tx(a.key).length], [1, 3], 'devoir déjà vérifié : confirmation avant de le retirer'); window.confirm = () => true; DB.hwSt = {};
+        /* demi-groupes */
+        openContent(S); CT.other = false; ACT['hw-copy']({dataset: {i: '1'}}); proj(); eq(tx(og.key), ['Ex. 3 p. 11'], 'recopié pour l\'autre groupe'); plToggle('exo', 'ex:2:10');
+        eq([tx(a.key)[1], tx(og.key)], ['Ex. 2 p. 10 et ex. 3 p. 11', ['Ex. 2 p. 10 et ex. 3 p. 11']], 'cocher à l\'écran : la copie liée suit'); plToggle('exo', 'ex:2:10'); plToggle('exo', 'ex:3:11'); eq(tx(og.key), [], '… et disparaît avec l\'original');
+        /* retiré du plan, séance annulée */
+        plToggle('exo', 'ex:3:11'); planOf(lvl, 2).p[0].c[2] = []; ok(/Absent du plan actuel/.test(planPanel()) && /data-id="ex:3:11"/.test(planPanel()), 'exercice retiré du plan : toujours décochable');
+        DB.cancelled[a.key] = true; SESS_CACHE = {}; ok(plGiven(c.id, far.key, 2).has('exo|ex:3:11'), 'séance annulée ensuite : le devoir reste marqué « donné »'); delete DB.cancelled[a.key];
+        eq([{type: 'tp', label: '1'}, {type: 'tp', label: 'TP 1 : densité'}, {type: 'tp', label: 'TP 12'}, {type: 'corr', label: 'TP 1'}].map(i => itIs(i, 'tx:TP 1')), [true, true, false, false], 'TP saisi à la main : reconnu dans le plan');
+      } finally { [DB.content, DB.chapters, DB.plans, DB.hwSt] = JSON.parse(sv); delete DB.cancelled[a.key]; V = v0; CT = null; closeLayer(); window.confirm = cf; SESS_CACHE = {}; }
+    });
+    await group('Dupliquer une séance', () => {
+      const c = DB.classes.find(x => levelOf(x) && new Set(classSessions(x.id).map(y => y.group)).size > 2), sv = JSON.stringify(DB.content), v0 = V, L = classSessions(c.id).filter(x => !x.cancelled && !x.extra && x.date >= todayStr()), gs = [...new Set(L.map(x => x.group))].filter(g => g !== 'all'); if (gs.length < 2) return;
+      const A = L.filter(x => x.group === gs[0]), B = L.filter(x => x.group === gs[1]), a = A[0], b = B.find(x => x.date >= a.date), at = {key: a.key, cid: c.id}, to = {key: b.key, cid: c.id}, near = (x, l) => l.filter(y => y.date > x.date && compat(y.group, x.group) && !y.cancelled);
+      try {
+        DB.content = {}; const due = near(a, L)[1], sc = {ch: 2, items: [{id: 'i', type: 'tp', label: 'TP 1', st: 'done', graded: true}], hw: [{id: 'h', ln: 'h', kind: 'autre', text: 'X'}, {id: 'h2', kind: 'autre', text: 'Y', due: due.date, dueKey: due.key}], rang: [{id: 'r', label: 'Fiche', dp: 'exo'}], ev: [{id: 'e', label: 'DS', date: due.date}], pmsg: 'M', note: 'N', ready: true, chk: [{id: 'k', text: 'classeur'}]};
+        const n = dupContent(sc, at, to), i = classSessions(c.id).filter(x => !x.cancelled), exp = i.slice(i.findIndex(x => x.key === b.key) + 1).filter(x => compat(x.group, b.group)), k = i.slice(i.findIndex(x => x.key === a.key) + 1).filter(x => compat(x.group, a.group)).findIndex(x => x.key === due.key);
+        eq([n.ch, n.items[0].st, n.hw[0].ln, n.rang.length, n.pmsg, n.note, n.ready, n.chk, n.ev], [2, 'prev', undefined, 1, 'M', 'N', undefined, undefined, undefined], 'tout est copié, sauf états, vérifications et évaluations annoncées');
+        eq([n.hw[0].dueKey, n.hw[1].dueKey], [undefined, exp[k].key], 'dates du travail à faire recalculées pour le groupe d\'arrivée');
+        const dst = {ch: 1, items: [], hw: [{id: 'z', kind: 'autre', text: 'DÉJÀ LÀ'}], chk: [{id: 'q', text: 'cahier'}]}; const j = dupInto(jclone(dst), n, false), rp = dupInto(jclone(dst), dupContent(sc, at, to), true);
+        eq([j.ch, j.hw.map(h => h.text), j.chk.length], [1, ['DÉJÀ LÀ', 'X', 'Y'], 1], 'séance déjà remplie : ajouté à la suite'); eq([rp.ch, rp.hw.map(h => h.text), rp.chk.length], [2, ['X', 'Y'], 1], '« Remplacer » : le travail à vérifier reste');
+        DB.content[a.key] = sc; SESS_CACHE = {}; V = {name: 'today', tab: 'prog', pcid: c.id}; dupOpen(b.key, c.id); eq([DUP.mode, DUP.grp], ['from', c.id + '|' + gs[0]], 'séance vide : on propose de reprendre celle de l\'autre groupe'); dupGo(); eq(DB.content[b.key].hw.map(h => h.text), ['X', 'Y'], 'reprendre une séance');
+        dupOpen(a.key, c.id); ok(DUP.mode === 'to' && DUP.t.every(x => !x.on || !sesFilled(x.key)), 'séance remplie : copier vers, jamais coché d\'office sur une séance remplie');
+        const oth = DB.classes.find(x => levelOf(x) !== levelOf(c)), o = oth && classSessions(oth.id)[0]; if (o) { const z = dupContent({...sc, hw: [{...sc.hw[0], pl: {c: 'exo', n: 2, i: []}}]}, at, {key: o.key, cid: oth.id}); eq([z.ch, z.hw[0].text, z.hw[0].pl], [null, 'X', undefined], 'autre niveau : sans chapitre ni lien avec le plan'); }
+      } finally { DB.content = JSON.parse(sv); V = v0; DUP = null; closeModal(); SESS_CACHE = {}; }
     });
     await group('Contenu de séance : rien ne se perd', () => {
       const c = DB.classes.find(x => x.name === '2de 5') || DB.classes[0], l = classSessions(c.id).filter(x => !x.cancelled), last = l[l.length - 1], tr = l.filter(x => x.group === last.group), sv = JSON.stringify(DB.content), H = (id, t) => ({id, kind: 'autre', text: t});
@@ -5676,7 +5737,7 @@ function renderContentInner() {
     return `<li class="ctitem"><div class="row" style="gap:8px;flex-wrap:nowrap">${ityChip(it.type)}
       <input type="text" id="ct-l-${i}" value="${esc(it.label || '')}" placeholder="Intitulé (facultatif)" data-inp="ct-label" data-i="${i}" aria-label="Intitulé">
       <button type="button" class="btn icon-btn ghost" data-act="ct-del" data-i="${i}" aria-label="Retirer">${ICON.close}</button></div>
-      <div class="row" style="gap:8px">${stSeg}${it.type === 'tp' || it.type === 'act' ? `<label class="gradebox"><input type="checkbox" data-act="ct-graded" data-i="${i}" ${it.graded ? 'checked' : ''}> Noté</label>` : ''}</div>${rep}</li>`;
+      <div class="row" style="gap:8px">${stSeg}${it.type === 'tp' || it.type === 'act' ? `<label class="gradebox"><input type="checkbox" data-act="ct-graded" data-i="${i}" ${it.graded ? 'checked' : ''}> Noté</label>` : ''}</div>${rep}${started ? plCtFin(it) : ''}</li>`;
   }).join('');
   const og = otherGroupSession(s);
   const lnk = h => { if (!og) return ''; const cp = h.ln && hwLinked(s.cid, h.ln, s.key);
@@ -5702,12 +5763,20 @@ function renderContentInner() {
           <div class="row" style="gap:6px"><input type="text" id="chk-text" placeholder="Autre : classeur, correction signée, fiche à rendre…" style="flex:1 1 260px;width:auto" aria-label="Travail à vérifier (texte libre)"><button type="button" class="btn" data-act="chk-add" data-k="text">Ajouter</button></div>
         </div>
         <p class="small muted" style="margin:0">Les ajouts et les reports sont enregistrés tout de suite.</p></section>`;
-  const nextAny = nextSession(s.cid, s.key, s.group, false);
+  /* séances où le travail peut être rendu : la suivante, ou l'une des quinze d'après */
+  const dueOpts = cur => {
+    const list = classSessions(s.cid), k = list.findIndex(x => x.key === s.key);
+    const after = (k >= 0 ? list.slice(k + 1) : list.filter(x => x.date > s.date)).filter(x => !x.cancelled && compat(x.group, s.group)).slice(0, 16);
+    if (!after.length) return '<option value="next">Pour la séance suivante</option>';
+    return after.map((x, n) => `<option value="${n ? x.key : 'next'}" ${cur === (n ? x.key : 'next') || (!n && cur === x.key) ? 'selected' : ''}>${n ? '' : 'Séance suivante : '}${cap(dayShort(x.date))}${x.start !== '99:99' ? ', ' + fmtT(x.start) : ''}${x.group === 'all' && s.group !== 'all' ? ' (classe entière)' : ''}</option>`).join('');
+  };
+  const plItems = plCtItems(), plHw = plCtHw(dueOpts(CT.pdue || 'next'));
   const other = otherGroupSession(s);
   $('#layer').innerHTML = `<div class="scrim" data-act="ct-close"></div>
   <aside class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="ct-t">
     <div class="scroll">
       <div class="hd"><div style="flex:1 1 200px;min-width:0"><h2 id="ct-t">Contenu de la séance</h2><div class="small muted">${dot(c)} ${esc(c.name)}${s.group !== 'all' ? ' · ' + s.group : ''} · ${fmtLong(s.date)}${s.label ? ', ' + esc(s.label) : ''}</div></div>
+        <button class="btn" data-act="dup-open" data-key="${s.key}" data-cid="${s.cid}">${ICON_COPY}Dupliquer une séance</button>
         <button class="btn icon-btn ghost" data-act="ct-close" aria-label="Fermer">${ICON.close}</button></div>
       ${progressHTML({key: s.key, cid: s.cid, group: s.group, date: s.date}, true)}
       <section class="ctsec" style="--sc:var(--sc-ch)"><h3 class="sech">Chapitre <span class="sub">· liste ${esc(chapScope(lvl))}</span></h3>
@@ -5715,21 +5784,18 @@ function renderContentInner() {
         ${d.ch != null ? `<label class="f" for="ct-title" style="margin-top:8px;display:block">Titre du chapitre ${d.ch} <span class="muted" style="font-weight:400">(facultatif)</span><input style="margin-top:6px" type="text" id="ct-title" value="${esc(title)}" data-inp="ct-title" placeholder="ex. La matière et ses trois états"></label>` : ''}</section>
       ${chkSec}
       <section class="ctsec" style="--sc:var(--sc-de)"><h3 class="sech">Déroulé de la séance</h3>
+        ${plItems}
         ${items ? `<ul class="ctlist">${items}</ul>` : '<p class="small muted" style="margin:6px 0">Ajoutez un ou plusieurs éléments.</p>'}
-        <div class="row" style="gap:6px;margin-top:6px">${ITYPES.map(([key, l, col]) => `<button type="button" class="btn addty" style="--tc:${col}" data-act="ct-add" data-t="${key}">+ ${l}</button>`).join('')}</div></section>
+        ${plItems ? '<p class="small muted plman">Ou à la main</p>' : ''}<div class="row" style="gap:6px;margin-top:6px">${ITYPES.map(([key, l, col]) => `<button type="button" class="btn addty" style="--tc:${col}" data-act="ct-add" data-t="${key}">+ ${l}</button>`).join('')}</div></section>
       <section class="ctsec" style="--sc:var(--sc-hw)"><h3 class="sech">Travail à faire <span class="sub">· donné aux élèves</span></h3>
         ${hws ? `<ul class="hwlist">${hws}</ul>` : ''}
+        ${plHw}${plHw ? '<p class="small muted plman">Ou à la main</p>' : ''}
         <div class="hwform">
           <select id="hw-kind" data-chg="hw-kind" aria-label="Type de devoir">${HWKINDS.map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
           ${fields}
         </div>
         <div class="row" style="gap:8px;margin-top:6px">
-          <select id="hw-due" aria-label="Pour quand" style="width:auto">${(() => {
-            const list = classSessions(s.cid), k = list.findIndex(x => x.key === s.key);
-            const after = (k >= 0 ? list.slice(k + 1) : list.filter(x => x.date > s.date)).filter(x => !x.cancelled && compat(x.group, s.group)).slice(0, 16);
-            if (!after.length) return '<option value="next">Pour la séance suivante</option>';
-            return after.map((x, n) => `<option value="${n ? x.key : 'next'}" ${CT.hw.due === (n ? x.key : 'next') || (!n && CT.hw.due === x.key) ? 'selected' : ''}>${n ? '' : 'Séance suivante : '}${cap(dayShort(x.date))}${x.start !== '99:99' ? ', ' + fmtT(x.start) : ''}${x.group !== 'all' && x.group !== s.group ? '' : ''}${x.group === 'all' && s.group !== 'all' ? ' (classe entière)' : ''}</option>`).join('');
-          })()}</select>
+          <select id="hw-due" aria-label="Pour quand" style="width:auto">${dueOpts(CT.hw.due)}</select>
           ${CT.hw.edit != null ? '<button type="button" class="btn ink" data-act="hw-add">Enregistrer le devoir</button><button type="button" class="btn ghost" data-act="hw-cancel">Annuler</button>' : '<button type="button" class="btn" data-act="hw-add">Ajouter le devoir</button>'}</div></section>
       <section class="ctsec" style="--sc:var(--sc-de)"><h3 class="sech">Documents distribués <span class="sub">· à ranger dans le classeur</span></h3>
         ${(d.rang || []).length ? `<ul class="rglist">${d.rang.map((r, i) => `<li><span class="rgl">${esc(r.label)}</span><select data-chg="ct-rp" data-i="${i}" aria-label="Partie du classeur" style="width:auto">${CL_PARTS.map(([k, l]) => `<option value="${k}" ${(r.part || r.dp) === k ? 'selected' : ''}>Partie ${esc(l)}</option>`).join('')}</select><button type="button" class="btn icon-btn ghost" data-act="ct-rx" data-i="${i}" aria-label="Retirer">${ICON.close}</button></li>`).join('')}</ul>` : ''}
@@ -5821,45 +5887,51 @@ function viewProg() {
   /* séance en cours, sinon la prochaine */
   const ongoing = list.find(s => !s.cancelled && s.date === t && s.start !== '99:99' && nowMin() >= tMin(s.start) && nowMin() < tMin(s.end));
   const hi = ongoing || fut.find(s => !s.cancelled) || null;
+  /* une seule vue : à vérifier, fait en classe, à faire ; tout se lit dans les séances, rien n'est enregistré à part */
+  const f = ['hw', 'todo'].includes(V.pf) ? V.pf : 'all', chf = V.pcf == null ? null : +V.pcf;
+  const dueOf = new Map(), dueById = new Map(), notDone = new Map();
+  all.forEach(s => { if (s.cancelled) return; const l = hwDueAt({...s, cid: c.id}); dueOf.set(s.key, l); l.forEach(d => d.mkAll.forEach(mk => { const id = mk.slice(0, mk.lastIndexOf('@')); if (!dueById.has(id)) dueById.set(id, []); dueById.get(id).push({ok: d.ok, rep: d.rep, date: s.date}); })); });
+  DB.obs.forEach(o => { if (o.cid === c.id && o.cat === 'devoir') notDone.set(o.ses, (notDone.get(o.ses) || 0) + 1); });
+  const keep = s => { const ct = DB.content[s.key], due = dueOf.get(s.key) || []; if (chf != null && (!ct || ct.ch !== chf)) return false; return f === 'all' || (f === 'todo' ? due.some(d => !d.ok) : due.length > 0 || !!(ct && ct.hw.length) || movedAway({...s, cid: c.id}).length > 0); };
+  const bdg = (k, t) => `<span class="pbd ${k}">${t}</span>`, OK = bdg('ok', '✓ vérifié'), TODO = bdg('todo', 'à vérifier'), moved = d => bdg('rep', 'reporté' + (d ? ' au ' + esc(dayShort(d)) : ''));
+  const line = (main, sub, b, cl) => `<span class="pli ${cl || ''}"><span><b>${main}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${b || ''}</span>`;
+  const IST = {done: ['ok', 'Fait'], part: ['todo', 'En partie'], not: ['no', 'Pas fait']};
   const row = s => {
-    const ct = DB.content[s.key], st = sesStarted(s);
-    let status = '', cl = 'muted';
-    if (s.cancelled) status = 'Annulé';
-    else if (!ct || !ct.items.length) status = st ? 'Non renseigné' : 'Non préparé';
-    else if (!st) { status = ct.ready ? 'Prête' : s.date === t ? "Aujourd'hui" : 'Prévu'; if (ct.ready) cl = 'pos'; }
-    else { const sts = ct.items.map(i => i.st); status = sts.every(x => x === 'done') ? 'Fait' : sts.some(x => x === 'not' || x === 'part') ? (sts.every(x => x === 'not') ? 'Pas fait' : 'En partie') : 'À renseigner'; cl = status === 'Fait' ? 'pos' : status === 'À renseigner' ? 'muted' : 'warn'; }
-    const items = ct ? ct.items.map(it => `${ityChip(it.type)}${it.label ? ' <span>' + esc(it.label) + '</span>' : ''}${st && it.st && it.st !== 'done' && it.st !== 'prev' ? ` <span class="small st-${it.st}">(${it.st === 'part' ? 'en partie' : 'pas fait'})</span>` : ''}`).join(' ') : '';
-    const given = ct && ct.hw.length ? ct.hw.map(h => `<span class="hwl"><b>${cap(esc(hwDueLabel(h, s, c.id, s.group)))}</b> : ${esc(hwText(h))}</span>`).join('') : '';
-    /* seul ce qui reste à vérifier est affiché (le vérifié est visible en ouvrant la séance) */
-    const due = s.cancelled ? '' : hwDueAt({...s, cid: c.id}).filter(d => !d.ok).map(d => `<span class="hwl hwv"><b>À vérifier</b> : ${esc(hwText(d.h))}</span>`).join('');
-    const hw = given + due;
-    const note = ct && ct.note ? `<span class="pnote">${esc(ct.note)}</span>` : '';
-    const now = hi && s.key === hi.key;
-    const ev = !s.cancelled && hasEval(ct), gr = !s.cancelled && !ev && isGraded(ct);
+    const ct = DB.content[s.key], st = sesStarted(s), S = {...s, cid: c.id}, now = hi && s.key === hi.key, ev = !s.cancelled && hasEval(ct), gr = !s.cancelled && !ev && isGraded(ct), nd = notDone.get(s.key);
+    const due = (dueOf.get(s.key) || []).map(d => line(esc(hwText(d.h)), dueMeta(d), d.ok ? OK : TODO, d.ok ? '' : 'hwv')).concat(movedAway(S).map(m => line(esc(m.text), '', moved(m.to)))).join('');
+    const given = ct ? ct.hw.map((h, i) => { const l = dueById.get(h.id || s.key + '#' + i) || [], r = l.find(x => x.rep);
+      return line(esc(hwText(h)), hwDueLabel(h, s, c.id, s.group), !l.length ? '' : l.every(x => x.ok) ? OK : r ? moved(r.date) : TODO); }).join('') : '';
+    const items = ct ? ct.items.map(it => { const x = !st ? ['', 'Prévu'] : IST[it.st] || ['', 'À renseigner']; return `<span class="pli"><span>${ityChip(it.type)}${it.label ? ` <b>${esc(it.label)}</b>` : ''}${it.graded && (it.type === 'tp' || it.type === 'act') ? ' <span class="btag gr">NOTÉ</span>' : ''}${it.rep ? `<small>reporté au ${esc(dayShort(it.rep))}</small>` : ''}</span>${s.cancelled ? '' : bdg(x[0], x[1])}</span>`; }).join('') : '';
+    const col = (l, h, k) => `<span class="pcol ${k || ''}${h ? '' : ' none'}" data-l="${l}">${h || '<span class="small muted">—</span>'}</span>`;
     return `<button class="prow ${s.cancelled ? 'is-cancel' : ''} ${now ? 'is-now' : ''} ${ev ? 'has-eval' : ''} ${gr ? 'has-graded' : ''}" data-act="prog-open" data-key="${s.key}">
-      <span class="pd">${now ? `<span class="nowtag">${ongoing ? 'En cours' : s.date === t ? "Aujourd'hui" : 'Prochaine'}</span>` : ''}${cap(fmtMemo('w' + s.date, () => parseD(s.date).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})))}${s.start !== '99:99' ? '<br><span class="small muted">' + fmtT(s.start) + '</span>' : ''}${ev ? '<br><span class="btag ev">ÉVAL</span>' : gr ? '<br><span class="btag gr">NOTÉ</span>' : ''}</span>
-      <span class="pg">${s.group === 'all' ? '<span class="chip neu">Entière</span>' : `<span class="chip neu">${s.group}</span>`}</span>
-      <span class="pc small">${ct && ct.ch != null ? 'Ch. ' + ct.ch : '—'}</span>
-      <span class="pi">${items || (note ? '' : '<span class="small muted">—</span>')}${note}</span>
-      <span class="ph small muted">${hw}</span>
-      <span class="ps small ${cl}">${status}${DB.appr[s.key] ? '<br>' + apprChip(s.key) : ''}</span></button>`;
+      <span class="pd">${now ? `<span class="nowtag">${ongoing ? 'En cours' : s.date === t ? "Aujourd'hui" : 'Prochaine'}</span>` : ''}<b>${cap(dayShort(s.date))}</b>
+        <small>${[s.start !== '99:99' ? fmtT(s.start) : '', s.group === 'all' ? 'Entière' : s.group, ct && ct.ch != null ? 'Ch. ' + ct.ch : ''].filter(Boolean).join(' · ')}</small>
+        ${ev ? '<span class="btag ev">ÉVAL</span>' : gr ? '<span class="btag gr">NOTÉ</span>' : ''}${s.cancelled ? '<small>Annulé</small>' : ''}${!st && ct && ct.ready ? '<small class="pok">Séance prête ✓</small>' : ''}${DB.appr[s.key] ? apprChip(s.key) : ''}${nd ? `<small>${plural(nd, 'élève', 'élèves')} : non fait</small>` : ''}</span>
+      ${col('À vérifier', due)}
+      ${f === 'all' ? col('Fait en classe', items + (ct && ct.note ? `<span class="pnote">${esc(ct.note)}</span>` : '') || (s.cancelled ? '' : `<span class="small muted">${st ? 'Non renseigné' : 'Non préparé'}</span>`)) : ''}
+      ${col('À faire pour la suite', given)}</button>`;
   };
-  const trackOk = V.pg !== 'tout';
-  const segs = [...opts.map(g => [g, g === 'all' ? 'Classe entière' : g]), ['tout', 'Toutes les séances']];
+  const trackOk = V.pg !== 'tout' && f === 'all' && chf == null, P = past.filter(keep), F = fut.filter(keep), short = f === 'all' && chf == null && !V.pAll && P.length > 6;
+  const segs = [...opts.map(g => [g, g === 'all' ? 'Classe entière' : g]), ['tout', 'Toutes les séances']], chs = chaptersOf(lvl).slice().sort((a, b) => a.n - b.n);
+  const seg = (act, l, cur, lbl) => `<div class="seg${act === 'prog-f' ? ' pfilt' : ''}" role="group" aria-label="${lbl}">${l.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${x}</button>`).join('')}</div>`;
   return `${tabBar('prog')}
   <main class="main"><div class="wrap" style="max-width:1300px">
     ${classChips(DB.classes, c.id, 'prog-c')}
-    <div class="row"><div class="seg" role="group" aria-label="Séances">${segs.map(([v, l]) => `<button type="button" data-act="prog-g" data-v="${v}" aria-pressed="${V.pg === v}">${l}</button>`).join('')}</div>
+    <div class="row">${segs.length > 2 ? seg('prog-g', segs, V.pg, 'Séances') : ''}
       <span class="small muted">En cours : <strong style="color:var(--ink)">${lastCh ? esc(chapterLabel(lvl, DB.content[lastCh.key].ch)) : '—'}</strong></span>
       <span class="grow" style="flex:1"></span>
-      <button class="btn" data-act="chap-open" data-lvl="${esc(lvl)}">Chapitres</button>
+      <button class="btn" data-act="pli-open" data-lvl="${esc(lvl)}" data-n="">Importer un plan de travail</button>
+      <button class="btn" data-act="chap-open" data-lvl="${esc(lvl)}">Chapitres et plans</button>
       <button class="btn" data-act="prog-export">${ICON.down}Exporter</button></div>
-    <section class="card stable-card">
+    <div class="row">${seg('prog-f', [['all', 'Tout'], ['hw', 'Devoirs seulement'], ['todo', 'Reste à vérifier']], f, 'Afficher')}
+      <select data-chg="prog-ch" id="prog-ch" aria-label="Chapitre" style="width:auto"><option value="">Tous les chapitres</option>${chs.map(x => `<option value="${x.n}" ${x.n === chf ? 'selected' : ''}>Ch. ${x.n}${x.t ? ' : ' + esc(x.t) : ''}</option>`).join('')}</select></div>
+    <section class="card stable-card pview ${f === 'all' ? '' : 'p3'}">
+      <div class="phead" aria-hidden="true"><span>Séance</span><span>À vérifier</span>${f === 'all' ? '<span>Fait en classe</span>' : ''}<span>À faire pour la suite</span></div>
       <div class="psep"><span>Séances passées</span></div>
-      ${past.length > 6 && !V.pAll ? `<button class="prow more" data-act="prog-all">Voir les ${past.length - 6} séances plus anciennes</button>` : ''}
-      ${(V.pAll ? past : past.slice(-6)).map(row).join('') || '<p class="small muted" style="padding:10px 16px;margin:0">Aucune séance passée.</p>'}
+      ${short ? `<button class="prow more" data-act="prog-all">Voir les ${P.length - 6} séances plus anciennes</button>` : ''}
+      ${(short ? P.slice(-6) : P).map(row).join('') || '<p class="small muted" style="padding:10px 16px;margin:0">Aucune séance passée à afficher.</p>'}
       <div class="psep"><span>À venir</span><span class="grow" style="flex:1"></span>${trackOk && fut.length ? '<button class="btn" data-act="prog-shift">Décaler la suite d\'une séance</button>' : ''}</div>
-      ${fut.map(row).join('') || '<p class="small muted" style="padding:10px 16px;margin:0">Aucune séance à venir.</p>'}
+      ${F.map(row).join('') || '<p class="small muted" style="padding:10px 16px;margin:0">Aucune séance à venir à afficher.</p>'}
     </section>
     <p class="small muted" style="margin:0">Toucher une séance : voir ou préparer son contenu. « Décaler la suite » laisse vide la prochaine séance et fait glisser tout le prévu d'une séance.</p>
   </div></main>`;
@@ -6046,7 +6118,7 @@ function hubContent(list, s, ses) {
   return `<section class="card hmain ${cur ? 'is-cur' : ''}">
     <div class="hhead"><div class="hhd"><span class="hrel">${hubRel(list, s, ses)}${s.group !== 'all' ? ' · ' + s.group : ''}</span><strong>${cap(fmtDay(s.date))}</strong><span class="small muted">${esc(s.label || '')}</span></div>
       <span class="grow"></span>${apprChip(s.key)}${cur ? '' : `<button class="btn" data-act="pg-step" data-key="${ses.key}" data-home="1">Revenir à cette séance</button>`}
-      ${ct && !ctEmpty(ct) && copyTargets(s, ses.cid).length ? `<button class="btn icon-btn" data-act="cp-open" data-key="${s.key}" aria-label="Copier ce contenu vers une autre séance" title="Copier vers…">${ICON_COPY}</button>` : ''}
+      <button class="btn icon-btn" data-act="dup-open" data-key="${s.key}" data-cid="${ses.cid}" aria-label="Dupliquer une séance" title="Dupliquer une séance">${ICON_COPY}</button>
       <button class="btn ${cur ? 'primary' : ''} icon-btn" data-act="pg-edit" data-key="${s.key}" aria-label="Modifier cette séance" title="Modifier">${ICON.edit}</button></div>
     <h2 class="hch">${ct && ct.ch != null ? esc(chapterLabel(lvl, ct.ch)) : '<span class="muted">Chapitre non renseigné</span>'}</h2>
     ${items}
@@ -6102,43 +6174,104 @@ function viewHub() {
   </div></div></main>`;
 }
 /* créneaux du jour de la séance : colonne à côté (PC, tablette) ou rangée qui défile (téléphone) ; un toucher ouvre la séance */
-/* ---------- copier le contenu d'une séance : autre groupe de la même classe, ou classe du même niveau ---------- */
+/* ---------- dupliquer une séance entière : reprendre une autre séance, ou copier vers d'autres ----------
+   Copie indépendante : déroulé, travail à faire, documents, message, commentaire. Jamais les élèves, les vérifications, « Fait » ni « Séance prête ». */
 const ICON_COPY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>';
-function copyTargets(src, cid) {
-  const c = cls(cid), lvl = levelOf(c), out = [];
-  DB.classes.filter(x => x.id === cid || (lvl && levelOf(x) === lvl)).sort((a, b) => (a.id === cid ? -1 : b.id === cid ? 1 : a.name.localeCompare(b.name, 'fr', {numeric: true}))).forEach(x => {
+/* copie du contenu sc de la séance `from` {key, cid}, préparée pour la séance `to` */
+function dupContent(sc, from, to) {
+  const same = levelOf(cls(from.cid)) === levelOf(cls(to.cid)), n = {ch: same && sc.ch != null ? sc.ch : null, items: [], hw: []};
+  const after = x => { const l = classSessions(x.cid), i = l.findIndex(y => y.key === x.key), g = i >= 0 ? l[i].group : 'all'; return l.slice(i + 1).filter(y => !y.cancelled && compat(y.group, g)); };
+  const A = after(from), B = after(to);
+  n.items = (sc.items || []).map(it => { const x = {...jclone(it), id: uid(), st: 'prev'}; delete x.rep; if (!same) delete x.pi; return x; });
+  n.hw = (sc.hw || []).map(h => { const x = {...jclone(h), id: uid()}; ['due', 'dueKey', 'ln', 'cpTo'].forEach(k => delete x[k]); if (!same) delete x.pl;
+    /* donné pour la 2e séance d'après : pour la 2e séance d'après dans la classe d'arrivée aussi */
+    const k = h.dueKey || h.due ? A.findIndex(y => h.dueKey ? y.key === h.dueKey : y.date >= h.due) : 0, t = k > 0 ? B[k] : null; return t ? {...x, due: t.date, dueKey: t.key} : x; });
+  if ((sc.rang || []).length) n.rang = sc.rang.map(r => ({...jclone(r), id: uid()}));
+  ['note', 'pmsg'].forEach(k => { if (sc[k]) n[k] = sc[k]; });
+  return n;
+}
+/* résultat dans la séance d'arrivée : à la suite, ou à la place (le travail à vérifier et les évaluations annoncées y restent toujours) */
+function dupInto(dst, n, replace) {
+  if (!dst) return n; if (!replace) return sesJoin(dst, n);
+  ['chk', 'ev'].forEach(k => { if ((dst[k] || []).length) n[k] = jclone(dst[k]); }); return n;
+}
+const sesFilled = key => { const ct = DB.content[key]; return !!ct && !(ctEmpty(ct) && !(ct.rang || []).length && !(ct.ev || []).length && !ct.pmsg); };
+const sameLvl = cid => { const l = levelOf(cls(cid)); return DB.classes.filter(x => x.id === cid || (l && levelOf(x) === l)); };
+const byOwn = cid => (a, b) => a.id === cid ? -1 : b.id === cid ? 1 : a.name.localeCompare(b.name, 'fr', {numeric: true});
+function copyTargets(src, cid, others) {
+  const out = [], near = sameLvl(cid);
+  DB.classes.filter(x => others || near.includes(x)).sort(byOwn(cid)).sort((a, b) => near.includes(b) - near.includes(a)).forEach(x => {
     const all = classSessions(x.id).filter(y => !y.cancelled && !y.extra && y.key !== src.key && (y.date > src.date || (y.date === src.date && y.start > src.start)));
     [...new Set(all.map(y => y.group))].sort().forEach(g => {
-      if (x.id === cid && g === src.group) return;
       const l = all.filter(y => y.group === g).slice(0, 12); if (!l.length) return;
-      const def = l.find(y => { const ct = DB.content[y.key]; return !ct || ctEmpty(ct); }) || null;
-      out.push({c: x, g, list: l, def});
+      const own = x.id === cid && g === src.group, def = l.find(y => !sesFilled(y.key)) || null;
+      out.push({c: x, g, list: l, def, on: !!def && !own && near.includes(x)});
     });
   });
   return out;
 }
-let CP = null;
-function copyModal(key) {
-  const cid = V.ses.cid, src = classSessions(cid).find(x => x.key === key); if (!src) return;
-  const t = copyTargets(src, cid); CP = {src, cid, t};
-  const has = y => { const ct = DB.content[y.key]; return ct && !ctEmpty(ct); };
-  openModal(`<h2>Copier le contenu</h2>
-    <p class="small muted" style="margin:0 0 8px">De ${esc(cls(cid).name)}${src.group !== 'all' ? ' · ' + esc(src.group) : ''}, ${esc(dayShort(src.date))}, vers :</p>
-    <ul class="cpl">${t.map((x, i) => `<li><label class="cpk"><input type="checkbox" id="cp-on-${i}" ${x.def ? 'checked' : ''}>${dot(x.c)}<b>${esc(x.c.name)}${x.g !== 'all' ? ' · ' + esc(x.g) : ''}</b></label>
-      <select id="cp-s-${i}" aria-label="Séance de destination">${x.list.map(y => `<option value="${y.key}" ${y.key === (x.def || x.list[0]).key ? 'selected' : ''}>${esc(cap(dayShort(y.date)))} · ${fmtT(y.start)}${has(y) ? ' · a déjà du contenu (remplacé)' : ''}</option>`).join('')}</select></li>`).join('')}</ul>
-    <p class="small muted">Sont copiés : le chapitre, les activités, le travail donné (à rendre pour la séance suivante de chaque classe) et le commentaire. « Séance prête » et ce qui a été coché ne sont pas copiés.</p>
-    <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="cp-go">Copier</button></div>`);
+function dupSources(to, others) { // séances déjà remplies, par classe et groupe, de la plus récente à la plus ancienne
+  const near = sameLvl(to.cid), out = [];
+  DB.classes.filter(x => others || near.includes(x)).sort(byOwn(to.cid)).sort((a, b) => near.includes(b) - near.includes(a)).forEach(x => {
+    const all = classSessions(x.id).filter(y => y.key !== to.key && DB.content[y.key] && !ctEmpty(DB.content[y.key]));
+    [...new Set(all.map(y => y.group))].sort().forEach(g => out.push({c: x, g, id: x.id + '|' + g, list: all.filter(y => y.group === g).reverse()})); });
+  return out;
 }
-function copyContent(fromKey, toKey) {
-  const sc = DB.content[fromKey]; if (!sc) return;
-  DB.content[toKey] = {ch: sc.ch, items: (sc.items || []).map(it => { const n = {...it, id: uid(), st: 'prev'}; delete n.rep; return n; }),
-    hw: (sc.hw || []).map(h => { const n = {...h, id: uid()}; delete n.due; delete n.dueKey; delete n.ln; return n; }), note: sc.note || ''};
+const grpName = (c, g) => c.name + (g === 'all' ? ' entière' : ' · ' + g), sesName = y => cap(dayShort(y.date)) + (y.start !== '99:99' ? ', ' + fmtT(y.start) : '');
+function sesBrief(ct) {
+  if (!ct) return 'Séance vide'; const it = (ct.items || []).map(x => itName(x) || (ITYPE[x.type] || ITYPE.autre).l), hw = (ct.hw || []).map(hwText);
+  return [[ct.ch != null ? 'Ch. ' + ct.ch : '', it.join(', ')].filter(Boolean).join(' · '), hw.length ? 'À faire : ' + hw.join(' ; ') : ''].filter(Boolean).map(esc).join('<br>') || 'Sans déroulé ni travail à faire';
 }
-function copyGo() {
-  if (!CP) return; let n = 0;
-  CP.t.forEach((x, i) => { const on = $('#cp-on-' + i), sel = $('#cp-s-' + i); if (on && on.checked && sel && sel.value) { copyContent(CP.src.key, sel.value); n++; } });
-  if (!n) { toast('Cochez au moins une séance'); return; }
-  CP = null; SESS_CACHE = {}; save(); closeModal(); renderKeep(); toast(n > 1 ? `Contenu copié dans ${n} séances` : 'Contenu copié');
+let DUP = null; // {ses, mode : 'from' | 'to', others, grp, src, t : séances d'arrivée [{c, g, list, on, key, rep}]}
+const dupHere = () => CT && CT.ses.key === DUP.ses.key ? CT.data : DB.content[DUP.ses.key]; // brouillon ouvert, sinon séance enregistrée
+function dupOpen(key, cid) {
+  const ses = sesByKey(cid, key); if (!ses) return; if (CT) syncInputs();
+  DUP = {ses: {...ses, cid}, others: false}; const h = dupHere(); DUP.mode = h && ((h.items || []).length || (h.hw || []).length) ? 'to' : 'from'; dupLoad(); dupRender();
+}
+function dupLoad() {
+  const D = DUP; D.t = copyTargets(D.ses, D.ses.cid, D.others).map(x => ({...x, key: (x.def || x.list[0]).key, rep: false}));
+  D.s = dupSources(D.ses, D.others); if (!D.s.some(x => x.id === D.grp)) { D.grp = (D.s.find(x => x.c.id !== D.ses.cid || x.g !== D.ses.group) || D.s[0] || {}).id; D.src = null; }
+  const g = D.s.find(x => x.id === D.grp); if (g && !g.list.some(y => y.key === D.src)) D.src = g.list[0].key;
+}
+function dupRender() {
+  const D = DUP, old = $('#modal .modal'), top = old ? old.scrollTop : 0, more = DB.classes.length > sameLvl(D.ses.cid).length && !D.others ? '<button type="button" class="gchip" data-act="dup-more">Autres niveaux…</button>' : '';
+  const seg = (act, l, cur, d) => `<div class="seg" role="group">${l.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" ${d || ''} aria-pressed="${cur === v}">${x}</button>`).join('')}</div>`;
+  const choose = (i, rep) => `<div class="dupw"><b>Cette séance a déjà du contenu</b>${seg('dup-rep', [['', 'Ajouter à la suite'], ['1', 'Remplacer']], rep ? '1' : '', `data-i="${i}"`)}</div>`;
+  let body, go;
+  if (D.mode === 'from') {
+    const g = D.s.find(x => x.id === D.grp), h = dupHere(), full = h && ((h.items || []).length || (h.hw || []).length);
+    body = g ? `<div class="lbl">Classe et groupe</div><div class="row" style="gap:8px">${D.s.map(x => `<button type="button" class="gchip" data-act="dup-g" data-v="${esc(x.id)}" aria-pressed="${x.id === D.grp}">${esc(grpName(x.c, x.g))}</button>`).join('')}${more}</div>
+      <div class="lbl">Séance à reprendre</div><div class="dupl" role="radiogroup">${g.list.map(y => `<button type="button" class="dupo ${y.key === D.src ? 'on' : ''}" role="radio" aria-checked="${y.key === D.src}" data-act="dup-s" data-v="${y.key}"><i class="r"></i><span><b>${esc(sesName(y))}</b><small>${sesBrief(DB.content[y.key])}</small></span></button>`).join('')}</div>${full ? choose(-1, D.rep) : ''}`
+      : `<p class="small muted">Aucune autre séance remplie pour ce niveau.</p>${more ? `<div class="row">${more}</div>` : ''}`;
+    go = g ? 'Dupliquer ici' : '';
+  } else {
+    const n = D.t.filter(x => x.on).length;
+    body = `<div class="lbl">Copier vers</div><div class="dupl">${D.t.map((x, i) => `<div class="dupo ${x.on ? 'on' : ''}"><button type="button" class="dupc" role="checkbox" aria-checked="${x.on}" aria-label="${esc(grpName(x.c, x.g))}" data-act="dup-t" data-i="${i}"><i>${x.on ? '✓' : ''}</i></button><span><b>${esc(grpName(x.c, x.g))}</b>
+        <select data-chg="dup-k" data-i="${i}" aria-label="Séance de ${esc(grpName(x.c, x.g))}">${x.list.map(y => `<option value="${y.key}" ${y.key === x.key ? 'selected' : ''}>${esc(sesName(y))}${sesFilled(y.key) ? ' · déjà remplie' : ''}</option>`).join('')}</select>
+        ${sesFilled(x.key) ? `<small>Contient déjà : ${sesBrief(DB.content[x.key])}</small>${x.on ? choose(i, x.rep) : ''}` : ''}</span></div>`).join('') || '<p class="small muted">Aucune séance à venir.</p>'}</div>${more ? `<div class="row" style="margin-top:8px">${more}</div>` : ''}`;
+    go = n ? `Copier vers ${plural(n, 'séance', 'séances')}` : '';
+  }
+  openModal(`<h2>Dupliquer une séance</h2><p class="small muted" style="margin:0">${esc(grpName(cls(D.ses.cid), D.ses.group))}, ${esc(sesName(D.ses).toLowerCase())}</p>
+    <div>${seg('dup-m', [['from', 'Reprendre une séance'], ['to', 'Copier vers…']], D.mode)}</div>${body}
+    <p class="dupi"><b>Copié :</b> chapitre, déroulé, travail à faire, documents distribués, message, commentaire. Les dates du travail à faire suivent la classe d'arrivée.<br><b>Jamais copié :</b> élèves, vérifications, « Fait », « Séance prête », évaluations annoncées. D'un niveau à l'autre, le chapitre non plus.<br>La copie est indépendante : la modifier ne change pas l'autre séance.</p>
+    <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="dup-go" ${go ? '' : 'disabled'}>${go || (D.mode === 'to' ? 'Copier' : 'Dupliquer ici')}</button></div>`);
+  if (old) $('#modal .modal').scrollTop = top;
+}
+function dupGo() {
+  const D = DUP; if (!D) return; const here = {key: D.ses.key, cid: D.ses.cid}; let msg;
+  if (D.mode === 'from') {
+    const g = D.s.find(x => x.id === D.grp), sc = DB.content[D.src]; if (!g || !sc) return; const dst = dupHere();
+    if (D.rep && dst && !confirm('Remplacer le contenu de cette séance ?')) return;
+    const out = dupInto(dst, dupContent(sc, {key: D.src, cid: g.c.id}, here), D.rep);
+    if (CT && CT.ses.key === here.key) { CT.data = out; closeModal(); renderContent(); DUP = null; toast('Séance reprise : touchez « Enregistrer » pour la garder'); return; }
+    DB.content[here.key] = out; msg = 'Séance dupliquée';
+  } else {
+    const l = D.t.filter(x => x.on), rep = l.filter(x => x.rep && sesFilled(x.key)), sc = dupHere(); if (!l.length || !sc) return;
+    if (rep.length && !confirm(`Remplacer le contenu de ${rep.map(x => grpName(x.c, x.g) + ', ' + sesName(x.list.find(y => y.key === x.key))).join(' ; ')} ?`)) return;
+    l.forEach(x => { DB.content[x.key] = dupInto(DB.content[x.key], dupContent(sc, here, {key: x.key, cid: x.c.id}), x.rep); });
+    msg = l.length > 1 ? `Séance copiée dans ${l.length} séances` : 'Séance copiée';
+  }
+  DUP = null; SESS_CACHE = {}; save(); closeModal(); renderKeep(); toast(msg);
 }
 function dayRail(ses) {
   const d = ses.date, sl = slotsOn(d).filter(x => !DB.cancelled[d + '|' + x.id]);
@@ -6504,7 +6637,8 @@ const ACT = {
   'plan-open': () => { const [cid, g] = V.sg.split('|'); go({name:'plan', cid, group: g, rid: V.rid, selSid: null}); },
   'proj-open-s': () => { if (SIM_ON) { ACT['sim-open'](); return; } const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
   'pl-t': el => plToggle(el.dataset.c, el.dataset.id, !!el.dataset.r),
-  'pl-x': el => { const ct = DB.content[V.key]; if (!ct) return; const h = ct.hw.find(x => x.id === el.dataset.id); if (!h) return; plUnlink(h); ct.hw.splice(ct.hw.indexOf(h), 1); if (ctEmpty(ct)) delete DB.content[V.key]; SESS_CACHE = {}; save(); plRender(); },
+  'pl-x': el => { const X = plCtx(), h = X.ct && X.ct.hw.find(x => x.id === el.dataset.id); if (!h || hwKeepChecked(X, h)) return; hwDrop(X, h); plCommit(X); },
+  'pl-it': el => plItToggle(el.dataset.id),
   'pli-open': el => { const n = +el.dataset.n || null; if (!PLI || PLI.edit || PLI.lvl !== el.dataset.lvl || PLI.want !== n) PLI = pliNew(el.dataset.lvl, n); closeModal(); go({name: 'planimp'}); },
   'pli-edit': el => { const lvl = el.dataset.lvl, n = +el.dataset.n, p = planOf(lvl, n); if (!p) return; PLI = {...pliNew(lvl, n), t: p.t, parts: JSON.parse(JSON.stringify(p.p)), edit: true}; closeModal(); go({name: 'planimp'}); },
   'pli-read': () => { const v = $('#pli-tex').value; if (!v.trim()) { toast('Collez d\'abord le code LaTeX'); return; } pliRead(v); },
@@ -6526,7 +6660,7 @@ const ACT = {
   'hwp-z': el => { V.z = Math.max(0.7, Math.min(1.6, Math.round(((V.z || 1) + 0.15 * +el.dataset.n) * 100) / 100)); render(); },
   'hwp-part': el => { if (el.dataset.ref) hwPartCycle(el.dataset.ref); },
   'hwp-edit': el => hwEditModal(el.dataset.ref),
-  'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const tx = $('#hwp-tx'); if (tx && tx.value.trim() && tx.value.trim() !== r.x.text) { plUnlink(r.x); r.x.text = tx.value.trim(); } const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); renderKeep(); },
+  'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const tx = $('#hwp-tx'); if (tx) { hwOwnText(r.x, tx.value.trim()); hwSpread(plCtx(), r.x); } const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); renderKeep(); },
   'hwp-unhide': () => { const D = hwProjData(); D && D.groups.forEach(g => g.items.forEach(x => { delete x.h.ph; })); save(); render(); },
   'hwp-msg': () => hwMsgModal(),
   'g-open': el => { V.gOpen = V.gOpen === el.dataset.id ? null : el.dataset.id; renderKeep(); },
@@ -6725,7 +6859,7 @@ const ACT = {
   'ct-graded': el => { syncInputs(); const it = CT.data.items[+el.dataset.i]; if (!it) return; if (it.graded) delete it.graded; else it.graded = true; renderContent(); },
   'hw-allq': el => { syncInputs(); const nm = $('#hw-name') ? $('#hw-name').value : ''; CT.hw.allq = el.checked; renderContent(); if ($('#hw-name')) $('#hw-name').value = nm; },
   'hw-add': () => { syncInputs(); const h = readHwForm(); if (!h) { toast('Complétez le devoir (page, numéros ou texte).'); return; }
-    if (CT.hw.edit != null && CT.data.hw[CT.hw.edit]) { const o = CT.data.hw[CT.hw.edit]; h.id = o.id; if (o.ln) h.ln = o.ln; if (o.pl && h.kind === 'autre') { h.pl = o.pl; ['part', 'pc', 'ph'].forEach(f => { if (o[f] !== undefined) h[f] = o[f]; }); } CT.data.hw[CT.hw.edit] = h; } else CT.data.hw.push(h);
+    if (CT.hw.edit != null && CT.data.hw[CT.hw.edit]) { const o = CT.data.hw[CT.hw.edit]; h.id = o.id; if (o.ln) h.ln = o.ln; if (o.pl && h.kind === 'autre') { h.pl = o.pl; const t = h.text; h.text = o.text; hwOwnText(h, t); ['part', 'pc', 'ph'].forEach(f => { if (o[f] !== undefined) h[f] = o[f]; }); } CT.data.hw[CT.hw.edit] = h; } else CT.data.hw.push(h);
     CT.hw.edit = null; CT.hw.allq = true; CT.hw.due = 'next'; renderContent(); },
   'hw-edit': el => {
     syncInputs(); const i = +el.dataset.i, h = CT.data.hw[i]; if (!h) return;
@@ -6737,7 +6871,7 @@ const ACT = {
     $('.hwform')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   },
   'hw-cancel': () => { syncInputs(); CT.hw.edit = null; CT.hw.due = 'next'; CT.hw.allq = true; renderContent(); },
-  'hw-del': el => { syncInputs(); CT.hw.edit = null; CT.data.hw.splice(+el.dataset.i, 1); renderContent(); },
+  'hw-del': el => { syncInputs(); if (hwKeepChecked(plCtx(), CT.data.hw[+el.dataset.i])) return; CT.hw.edit = null; CT.data.hw.splice(+el.dataset.i, 1); renderContent(); },
   'hw-copy': el => { syncInputs(); const h = CT.data.hw[+el.dataset.i], og = otherGroupSession(CT.ses); if (!h || !og) return;
     if (!h.id) h.id = uid(); h.ln = h.ln || h.id; h.cpTo = og.key; saveContent(); save(); renderContent(); renderKeep(); toast(`Recopié pour le ${og.group} (${dayShort(og.date)})`); },
   'hw-unlink': el => { syncInputs(); const h = CT.data.hw[+el.dataset.i]; if (!h || !h.ln) return; (CT.unlink || (CT.unlink = [])).push(h.ln); delete h.ln; saveContent(); save(); renderContent(); renderKeep(); toast('Les deux devoirs sont maintenant indépendants'); },
@@ -6759,8 +6893,9 @@ const ACT = {
     shiftAt(s.cid, s.group, nxt.key, {ch: CT.data.ch, items: [{id: uid(), type: it.type, label: it.label, st: 'prev'}], hw: []});
     save(); const ses = CT.ses; openContent(ses); renderKeep(); toast('Suite décalée d\'une séance');
   },
-  'prog-c': el => { V.pcid = el.dataset.cid; V.pg = null; if ($('#modal').innerHTML) closeModal(); render(); },
+  'prog-c': el => { V.pcid = el.dataset.cid; V.pg = null; V.pcf = null; if ($('#modal').innerHTML) closeModal(); render(); },
   'prog-g': el => { V.pg = el.dataset.v; V.pAll = false; render(); },
+  'prog-f': el => { V.pf = el.dataset.v; renderKeep(); },
   'prog-all': () => { V.pAll = true; renderKeep(); },
   'prog-shift': () => {
     const fut = classSessions(V.pcid).filter(s => !s.cancelled && s.group === V.pg && !sesStarted(s)); if (!fut.length) return;
@@ -6851,8 +6986,14 @@ const ACT = {
   'room-in': el => { const ses = V.ses, rid = el.dataset.rid; DB.sesRoom[ses.key] = rid; DB.lastRoom[ses.cid + '|' + ses.group] = rid; save(); V.ses = {...ses, room: rid}; V.edit = false; V.selSid = null; V.hideFlags = false; render(); },
   appr: el => { const k = V.ses.key, v = el.dataset.v; if (DB.appr[k] === v) delete DB.appr[k]; else DB.appr[k] = v; save(); renderKeep(); },
   'pg-sel': el => { V.pgSel = V.pgSel === el.dataset.key ? null : el.dataset.key; renderKeep(); if (V.pgSel) $('.pgdetail')?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); },
-  'cp-open': el => copyModal(el.dataset.key),
-  'cp-go': () => copyGo(),
+  'dup-open': el => dupOpen(el.dataset.key, el.dataset.cid),
+  'dup-m': el => { DUP.mode = el.dataset.v; dupRender(); },
+  'dup-g': el => { DUP.grp = el.dataset.v; DUP.src = null; dupLoad(); dupRender(); },
+  'dup-s': el => { DUP.src = el.dataset.v; dupRender(); },
+  'dup-t': el => { const x = DUP.t[+el.dataset.i]; x.on = !x.on; dupRender(); },
+  'dup-rep': el => { const i = +el.dataset.i; if (i < 0) DUP.rep = !!el.dataset.v; else DUP.t[i].rep = !!el.dataset.v; dupRender(); },
+  'dup-more': () => { DUP.others = true; const on = DUP.t.filter(x => x.on).map(x => x.key); dupLoad(); DUP.t.forEach(x => { x.on = on.includes(x.key); }); dupRender(); },
+  'dup-go': () => dupGo(),
   'day-ses': el => { const sl = DB.slots.find(x => x.id === el.dataset.slot); if (!sl) return; const ses = sesFromSlot(el.dataset.date, sl), r = ses.group !== 'all' ? DB.sesRoom[ses.key] : null; V = {name: 'grid', ses: {...ses, room: r && r !== 'none' && roomById(r) ? r : null}, stab: 'contenu'}; closeLayer(); render(); $('.main')?.scrollTo(0, 0); },
   'pg-step': el => { if (el.dataset.key) { V.pgSel = el.dataset.key; if (el.dataset.home) V.pgWin = null; renderKeep(); } },
   selftest: () => { selfTestModal(); },
@@ -6981,7 +7122,7 @@ const ACT = {
   'del-slot': el => { DB.slots = DB.slots.filter(s => s.id !== el.dataset.id); save(); render(); }
 };
 /* annulation : chaque action ci-dessous propose « Annuler » pendant quelques secondes */
-const UNDO_MSG = {'pli-save': 'Plan de travail enregistré', 'pli-del': 'Plan de travail supprimé', 'eg-save': 'Emploi du temps modifié', 'eg-del-go': 'Cours supprimé', 'cons-del': 'Conseil supprimé', 'due-ok': 'Vérification modifiée', 'due-x': 'Devoir retiré de la liste', 'due-restore': 'Devoir remis dans la liste', 'due-purge-go': 'Supprimé définitivement', 'obs-seen-all': 'Tout marqué comme vu', 'due-unrep': 'Report annulé', 'due-rep': 'Travail reporté', 'due-rep-all': 'Travail reporté', 'due-rep-go': 'Travail reporté', 'chk-add': 'Ajouté au travail à vérifier', 'chk-del': 'Retiré du travail à vérifier', 'cdt-toggle': 'Cahier de textes modifié', 'hv-ready': 'Séance modifiée', 'hv-cdt': 'Cahier de textes modifié', 'cdt-week': 'Cahier de textes modifié', 'catch-add': 'Rattrapage ajouté', 'catch-done': 'Rattrapage validé', 'catch-toggle': 'Rattrapage modifié', 'obs-seen': 'Marqué comme vu', 'ct-save': 'Contenu enregistré', 'ct-report': 'Élément reporté', 'ct-shift': 'Suite décalée', 'prog-shift': 'Suite décalée', 'chap-del': 'Chapitre retiré', 'stu-save': 'Élève modifié', 'stu-photo-del': 'Photo retirée', 'p-save': 'Observation enregistrée', 'allactive': 'Tous notés actifs', 'hw-ok': 'Vérification des devoirs modifiée', 'dv-set': 'Devoir modifié', 'p-ras': 'RAS noté', 'p-abs': 'Présence modifiée', 'p-del': 'Observation retirée', 'o-del': 'Observation supprimée',
+const UNDO_MSG = {'dup-go': 'Séance dupliquée', 'pli-save': 'Plan de travail enregistré', 'pli-del': 'Plan de travail supprimé', 'eg-save': 'Emploi du temps modifié', 'eg-del-go': 'Cours supprimé', 'cons-del': 'Conseil supprimé', 'due-ok': 'Vérification modifiée', 'due-x': 'Devoir retiré de la liste', 'due-restore': 'Devoir remis dans la liste', 'due-purge-go': 'Supprimé définitivement', 'obs-seen-all': 'Tout marqué comme vu', 'due-unrep': 'Report annulé', 'due-rep': 'Travail reporté', 'due-rep-all': 'Travail reporté', 'due-rep-go': 'Travail reporté', 'chk-add': 'Ajouté au travail à vérifier', 'chk-del': 'Retiré du travail à vérifier', 'cdt-toggle': 'Cahier de textes modifié', 'hv-ready': 'Séance modifiée', 'hv-cdt': 'Cahier de textes modifié', 'cdt-week': 'Cahier de textes modifié', 'catch-add': 'Rattrapage ajouté', 'catch-done': 'Rattrapage validé', 'catch-toggle': 'Rattrapage modifié', 'obs-seen': 'Marqué comme vu', 'ct-save': 'Contenu enregistré', 'ct-report': 'Élément reporté', 'ct-shift': 'Suite décalée', 'prog-shift': 'Suite décalée', 'chap-del': 'Chapitre retiré', 'stu-save': 'Élève modifié', 'stu-photo-del': 'Photo retirée', 'p-save': 'Observation enregistrée', 'allactive': 'Tous notés actifs', 'hw-ok': 'Vérification des devoirs modifiée', 'dv-set': 'Devoir modifié', 'p-ras': 'RAS noté', 'p-abs': 'Présence modifiée', 'p-del': 'Observation retirée', 'o-del': 'Observation supprimée',
   'slot-cancel': 'Séance modifiée', seat: 'Élève placé', 'unpl-drop': 'Élève retiré du plan', 'um-save': 'Marqué à modifier', 'um-clear': '« À modifier » retiré',
   'room-add': 'Élément ajouté', 'room-rot': 'Élément tourné', 'room-mirror': 'Élément retourné', 'room-dup': 'Élément dupliqué', 'room-cell': 'Taille des places modifiée', 'room-del-item-go': 'Élément supprimé', 'room-kind': 'Type de labo modifié',
   'del-stu-go': 'Élève retiré', 'del-class-go': 'Classe supprimée', 'del-slot': 'Créneau retiré', 'hol-del': 'Période retirée', 'sep-add': 'Paire ajoutée', 'tog-add': 'Groupe ajouté', 'tog-del': 'Groupe retiré', 'stu-dl': 'Délégué modifié', 'ch-share': 'Partage des chapitres modifié', 'sep-del': 'Paire retirée'};
@@ -7046,7 +7187,10 @@ const CHG = {
   'hw-kind': el => { syncInputs(); CT.hw.kind = el.value; CT.hw.allq = true; renderContent(); },
   'ct-rp': el => { const r = CT && CT.data.rang && CT.data.rang[+el.dataset.i]; if (r) { r.part = el.value; if (r.part === r.dp) delete r.part; } },
   'pl-ch': el => { V.pch = el.value ? +el.value : null; plRender(); },
-  'pl-pg': el => { const n = plChap(), plan = planOf(levelOf(cls(V.cid)), n), p = plan && plan.p.find(x => x.id === el.dataset.pid); if (!p) return; const v = pgClean(el.value); if (v) p.pg = v; else delete p.pg; const h = plFind('cours', n, p.id); if (h) { plUnlink(h); h.text = plText(h.pl, plan); } save(); plRender(); },
+  'pl-pg': el => plPage(el.dataset.pid, el.value),
+  'dup-k': el => { const x = DUP.t[+el.dataset.i]; x.key = el.value; x.rep = false; x.on = true; dupRender(); },
+  'prog-ch': el => { V.pcf = el.value ? +el.value : null; renderKeep(); },
+  'pl-due': el => { if (CT) CT.pdue = el.value; },
   'pli-lvl': el => { PLI.lvl = el.value; renderKeep(); },
   'pli-n': el => { const n = parseInt(el.value, 10); PLI.n = n > 0 ? n : null; renderKeep(); },
   'pli-t': el => { PLI.t = el.value.trim(); },
@@ -7217,18 +7361,36 @@ function plText(pl, plan) {
   }
   return null;
 }
+/* --- où l'on coche : le brouillon de « Contenu de la séance » s'il est ouvert, sinon la séance affichée à l'écran ---
+   Toutes les cases passent par là : c'est le même devoir partout. due : 'next' ou la clé de la séance où le devoir est à rendre. */
+function plCtx() {
+  return CT ? {draft: true, cid: CT.ses.cid, key: CT.ses.key, ct: CT.data, due: CT.pdue || 'next'} : {draft: false, cid: V.cid, key: V.key, ct: DB.content[V.key] || null, due: 'next'};
+}
+function plOpen(X, n) { // séance prête à recevoir un élément
+  if (!X.ct) X.ct = DB.content[X.key] = {ch: null, items: [], hw: []};
+  if (!X.ct.hw) X.ct.hw = []; if (!X.ct.items) X.ct.items = []; if (X.ct.ch == null && n != null) X.ct.ch = n; return X.ct;
+}
+function plCommit(X) {
+  if (X.draft) { const keep = [...document.querySelectorAll('#layer .hwform input')].map(e => [e.id, e.value]); renderContent(); keep.forEach(([id, v]) => { const e = $('#' + id); if (e && v) e.value = v; }); return; }
+  if (X.ct && ctEmpty(X.ct)) delete DB.content[X.key]; SESS_CACHE = {}; save(); plRender();
+}
 /* --- chapitre proposé : celui de la séance, sinon celui de la dernière séance renseignée --- */
 function plChap() {
+  if (CT) return CT.data.ch == null ? null : CT.data.ch;
   if (V.pch !== undefined && V.pch !== null) return V.pch;
   const list = classSessions(V.cid), i = list.findIndex(x => x.key === V.key);
   for (let j = i; j >= 0; j--) { const ct = DB.content[list[j].key]; if (ct && ct.ch != null && !list[j].cancelled) return ct.ch; }
   return null;
 }
 /* --- déjà donné (ou prévu) dans les autres séances de cette classe, pour les groupes concernés --- */
+function plOthers(cid, key) {
+  const list = classSessions(cid), i0 = list.findIndex(x => x.key === key), p0 = list[i0];
+  return p0 ? list.map((p, i) => ({p, f: i > i0, ct: DB.content[p.key]})).filter(x => x.ct && x.p.key !== key && compat(x.p.group, p0.group)) : [];
+}
 function plGiven(cid, key, n) {
-  const list = classSessions(cid), i0 = list.findIndex(x => x.key === key), p0 = list[i0], M = new Map(); if (!p0) return M;
-  list.forEach((p, i) => { if (i === i0 || p.cancelled || !compat(p.group, p0.group)) return; const ct = DB.content[p.key];
-    ((ct && ct.hw) || []).forEach(h => { const pl = h.pl; if (!pl || pl.n !== n) return; pl.i.forEach(id => { const k = pl.c + '|' + id; if (!M.has(k)) M.set(k, []); M.get(k).push({d: p.date, g: p.group, f: i > i0}); }); }); });
+  const M = new Map();
+  plOthers(cid, key).forEach(({p, f, ct}) => (ct.hw || []).forEach(h => { const pl = h.pl; if (!pl || pl.n !== n) return;
+    pl.i.forEach(id => { const k = pl.c + '|' + id; if (!M.has(k)) M.set(k, []); M.get(k).push({d: p.date, g: p.group, f}); }); }));
   return M;
 }
 function plGivenLbl(l, g0) {
@@ -7236,55 +7398,121 @@ function plGivenLbl(l, g0) {
   use.forEach(x => by.set(x.g, x.d)); // la plus récente de chaque groupe (séances déjà triées)
   return {f: !past.length, t: (past.length ? 'donné ' : 'prévu ') + [...by].map(([g, d]) => (g !== 'all' && g !== g0 ? g + ' ' : '') + dayShort(d)).join(', ')};
 }
-/* --- cocher / décocher --- */
+/* --- devoirs liés entre demi-groupes et devoirs déjà vérifiés --- */
+function hwTwins(X, h) { // copies du même devoir dans les autres séances
+  if (!h.ln) return []; const out = [];
+  classSessions(X.cid).forEach(p => { if (p.key === X.key) return; const ct = DB.content[p.key]; ((ct && ct.hw) || []).forEach(y => { if (y.ln === h.ln) out.push({key: p.key, ct, h: y}); }); }); return out;
+}
+function hwChecked(X, h) { const ids = [h.id || X.key + '#' + X.ct.hw.indexOf(h), ...hwTwins(X, h).map(t => t.h.id)].filter(Boolean); return Object.entries(DB.hwSt || {}).some(([k, v]) => v && v.v && ids.some(id => k.startsWith(id + '@'))); }
+const hwKeepChecked = (X, h) => hwChecked(X, h) && !confirm(`« ${hwText(h)} » a déjà été vérifié. Le modifier ou le retirer quand même ?`);
+/* dans le brouillon, les copies liées suivent à l'enregistrement (syncLinkedHw) ; ailleurs, tout de suite */
+function hwSpread(X, h) { if (!X.draft) hwTwins(X, h).forEach(t => HW_FIELDS.forEach(f => { if (h[f] === undefined) delete t.h[f]; else t.h[f] = jclone(h[f]); })); }
+function hwDrop(X, h) {
+  if (!X.draft) hwTwins(X, h).forEach(t => { t.ct.hw.splice(t.ct.hw.indexOf(t.h), 1); if (ctEmpty(t.ct)) delete DB.content[t.key]; });
+  X.ct.hw.splice(X.ct.hw.indexOf(h), 1);
+}
+/* --- cocher / décocher ---
+   Une ligne par rubrique et par date. Une ligne dont le texte a été modifié à la main (pl.m) ou déjà vérifiée n'est jamais réécrite : le nouvel élément va sur une autre ligne. */
 const PL_RANK = {fin: 0, finx: 1, cours: 2, exo: 3, rev: 4, libre: 5};
-function plUnlink(h) { if (!h.ln) return; const ln = h.ln; delete h.ln; const l = []; classSessions(V.cid).forEach(p => ((DB.content[p.key] || {}).hw || []).forEach(y => { if (y.ln === ln) l.push(y); })); if (l.length === 1) delete l[0].ln; }
+const plAuto = c => c !== 'finx' && c !== 'libre'; // rubriques dont le texte est écrit par l'application
 function plInsert(ct, h) {
   const hw = ct.hw, old = hw.reduce((m, x, i) => x.id ? m : i, -1); // les anciens devoirs sans identifiant gardent leur rang : leur vérification en dépend
   const i = hw.findIndex((x, j) => j > old && x.pl && PL_RANK[x.pl.c] > PL_RANK[h.pl.c]); if (i < 0) hw.push(h); else hw.splice(i, 0, h);
 }
-function plCt(n) { const ct = DB.content[V.key] || (DB.content[V.key] = {ch: null, items: [], hw: []}); if (!ct.hw) ct.hw = []; if (!ct.items) ct.items = []; if (ct.ch == null && n != null) ct.ch = n; return ct; }
-function plFind(c, n, id) { const ct = DB.content[V.key]; return ((ct && ct.hw) || []).find(h => h.pl && h.pl.c === c && h.pl.n === n && (c !== 'cours' || h.pl.i[0] === id)) || null; }
-function plToggle(c, id, isPart) {
-  const n = plChap(), plan = planOf(levelOf(cls(V.cid)), n), ct = plCt(n), h = plFind(c, n, id), flip = l => l.includes(id) ? l.filter(x => x !== id) : l.concat(id);
-  const pl = h ? {...h.pl} : {c, n, i: []}; if (isPart) pl.r = flip(pl.r || []); else pl.i = flip(pl.i);
-  if (!pl.i.length && !(pl.r || []).length) { if (h) { plUnlink(h); ct.hw.splice(ct.hw.indexOf(h), 1); } }
-  else if (h) { plUnlink(h); h.pl = pl; h.text = plText(pl, plan); }
-  else plInsert(ct, {id: uid(), kind: 'autre', text: plText(pl, plan), part: c === 'exo' ? 'exo' : 'cours', pl});
-  if (ctEmpty(ct)) delete DB.content[V.key];
-  SESS_CACHE = {}; save(); plRender();
+const plLines = (X, c, n) => ((X.ct && X.ct.hw) || []).filter(h => h.pl && h.pl.c === c && h.pl.n === n);
+const plHas = (h, id, part) => ((part ? h.pl.r : h.pl.i) || []).includes(id);
+const plLine = (X, c, n, id, part) => plLines(X, c, n).find(h => plHas(h, id, part)) || null;
+function plDue(X) { const t = X.due !== 'next' && sesByKey(X.cid, X.due); return t ? {due: t.date, dueKey: t.key} : {}; }
+function plToggle(c, id, part) {
+  if (CT) syncInputs();
+  const X = plCtx(), n = plChap(), plan = planOf(levelOf(cls(X.cid)), n), h = plLine(X, c, n, id, part), set = (pl, on) => { const k = part ? 'r' : 'i', l = (pl[k] || []).filter(x => x !== id); return {...pl, [k]: on ? l.concat(id) : l}; };
+  if (h) {
+    if (hwKeepChecked(X, h)) return;
+    const pl = set(h.pl, false), empty = !pl.i.length && !(pl.r || []).length;
+    if (!empty && h.pl.m && !confirm(`Le texte « ${h.text} » a été modifié à la main. Retirer toute la ligne ?`)) return;
+    if (empty || h.pl.m) hwDrop(X, h); else { h.pl = pl; h.text = plText(pl, plan); hwSpread(X, h); }
+  } else {
+    const ct = plOpen(X, n), open = c === 'cours' ? null : plLines(X, c, n).find(x => !x.pl.m && (x.dueKey || x.due || 'next') === X.due && !hwChecked(X, x));
+    if (open) { open.pl = set(open.pl, true); open.text = plText(open.pl, plan); hwSpread(X, open); }
+    else { const pl = set({c, n, i: []}, true); plInsert(ct, {id: uid(), kind: 'autre', text: plText(pl, plan), part: c === 'exo' ? 'exo' : 'cours', ...plDue(X), pl}); }
+  }
+  plCommit(X);
 }
-function plAddText(c, v) { v = v.trim().replace(/\s+/g, ' '); if (!v) return; const n = plChap(), ct = plCt(n); plInsert(ct, {id: uid(), kind: 'autre', text: c === 'finx' ? 'Finir : ' + v : v, ...(c === 'finx' ? {part: 'cours'} : {}), pl: {c, n, i: []}}); SESS_CACHE = {}; save(); }
+function plAddText(c, v) { v = v.trim().replace(/\s+/g, ' '); if (!v) return; const X = plCtx(), n = plChap(); plInsert(plOpen(X, n), {id: uid(), kind: 'autre', text: c === 'finx' ? 'Finir : ' + v : v, ...(c === 'finx' ? {part: 'cours'} : {}), ...plDue(X), pl: {c, n, i: []}}); plCommit(X); }
+/* page du manuel d'une partie : enregistrée dans le plan, reprise dans le devoir */
+function plPage(pid, v) {
+  if (CT) syncInputs(); const X = plCtx(), n = plChap(), plan = planOf(levelOf(cls(X.cid)), n), p = plan && plan.p.find(x => x.id === pid); if (!p) return;
+  v = pgClean(v); if (v) p.pg = v; else delete p.pg;
+  const h = plLine(X, 'cours', n, pid); if (h && !h.pl.m) { h.text = plText(h.pl, plan); hwSpread(X, h); }
+  if (X.draft) save(); plCommit(X);
+}
+/* texte réécrit à la main : l'application n'y touche plus */
+function hwOwnText(h, v) { if (!v || v === h.text) return; h.text = v; if (h.pl && plAuto(h.pl.c)) h.pl = {...h.pl, m: 1}; }
+/* --- activités et TP du plan dans le déroulé de la séance --- */
+const plActs = plan => plan ? [...new Set(plan.p.flatMap(p => p.c[0].map(pxId)))] : [];
+const plItType = t => /^tp(?![a-z])/i.test(t) ? 'tp' : /^activit/i.test(t) ? 'act' : /^([ée]val|ds(?![a-z])|contr[oô]le)/i.test(t) ? 'eval' : 'cours';
+const itName = it => { const l = (it.label || '').trim(); return /^\d/.test(l) && (it.type === 'tp' || it.type === 'act') ? ITYPE[it.type].l + ' ' + l : l; }; // « 1 » saisi sous TP : « TP 1 »
+function itIs(it, id) { if (it.pi) return it.pi === id; const t = pxLbl(pxFrom(id)), a = normN(itName(it)), b = normN(t); return it.type === plItType(t) && (a === b || a.startsWith(b + ' ')); }
+function plItToggle(id) {
+  if (!CT) return; syncInputs(); const L = CT.data.items, i = L.findIndex(it => itIs(it, id)), t = pxLbl(pxFrom(id));
+  if (i >= 0) L.splice(i, 1); else { const s = sesByKey(CT.ses.cid, CT.ses.key); L.push({id: uid(), type: plItType(t), label: t, st: s && sesStarted(s) ? 'done' : 'prev', pi: id}); }
+  plCommit(plCtx());
+}
+function plItState(cid, key, id) { // où en est cette activité dans les autres séances
+  const l = plOthers(cid, key).flatMap(({p, f, ct}) => (ct.items || []).filter(it => itIs(it, id) && it.st !== 'not').map(it => ({p, f, st: it.st}))), past = l.filter(x => !x.f), x = past.length ? past[past.length - 1] : l[0];
+  return x ? {f: x.f, t: `${x.f ? 'prévu' : x.st === 'part' ? 'en partie' : 'fait'} ${dayShort(x.p.date)}`} : null;
+}
+/* --- cases, communes à l'écran des devoirs et au contenu de séance --- */
+const plChip = (act, id, label, on, g, data) => `<button type="button" class="plk${on ? ' on' : g ? (g.f ? ' fut' : ' old') : ''}" role="checkbox" aria-checked="${!!on}" data-act="${act}" data-id="${esc(id)}" ${data || ''}><i aria-hidden="true">${on ? '✓' : ''}</i>${esc(label)}${g ? ` <small>${esc(g.t)}</small>` : ''}</button>`;
+const plRow = (l, h) => `<div class="plr"><span>${l}</span><div>${h}</div></div>`;
+function plSections() {
+  const X = plCtx(), n = plChap(), plan = planOf(levelOf(cls(X.cid)), n), p0 = sesByKey(X.cid, X.key) || {group: 'all'}, given = plGiven(X.cid, X.key, n), known = new Set(plan ? plan.p.flatMap(p => [p.id, ...p.c.flat().map(pxId)]) : []);
+  const chip = (c, id, label, part) => plChip('pl-t', id, label, plLine(X, c, n, id, part), part ? null : plGivenLbl(given.get(c + '|' + id), p0.group), `data-c="${c}" data-f="${esc(c + id)}"${part ? ' data-r="1"' : ''}`);
+  const parts = plan ? plan.p.map((p, i) => `<section class="plb"><h3>${romanOf(i)}. ${esc(p.t)}${p.s ? ` <small>${esc(p.s)}</small>` : ''}</h3>
+      ${plRow('Cours', chip('cours', p.id, 'À compléter') + (plLine(X, 'cours', n, p.id) ? `<label class="plpg">manuel p. <input type="text" data-chg="pl-pg" data-pid="${p.id}" id="pl-pg-${p.id}" value="${esc(p.pg || '')}" placeholder="facultatif" autocomplete="off"></label>` : ''))}
+      ${[1, 2, 3].map(k => p.c[k].length ? plRow(`${PL_COLS[k][1]} ${['', 'facile', 'moyen', 'approf.'][k]}`, p.c[k].map(e => chip('exo', pxId(e), pxLbl(e))).join('')) : '').join('')}</section>`).join('') : '';
+  /* cochés ici mais retirés du plan depuis : toujours décochables */
+  const lost = plan ? ['fin', 'exo', 'cours'].flatMap(c => plLines(X, c, n).flatMap(h => h.pl.i.filter(id => !known.has(id)).map(id => chip(c, id, c === 'cours' ? h.text : (c === 'fin' ? 'Finir ' : '') + pxLbl(pxFrom(id)))))) : [];
+  const acts = plActs(plan).map(id => chip('fin', id, pxLbl(pxFrom(id)))).join('');
+  return {plan, n, parts, acts, lost: lost.length ? `<section class="plb"><h3>Absent du plan actuel</h3>${plRow('Coché', lost.join(''))}</section>` : '',
+    rev: `<section class="plb"><h3>Réviser</h3>${plRow('Pour', chip('rev', 'qcm', 'le QCM') + chip('rev', 'eval', 'l\'évaluation'))}${plan ? plRow('Parties', plan.p.map((p, i) => chip('rev', p.id, romanOf(i), true)).join('')) : ''}</section>`};
+}
 /* redessin sans perdre la position, ni un texte en cours de saisie */
 function plRender() {
   const keep = ['pl-finx', 'pl-libre'].map(id => [id, $('#' + id) ? $('#' + id).value : '']), a = document.activeElement, f = a && a.dataset ? (a.id ? '#' + a.id : a.dataset.f ? `[data-f="${CSS.escape(a.dataset.f)}"]` : '') : '';
   renderKeep(); keep.forEach(([id, v]) => { if (v && $('#' + id)) $('#' + id).value = v; });
   if (f && $(f)) $(f).focus({preventScroll: true});
 }
-/* --- panneau à cocher, à côté de l'aperçu --- */
+/* --- panneau à côté de l'aperçu des devoirs --- */
 function planPanel() {
-  const c = cls(V.cid), lvl = levelOf(c), n = plChap(), plan = planOf(lvl, n), p0 = sesByKey(V.cid, V.key), given = plGiven(V.cid, V.key, n);
-  const chs = chaptersOf(lvl).slice().sort((a, b) => a.n - b.n), ct = DB.content[V.key], hw = (ct && ct.hw) || [];
-  const chip = (cat, id, label, part) => { const h = plFind(cat, n, id), on = !!h && (part ? (h.pl.r || []) : h.pl.i).includes(id), g = part ? null : plGivenLbl(given.get(cat + '|' + id), p0.group);
-    return `<button type="button" class="plk${on ? ' on' : g ? (g.f ? ' fut' : ' old') : ''}" role="checkbox" aria-checked="${on}" data-act="pl-t" data-c="${cat}" data-id="${esc(id)}" data-f="${esc(cat + id)}"${part ? ' data-r="1"' : ''}><i aria-hidden="true">${on ? '✓' : ''}</i>${esc(label)}${g ? ` <small>${esc(g.t)}</small>` : ''}</button>`; };
-  const row = (l, h) => `<div class="plr"><span>${l}</span><div>${h}</div></div>`;
-  const parts = plan ? plan.p.map((p, i) => { const on = !!plFind('cours', n, p.id);
-    return `<section class="plb"><h3>${romanOf(i)}. ${esc(p.t)}${p.s ? ` <small>${esc(p.s)}</small>` : ''}</h3>
-      ${row('Cours', chip('cours', p.id, 'À compléter') + (on ? `<label class="plpg">manuel p. <input type="text" data-chg="pl-pg" data-pid="${p.id}" id="pl-pg-${p.id}" value="${esc(p.pg || '')}" placeholder="facultatif" autocomplete="off"></label>` : ''))}
-      ${[1, 2, 3].map(k => p.c[k].length ? row(`${PL_COLS[k][1]} ${['', 'facile', 'moyen', 'approf.'][k]}`, p.c[k].map(e => chip('exo', pxId(e), pxLbl(e))).join('')) : '').join('')}</section>`; }).join('')
-    : `<div class="plb plnone"><p>${n == null ? 'Aucun chapitre indiqué pour cette classe.' : `Pas encore de plan de travail pour le chapitre ${n} (${esc(lvlLbl(lvl))}).`}</p><button class="btn primary" data-act="pli-open" data-lvl="${esc(lvl)}" data-n="${n == null ? '' : n}">Importer un plan de travail</button></div>`;
-  const acts = plan ? [...new Set(plan.p.flatMap(p => p.c[0].map(pxId)))] : [];
+  const lvl = levelOf(cls(V.cid)), S = plSections(), {plan, n} = S, chs = chaptersOf(lvl).slice().sort((a, b) => a.n - b.n), hw = (DB.content[V.key] || {}).hw || [];
+  const none = `<div class="plb plnone"><p>${n == null ? 'Aucun chapitre indiqué pour cette classe.' : `Pas encore de plan de travail pour le chapitre ${n} (${esc(lvlLbl(lvl))}).`}</p><button class="btn primary" data-act="pli-open" data-lvl="${esc(lvl)}" data-n="${n == null ? '' : n}">Importer un plan de travail</button></div>`;
   const mine = k => { const l = hw.filter(h => h.pl && h.pl.c === k); return l.length ? `<ul class="plx">${l.map(h => `<li><span>${esc(h.text)}</span><button type="button" class="btn icon-btn ghost" data-act="pl-x" data-id="${h.id}" aria-label="Retirer">${ICON.close}</button></li>`).join('')}</ul>` : ''; };
   const form = (k, ph) => `<form class="plf" data-form="pl-add" data-c="${k}"><input type="text" id="pl-${k}" placeholder="${ph}" aria-label="${ph}" autocomplete="off"><button class="btn">Ajouter</button></form>`;
   return `<aside class="plp" aria-label="Plan de travail">
     <div class="plh"><h2>Plan de travail</h2><select data-chg="pl-ch" id="pl-ch" aria-label="Chapitre">${n == null || !chs.some(x => x.n === n) ? `<option value="" selected>${n == null ? 'Chapitre…' : 'Ch. ' + n}</option>` : ''}${chs.map(x => `<option value="${x.n}" ${x.n === n ? 'selected' : ''}>Ch. ${x.n}${x.t ? ' : ' + esc(x.t) : ''}${planOf(lvl, x.n) ? '' : ' (sans plan)'}</option>`).join('')}</select>
       ${plan ? `<button class="btn" data-act="pli-edit" data-lvl="${esc(lvl)}" data-n="${n}">Modifier le plan</button>` : ''}</div>
-    ${parts}
-    <section class="plb"><h3>Finir <small>cochez ce qui n'est pas terminé en classe</small></h3>${acts.length ? row('Du plan', acts.map(id => chip('fin', id, pxLbl(pxFrom(id)))).join('')) : ''}${row('Autre', form('finx', 'Finir : …'))}${mine('finx')}</section>
-    <section class="plb"><h3>Réviser</h3>${row('Pour', chip('rev', 'qcm', 'le QCM') + chip('rev', 'eval', 'l\'évaluation'))}${plan ? row('Parties', plan.p.map((p, i) => chip('rev', p.id, romanOf(i), true)).join('')) : ''}</section>
+    ${plan ? S.parts : none}${S.lost}
+    <section class="plb"><h3>Finir <small>cochez ce qui n'est pas terminé en classe</small></h3>${S.acts ? plRow('Du plan', S.acts) : ''}${plRow('Autre', form('finx', 'Finir : …'))}${mine('finx')}</section>
+    ${S.rev}
     <section class="plb"><h3>Texte libre</h3>${form('libre', 'Autre travail à faire…')}${mine('libre')}</section>
     ${plan ? '<p class="plhint">En vert : déjà donné à cette classe.</p>' : ''}
   </aside>`;
+}
+/* --- les mêmes cases dans « Contenu de la séance » --- */
+function plCtItems() {
+  const X = plCtx(), acts = plActs(planOf(levelOf(cls(X.cid)), plChap())); if (!acts.length) return '';
+  return `<div class="plct"><span class="small muted">Du plan de travail · cochez ce que vous faites</span><div class="plcr">${acts.map(id => plChip('pl-it', id, pxLbl(pxFrom(id)), X.ct.items.some(it => itIs(it, id)), plItState(X.cid, X.key, id))).join('')}</div></div>`;
+}
+function plCtFin(it) { // activité faite en partie : proposer de la finir à la maison
+  if (it.st !== 'part' || (it.type !== 'tp' && it.type !== 'act') || !itName(it)) return ''; const X = plCtx(), n = plChap();
+  const id = plActs(planOf(levelOf(cls(X.cid)), n)).find(a => itIs(it, a)) || 'tx:' + itName(it), t = plText({c: 'fin', i: [id]}, null);
+  return `<div>${plChip('pl-t', id, `Donner « ${t} » à la maison`, plLine(X, 'fin', n, id), null, 'data-c="fin"')}</div>`;
+}
+function plCtHw(dueOpts) {
+  const S = plSections(); if (!S.plan) return S.n == null ? '' : `<p class="small muted" style="margin:6px 0 0">Pas de plan de travail pour le chapitre ${S.n}. Vous pouvez l'importer depuis l'onglet Progression.</p>`;
+  return `<div class="plct"><div class="row" style="gap:8px"><label class="small muted" for="pl-due">Du plan de travail · pour</label><select id="pl-due" data-chg="pl-due" style="width:auto">${dueOpts}</select></div>
+    ${S.acts ? `<section class="plb"><h3>Finir</h3>${plRow('En classe', S.acts)}</section>` : ''}${S.parts}${S.lost}${S.rev}</div>`;
 }
 /* --- importer, relire, corriger --- */
 let PLI = null; // brouillon : rien n'est enregistré avant « Enregistrer le plan »
@@ -7461,7 +7689,7 @@ function hwPartCycle(ref) {
 function hwEditModal(ref) {
   const r = hwRef(ref); if (!r || !r.x) return;
   openModal(`<h2>${esc(hwText(r.x))}</h2>
-    ${r.hw && r.x.pl ? `<label class="f">Texte affiché<input type="text" id="hwp-tx" value="${esc(r.x.text)}"></label>${PL_RANK[r.x.pl.c] !== 1 && r.x.pl.c !== 'libre' ? '<p class="small muted">Cocher ou décocher ensuite un élément de cette rubrique réécrit ce texte.</p>' : ''}` : ''}
+    ${r.hw && r.x.pl ? `<label class="f">Texte affiché<input type="text" id="hwp-tx" value="${esc(r.x.text)}"></label>${plAuto(r.x.pl.c) ? '<p class="small muted">Votre texte sera gardé tel quel : un élément coché ensuite ira sur une autre ligne.</p>' : ''}` : ''}
     <label class="f">Précision affichée sous la consigne (facultatif)<input type="text" id="hwp-pc" value="${esc(r.x.pc || '')}" placeholder="sur la copie double, en vert…"></label>
     <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="hwp-ph" ${r.x.ph ? 'checked' : ''} style="width:20px;height:20px">Ne pas afficher cette consigne à l'écran</label>
     <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-edit-ok" data-ref="${ref}">Enregistrer</button></div>`);

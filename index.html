@@ -3750,6 +3750,9 @@ async function runSelfTests() {
       ok(B.parts[0].c[1][0].bad && B.parts[0].c[2][0].bad && B.parts[0].c[2][1].bad && B.parts[0].c[3][0].bad, 'LaTeX : page, numéro ou texte illisible signalé, jamais deviné');
       ok(B.n === null && B.warn.some(w => /Partie II/.test(w)) && B.warn.some(w => /titrechapitre/.test(w)), 'LaTeX : champ manquant et chapitre absent signalés');
       ok(parsePlanTex('\\begin{plantravail}\\partie{A}{}{\\ex{1}{2}}{}{').warn.length >= 2 && parsePlanTex('n\'importe quoi').parts.length === 0, 'LaTeX : code coupé ou étranger, sans erreur');
+      const lu = x => JSON.stringify(parsePlanTex(x).parts.map(p => [p.t, cells(p)])), REF = lu(TEX);
+      ok([TEX.replace(/\n/g, ' % note { \\ex{99}{99} } 100 %\n'), TEX.replace(/\n/g, '\n  % \\partie{X}{}{\\ex{1}{1}}{}{}\n%%% ═══ }{\n'), TEX.replace(/\{\\ex/g, '{% début\n  \\ex'), TEX.replace('} \\fiche', '} \\\\% saut de ligne }\n \\fiche'), TEX.replace(/\n/g, ' % c\r\n'), TEX.replace('\\partie{Mél', '\\begin{comment}\n\\partie{Y}{}{}{}{}\n\\end{comment}\n\\partie{Mél')].every(x => lu(x) === REF), 'LaTeX : commentaires ignorés, où qu\'ils soient');
+      eq(parsePlanTex('\\begin{plantravail}\\partie{Solution à 5 \\% % note\n}{}{}{}{}\\end{plantravail}').parts[0].t, 'Solution à 5 %', 'LaTeX : \\% reste un signe %');
       const old = migrate({v: 1, classes: [], students: [], slots: [], obs: [], settings: {}, content: {k: {ch: 1, items: [], hw: [{id: 'a', kind: 'autre', text: 'x'}]}}});
       ok(old.plans && !Object.keys(old.plans).length && old.content.k.hw[0].text === 'x', 'anciennes données : inchangées, sans plan');
       const c0 = DB.classes.find(c => { const l = classSessions(c.id).filter(x => !x.cancelled && !x.extra && x.group === 'all' && x.date >= todayStr()); return l.length > 3; }); if (!c0) return;
@@ -7103,8 +7106,12 @@ function texCell(s) {
   }
   flush(); return out;
 }
+/* commentaires ignorés : de % à la fin de la ligne (\% est un vrai signe %, \\% un saut de ligne puis un commentaire), et \begin{comment}…\end{comment} */
+function texNoComment(src) {
+  return String(src || '').replace(/\r\n?/g, '\n').replace(/(\\[\s\S])|%.*/g, (m, esc) => esc || '').replace(/\\begin\s*\{comment\}[\s\S]*?(\\end\s*\{comment\}|$)/g, '');
+}
 function parsePlanTex(src) {
-  const s = String(src || '').replace(/\r/g, '').replace(/(^|[^\\])%.*$/gm, '$1'), R = {n: null, t: '', parts: [], warn: []};
+  const s = texNoComment(src), R = {n: null, t: '', parts: [], warn: []};
   const heads = []; for (const m of s.matchAll(/\\titrechapitre(?![a-zA-Z])/g)) heads.push(texArgs(s, m.index + m[0].length, 4).a);
   const h = heads.find(a => /plan de travail/i.test(a[3] || '')) || heads[0];
   if (h) { const n = texClean(h[0]); if (/^\d+$/.test(n)) R.n = +n; else R.warn.push('Le numéro du chapitre n\'est pas lisible dans \\titrechapitre.'); R.t = texClean(h[1]); if (/\\/.test(R.t)) R.warn.push('Titre du chapitre : une commande LaTeX n\'a pas été reconnue.'); }

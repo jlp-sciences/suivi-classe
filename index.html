@@ -1361,12 +1361,41 @@ body:has(.hwp) #modal .scrim{z-index:60}body:has(.hwp) #modal .modal{z-index:61}
 .hwp.live .hwx,.hwp.live .hwradd,.hwp.live .hwpart.p-none{display:none}
 .hwp.live .hwtxt,.hwp.live .hwpart,.hwp.live .hwmsg,.hwp.live .hwevb{pointer-events:none}
 .hwp.live .hwp-bar{opacity:.35;transition:opacity .2s}.hwp.live .hwp-bar:hover,.hwp.live .hwp-bar:focus-within{opacity:1}
-@media (max-width:700px){.hwp-go{display:none}.hwp-sasbar .hwp-ttl{display:none}}
+@media (max-width:700px){.hwp-sasbar .hwp-ttl{display:none}}
 .hwe-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin-top:6px}
 .hwe-c{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border-radius:12px;padding:7px 12px;min-height:0;text-align:left;line-height:1.25}
 .hwe-c small{font-size:12px;opacity:.75;font-weight:500}.hwe-c small.nx{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;opacity:.9}
 .hwplan .hwtxt{display:block}
 @media (max-width:700px){.hwp-sasbar [data-act="hwp-z"]{display:none}}
+/* 4.13 : plan de travail à cocher, à côté de l'aperçu */
+@media (min-width:1000px){.hwp-2{display:grid;grid-template-columns:minmax(480px,46%) minmax(0,1fr);align-items:start}.hwp-r{--z:var(--zr);position:sticky;top:118px;max-height:calc(100vh - 118px);overflow:auto}.hwp-2 .plp{border-right:1px solid #DCDDE9;min-height:calc(100vh - 118px)}}
+.plp{background:#F8F8FC;padding:16px 20px 24px;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.plh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.plh h2{font-size:20px;font-weight:700;margin:0}.plh select{flex:1 1 180px;min-width:0;width:auto;min-height:44px;font-weight:600}
+.plp .btn{background:#fff;border-color:#C5C7D8;color:#1A1B2E}.plp .btn.primary{background:var(--grad);color:#fff;border-color:transparent}.plp input,.plp select{background:#fff;color:#1A1B2E;border-color:#C5C7D8}
+.plb{background:#fff;border:1px solid #DCDDE9;border-radius:14px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:7px}.plb h3{margin:0;font-size:16.5px;font-weight:700}.plb h3 small{font-weight:400;color:#5D6078;font-size:14px;margin-left:4px}
+.plnone{align-items:flex-start;gap:10px}.plnone p,.plhint{margin:0;color:#5D6078}.plhint{font-size:14px}
+.plr{display:flex;gap:8px;align-items:flex-start}.plr>span{width:92px;flex:none;color:#5D6078;font-size:14px;line-height:44px}.plr>div{flex:1;min-width:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.plk{font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1.5px solid #C5C7D8;border-radius:11px;background:#fff;color:#1A1B2E;text-align:left}
+.plk i{font-style:normal;flex:none;width:19px;height:19px;border:2px solid #8A8DA6;border-radius:5px;font-size:14px;line-height:15px;text-align:center;color:#fff}
+.plk.on{border-color:#4F46E5;background:#ECEBFD;color:#3730A3}.plk.on i{background:#4F46E5;border-color:#4F46E5}
+.plk.old{background:#EDF6F1;border-color:#AEDBC9}.plk small{font-weight:500;font-size:13px;color:#075A44}.plk.on small{color:#3730A3}.plk.fut{border-style:dashed}.plk.fut small{color:#5D6078}
+.plpg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#5D6078}.plpg input{width:116px;min-height:40px}
+.plf{display:flex;gap:8px;width:100%}.plf input{flex:1;min-width:0}
+.plx{list-style:none;margin:0;padding:0}.plx li{display:flex;align-items:center;gap:8px;font-weight:600}.plx span{flex:1}
+.hwp-go .g2{display:none}
+/* importer et corriger un plan */
+.pliw{max-width:1200px;display:flex;flex-direction:column;gap:14px}.pliw .card{display:flex;flex-direction:column;gap:12px}
+#pli-tex{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;width:100%}
+.plig{display:flex;gap:12px;flex-wrap:wrap}.plig .f{width:130px}.plig .plit{flex:1 1 240px}.plig b{font-size:17px;line-height:44px}
+.pliw1{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:12px;padding:10px 14px}.pliw1 ul{margin:4px 0 0;padding-left:20px}.pliw1.bad{background:var(--neg-soft);border-color:var(--neg-line);color:var(--neg-ink)}
+.pliw2{margin:0;color:var(--warn-ink);background:var(--warn-soft);border-radius:10px;padding:8px 12px}
+.pltr{display:grid;grid-template-columns:minmax(240px,1.7fr) repeat(4,minmax(118px,1fr));gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.plth{display:flex;gap:8px}.plth>b{line-height:44px}.plth>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.plth input{width:100%;font-weight:600}.plth input.sub{font-weight:400;font-size:14px}.plth .plpg input{width:140px;font-weight:400}
+.plc{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.plcl{font-size:13px;color:var(--muted)}
+.ple{font:inherit;font-weight:600;min-height:40px;padding:4px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;overflow-wrap:anywhere}.ple.bad{border:2px solid var(--neg);background:var(--neg-soft);color:var(--neg-ink)}.ple.add{border-style:dashed;color:var(--acc-ink);min-width:44px;text-align:center}
+@media (max-width:899px){.pltr{grid-template-columns:1fr 1fr}.plth{grid-column:1/-1}}
+@media (max-width:719px){.plp{padding:12px 12px 18px}.plr>span{width:88px;font-size:13.5px;white-space:nowrap}.plb{padding:10px 10px 12px}.hwp-go .g1{display:none}.hwp-go .g2{display:inline}
+  .hwp-sasbar{position:static;backdrop-filter:none}.hwp-bar .hwp-go{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 6px 20px rgba(26,27,46,.3)}.hwp-r{padding-bottom:64px}}
 .hwev{border-radius:22px;overflow:hidden;border:2px solid #E8A48A}
 .hwevb{display:flex;flex-direction:column;gap:calc(8px*var(--z));width:100%;text-align:left;font:inherit;cursor:pointer;border:0;color:#1A1B2E;background:linear-gradient(135deg,#FFF1EA,#FFE4D6);padding:calc(16px*var(--z)) calc(24px*var(--z))}
 .hwevh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
@@ -1471,8 +1500,8 @@ const titleCase = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a,
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const IS_DEMO = /claude/.test(location.hostname);
-const APP_VERSION = {n: '4.12.1', d: '2026-12-29'};
-const SW_CACHE = 'suivi-classe-v57'; // identique à CACHE dans sw.js (vérifié par les tests)
+const APP_VERSION = {n: '4.13', d: '2026-12-30'};
+const SW_CACHE = 'suivi-classe-v58'; // identique à CACHE dans sw.js (vérifié par les tests)
 const versionLabel = () => `Version ${APP_VERSION.n} du ${parseD(APP_VERSION.d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 
 const ICON = {
@@ -1563,7 +1592,7 @@ const SEATDEF = {
 const FIXED = {board: [560, 56], desk: [240, 96]};
 const ITEM_LABEL = {ilot: 'Îlot de 4', ilot6: 'Îlot de 6', simple: 'Paillasse de 2', double: 'Paillasses face à face', L: 'Paillasse en L (3)', board: 'Tableau', desk: 'Bureau'};
 const isFixed = it => !!FIXED[it.type];
-const freshDB = () => ({v:1, classes:[], students:[], slots:[], obs:[], cancelled:{}, rooms: defaultRooms(), place:{}, sep:{}, sesRoom:{}, lastRoom:{}, content:{}, chapters:{}, catchup:[], notes:[], evals:[], extra:[], bul:{}, implN:{}, grades:{}, kw:{}, kwMy:{}, appr:{}, hwOk:{}, hwMove:{}, hwSt:{}, cdt:{}, tog:{}, settings: defaultSettings()});
+const freshDB = () => ({v:1, classes:[], students:[], slots:[], obs:[], cancelled:{}, rooms: defaultRooms(), place:{}, sep:{}, sesRoom:{}, lastRoom:{}, content:{}, chapters:{}, catchup:[], notes:[], evals:[], extra:[], bul:{}, implN:{}, grades:{}, kw:{}, kwMy:{}, plans:{}, appr:{}, hwOk:{}, hwMove:{}, hwSt:{}, cdt:{}, tog:{}, settings: defaultSettings()});
 let DB = freshDB();
 let PHOTOS = {};
 const MIG_STAMP = new Map(); // enregistrements créés par une migration : datés « anciens » pour la synchro (une vraie modification l'emporte toujours)
@@ -1579,7 +1608,7 @@ function migrate(core) {
   if (!Array.isArray(d.notes)) d.notes = [];
   if (!Array.isArray(d.evals)) d.evals = [];
   if (!Array.isArray(d.extra)) d.extra = [];
-  ['place', 'sep', 'sesRoom', 'lastRoom', 'content', 'chapters', 'appr', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
+  ['place', 'sep', 'sesRoom', 'lastRoom', 'content', 'chapters', 'appr', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy', 'plans'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
   /* labos v3 : on repart des 6 labos par défaut et de plans vides (une seule fois par appareil).
      Les labos par défaut sont marqués « anciens » pour la synchro : une disposition déjà retouchée sur un autre appareil l'emporte. */
   if (!(core && core.settings && core.settings.labsV3)) {
@@ -1802,6 +1831,7 @@ function renderCore() {
   else if (V.name === 'plan') app.innerHTML = viewPlan();
   else if (V.name === 'proj') { app.innerHTML = viewProj(); requestAnimationFrame(fitNames); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (V.name === 'proj') fitNames(); }); }
   else if (V.name === 'hwproj') app.innerHTML = viewHwProj();
+  else if (V.name === 'planimp') { if (!PLI) { back(); return; } app.innerHTML = viewPlanImp(); }
   else if (V.name === 'roomedit') app.innerHTML = viewRoomEdit();
   else if (V.name === 'fiche') app.innerHTML = viewFiche();
   else if (V.name === 'bul') app.innerHTML = viewBul();
@@ -1849,6 +1879,8 @@ function navValid(v) {
   if (v.name === 'bul' || v.name === 'notes') return !!cls(v.cid);
   if (v.name === 'plan' || v.name === 'proj') return !!(cls(v.cid) && roomById(v.rid));
   if (v.name === 'roomedit') return !!roomById(v.rid);
+  if (v.name === 'hwproj') return !!(cls(v.cid) && sesByKey(v.cid, v.key));
+  if (v.name === 'planimp') return !!PLI;
   return false;
 }
 function restoreNav() {
@@ -3701,6 +3733,47 @@ async function runSelfTests() {
       delete DB.content[Ta.key]; delete DB.content[Mo.key];
     });
 
+    await group('Plans de travail', () => {
+      const TEX = String.raw`% \partie{commentaire}{}{}{}{}
+\titrechapitre{2}{Titre du chapitre}{Thème}{Plan de travail}
+\begin{rappels}\item \ex{99}{99}\end{rappels}
+\begin{plantravail}
+\partie{Corps pur}{Activité 1}{}{}{}
+\partie{Mélanges}{TP 1}{\ex{14}{29}}{\ex{15}{30} \fiche{1}}{\ex{30}{33}}
+\partie[Masse volumique, solubilité]{Méthodes physiques}{Activité 1, TP 1}{\ex{18}{30}}{\exc{27}{33} \ex{29}{33}}{}
+\end{plantravail}
+\titrechapitre{2}{Titre du chapitre}{Thème}{Préparer l'évaluation}`;
+      const R = parsePlanTex(TEX), cells = p => p.c.map(c => c.map(pxLbl).join('+')).join('|');
+      eq([R.n, R.t, R.warn.length, R.parts.map(p => p.t).join('/'), R.parts[2].s], [2, 'Titre du chapitre', 0, 'Corps pur/Mélanges/Méthodes physiques', 'Masse volumique, solubilité'], 'LaTeX : chapitre, parties et notions');
+      eq(R.parts.map(cells), ['Activité 1|||', 'TP 1|14 p. 29|15 p. 30+Fiche 1|30 p. 33', 'Activité 1+TP 1|18 p. 30|27 p. 33+29 p. 33|'], 'LaTeX : exercices et fiches par niveau, autres blocs ignorés');
+      const B = parsePlanTex('\\begin{plantravail}\\partie{A}{}{\\ex{14}{}}{\\ex{?}{12} voir le livre}{\\fiche{}}\\partie{B}{TP 2}{\\ex{3}{4}}\\end{plantravail}');
+      ok(B.parts[0].c[1][0].bad && B.parts[0].c[2][0].bad && B.parts[0].c[2][1].bad && B.parts[0].c[3][0].bad, 'LaTeX : page, numéro ou texte illisible signalé, jamais deviné');
+      ok(B.n === null && B.warn.some(w => /Partie II/.test(w)) && B.warn.some(w => /titrechapitre/.test(w)), 'LaTeX : champ manquant et chapitre absent signalés');
+      ok(parsePlanTex('\\begin{plantravail}\\partie{A}{}{\\ex{1}{2}}{}{').warn.length >= 2 && parsePlanTex('n\'importe quoi').parts.length === 0, 'LaTeX : code coupé ou étranger, sans erreur');
+      const old = migrate({v: 1, classes: [], students: [], slots: [], obs: [], settings: {}, content: {k: {ch: 1, items: [], hw: [{id: 'a', kind: 'autre', text: 'x'}]}}});
+      ok(old.plans && !Object.keys(old.plans).length && old.content.k.hw[0].text === 'x', 'anciennes données : inchangées, sans plan');
+      const c0 = DB.classes.find(c => { const l = classSessions(c.id).filter(x => !x.cancelled && !x.extra && x.group === 'all' && x.date >= todayStr()); return l.length > 3; }); if (!c0) return;
+      const v0 = V, lvl = levelOf(c0), l = classSessions(c0.id).filter(x => !x.cancelled && x.group === 'all' && x.date >= todayStr()), a = l[0], b = l[1], sv = JSON.stringify([DB.content, DB.chapters, DB.plans]);
+      try {
+        [a, b].forEach(x => { delete DB.content[x.key]; }); planSave(lvl, 2, R.t, R.parts); const P = planOf(lvl, 2), txt = k => ((DB.content[k] || {}).hw || []).map(h => h.text);
+        ok(recordsOf(DB, {}).has('plans:' + lvl + '|2') && syncKnown('plans:x'), 'plan synchronisé entre appareils');
+        DB.content[a.key] = {ch: 2, items: [], hw: [{id: 'z', kind: 'manuel', page: '45', nums: '3'}]};
+        V = {name: 'hwproj', cid: c0.id, key: a.key, all: false, rg: true, z: 1};
+        plToggle('exo', 'fi:1'); plToggle('exo', 'ex:15:30'); plToggle('exo', 'ex:14:29'); plToggle('cours', P.p[1].id); plToggle('fin', 'tx:TP 1'); plToggle('rev', 'qcm'); plToggle('rev', P.p[1].id, true); plToggle('rev', P.p[0].id, true);
+        eq(txt(a.key), [undefined, 'Finir le TP 1', 'Compléter le cours partie II : Mélanges (manuel)', 'Ex. 14 p. 29 et ex. 15 p. 30, Fiche 1', 'Réviser pour le QCM : parties I et II'], 'cocher : textes affichés, devoir déjà présent conservé');
+        ok(/Ex\. 14 p\. 29 et ex\. 15 p\. 30, Fiche 1 · partie Exercices/.test(hwProjText()), 'éléments cochés : repris pour École Directe');
+        eq(hwDueAt({...b, cid: c0.id}).filter(d => d.from.key === a.key).length, 5, 'éléments cochés : à vérifier à la séance suivante');
+        plToggle('fin', 'tx:TP 1'); eq(txt(a.key).length, 4, 'décocher : la ligne disparaît');
+        V = {...V, key: b.key}; eq(plChap(), 2, 'chapitre proposé : celui de la dernière séance');
+        eq(plGivenLbl(plGiven(c0.id, b.key, 2).get('exo|ex:14:29'), 'all').t, 'donné ' + dayShort(a.date), 'déjà donné : date de la séance');
+        const cB = DB.classes.find(c => c.id !== c0.id), sB = cB && classSessions(cB.id).slice(-1)[0]; if (sB) ok(!plGiven(cB.id, sB.key, 2).size, 'déjà donné : propre à chaque classe');
+        const id1 = P.p[1].id, R2 = parsePlanTex(TEX.replace('{Corps pur}', '{Les corps purs}').replace('\\ex{30}{33}', '')); P.p[1].pg = '28'; planSave(lvl, 2, R2.t, R2.parts); const Q = planOf(lvl, 2);
+        ok(Q.p[1].id === id1 && Q.p[1].pg === '28' && Q.p[0].id === P.p[0].id && !Q.p[1].c[3].length, 'réimport : parties reconnues, pages du manuel gardées, plan à jour');
+        ok(plGiven(c0.id, b.key, 2).has('cours|' + id1) && txt(a.key).length === 4, 'réimport : travail déjà donné conservé');
+        plToggle('cours', id1); eq(txt(b.key), ['Compléter le cours partie II : Mélanges (manuel p. 28)'], 'pages du manuel facultatives');
+        ok(/<aside class="plp"/.test(viewHwProj()) && !/plp/.test((V.live = true, viewHwProj())), 'plan à cocher : jamais projeté');
+      } finally { [DB.content, DB.chapters, DB.plans] = JSON.parse(sv); V = v0; SESS_CACHE = {}; }
+    });
     await group('Devoirs recopiés pour l\'autre groupe', () => {
       DB.classes.push({id: 'tC', name: 'Test C', pt: 'trimestre', color: '#888'});
       for (let i = 0; i < 8; i++) DB.students.push({id: 'c' + i, cid: 'tC', first: 'C' + i, last: 'Test', group: i < 4 ? 'G1' : 'G2'});
@@ -4399,8 +4472,8 @@ function viewTrombi() {
   </div></main>`;
 }
 function renderKeep() {
-  const m = $('.main'), top = m ? m.scrollTop : 0, wy = window.scrollY, bx = $('.mtbox'), bl = bx ? bx.scrollLeft : 0, bt = bx ? bx.scrollTop : 0;
-  render(); { const b2 = $('.mtbox'); if (b2) { b2.scrollLeft = bl; b2.scrollTop = bt; } }
+  const m = $('.main'), top = m ? m.scrollTop : 0, wy = window.scrollY, bx = $('.mtbox'), bl = bx ? bx.scrollLeft : 0, bt = bx ? bx.scrollTop : 0, hp = $('.hwp'), ht = hp ? hp.scrollTop : 0;
+  render(); if (ht && $('.hwp')) $('.hwp').scrollTop = ht; { const b2 = $('.mtbox'); if (b2) { b2.scrollLeft = bl; b2.scrollTop = bt; } }
   const put = () => { const m2 = $('.main'); if (m2 && Math.abs(m2.scrollTop - top) > 1) m2.scrollTop = top; if (wy && Math.abs(window.scrollY - wy) > 1) window.scrollTo(0, wy); };
   const t0 = Date.now(); put(); requestAnimationFrame(put); setTimeout(() => { if (LAST_TOUCH <= t0) put(); }, 250); // une 2e fois quand les photos sont décodées
 }
@@ -5175,7 +5248,7 @@ function curTab() {
   for (let i = STACK.length - 1; i >= 0; i--) { const v = STACK[i]; if (v && v.name === 'today') return v.tab || 'edt'; if (v && v.name === 'settings') return 'set'; }
   return {grid: 'edt', plan: 'salles', roomedit: 'salles', fiche: 'suivi', bul: 'suivi', notes: 'suivi', trombi: 'suivi'}[V.name] || 'edt';
 }
-const SUB_VIEWS = ['grid', 'plan', 'roomedit', 'fiche', 'bul', 'notes', 'settings', 'trombi'];
+const SUB_VIEWS = ['planimp', 'grid', 'plan', 'roomedit', 'fiche', 'bul', 'notes', 'settings', 'trombi'];
 function tabBar(active, sub) {
   const T = [['edt', 'Emploi du temps', 'EDT', ICON.tEdt], ['suivi', 'Suivi', 'Suivi', ICON.tSuivi], ['prog', 'Progression', 'Progression', ICON.tProg], ['salles', 'Salles', 'Salles', ICON.tSalles]];
   const t = ([k, l, sl, ic]) => `<button class="tb" data-act="${sub ? 'tab-go' : 'htab'}" data-t="${k}" ${active === k ? 'aria-current="page"' : ''}><span class="tbi">${ic}</span><span class="tbl">${l}</span><span class="tbs">${sl}</span></button>`;
@@ -5486,7 +5559,7 @@ function hwLinked(cid, ln, exceptKey) {
   for (const x of classSessions(cid)) { if (x.key === exceptKey) continue; const ct = DB.content[x.key]; const h = ct && (ct.hw || []).find(y => y.ln === ln); if (h) return {ses: x, h}; }
   return null;
 }
-const HW_FIELDS = ['kind', 'page', 'nums', 'name', 'all', 'from', 'to', 'what', 'detail', 'text', 'due', 'dueKey'];
+const HW_FIELDS = ['pl', 'kind', 'page', 'nums', 'name', 'all', 'from', 'to', 'what', 'detail', 'text', 'due', 'dueKey'];
 function syncLinkedHw(cid, key, d, before) {
   const keys = classSessions(cid).map(x => x.key).filter(k => k !== key && DB.content[k]);
   const lnNow = new Set(d.hw.map(h => h.ln).filter(Boolean));
@@ -5724,8 +5797,8 @@ function chapModal(lvl) {
   const used = n => [...keys].some(k => DB.content[k] && DB.content[k].ch === n);
   openModal(`<h2>Chapitres</h2>
     <p class="small muted">${(() => { const l = DB.classes.filter(c => levelOf(c) === lvl).map(c => c.name); return l.length > 1 ? 'Liste commune à : ' + l.map(esc).join(', ') + '.' : 'Liste propre à ' + esc(l[0] || lvl) + '. Pour la partager : Réglages › Classes et élèves › « Chapitres communs avec ».'; })()}</p>
-    <ul class="stable">${chs.map(ch => `<li><span style="width:110px;font-weight:600">Chapitre ${ch.n}</span><input type="text" id="chm-${ch.n}" value="${esc(ch.t || '')}" placeholder="Titre (facultatif)" data-chg="chap-title" data-lvl="${esc(lvl)}" data-n="${ch.n}" style="flex:1 1 200px">${used(ch.n) ? '' : `<button class="btn ghost" data-act="chap-del" data-lvl="${esc(lvl)}" data-n="${ch.n}">Retirer</button>`}</li>`).join('') || '<li class="muted">Aucun chapitre pour l\'instant.</li>'}</ul>
-    <div class="ft"><button class="btn" data-act="chap-add" data-lvl="${esc(lvl)}">+ Chapitre ${chs.reduce((m, x) => Math.max(m, x.n), 0) + 1}</button><button class="btn ink" data-act="m-close">Fermer</button></div>`);
+    <ul class="stable">${chs.map(ch => `<li><span style="width:110px;font-weight:600">Chapitre ${ch.n}</span><input type="text" id="chm-${ch.n}" value="${esc(ch.t || '')}" placeholder="Titre (facultatif)" data-chg="chap-title" data-lvl="${esc(lvl)}" data-n="${ch.n}" style="flex:1 1 200px"><button class="btn" data-act="${planOf(lvl, ch.n) ? 'pli-edit' : 'pli-open'}" data-lvl="${esc(lvl)}" data-n="${ch.n}">${planOf(lvl, ch.n) ? '✓ Plan de travail' : '+ Plan de travail'}</button>${used(ch.n) || planOf(lvl, ch.n) ? '' : `<button class="btn ghost" data-act="chap-del" data-lvl="${esc(lvl)}" data-n="${ch.n}">Retirer</button>`}</li>`).join('') || '<li class="muted">Aucun chapitre pour l\'instant.</li>'}</ul>
+    <div class="ft"><button class="btn" data-act="chap-add" data-lvl="${esc(lvl)}">+ Chapitre ${chs.reduce((m, x) => Math.max(m, x.n), 0) + 1}</button><button class="btn" data-act="pli-open" data-lvl="${esc(lvl)}" data-n="">Importer un plan de travail</button><button class="btn ink" data-act="m-close">Fermer</button></div>`);
 }
 
 
@@ -6133,11 +6206,11 @@ const ACT = {
     const lv = levelOf(c);
     if (levelOf(x) === lv) { // retirer x du partage : il garde une copie de la liste
       const own = x.name.trim() || x.id; const key = DB.chapters[own] && own !== lv ? own + ' (' + x.id.slice(-3) + ')' : own;
-      DB.chapters[key] = (DB.chapters[lv] || []).map(y => ({...y})); x.level = key;
+      DB.chapters[key] = (DB.chapters[lv] || []).map(y => ({...y})); x.level = key; plansCopy(lv, key);
       toast(`${x.name} a maintenant sa propre liste de chapitres.`);
     } else {
       const old = levelOf(x); if (!c.level) c.level = lv;
-      DB.chapters[lv] = mergeChapters(DB.chapters[lv], DB.chapters[old]);
+      DB.chapters[lv] = mergeChapters(DB.chapters[lv], DB.chapters[old]); plansCopy(old, lv);
       x.level = lv; // l'ancienne liste est conservée telle quelle (au cas où on annule le partage)
       toast(`${x.name} partage maintenant les chapitres de ${c.name}.`);
     }
@@ -6357,19 +6430,36 @@ const ACT = {
   'room-edit': () => go({name:'roomedit', rid: V.rid, selItem: null}),
   'plan-open': () => { const [cid, g] = V.sg.split('|'); go({name:'plan', cid, group: g, rid: V.rid, selSid: null}); },
   'proj-open-s': () => { if (SIM_ON) { ACT['sim-open'](); return; } const [cid, g] = V.sg.split('|'); openProj(cid, g, V.rid); },
+  'pl-t': el => plToggle(el.dataset.c, el.dataset.id, !!el.dataset.r),
+  'pl-x': el => { const ct = DB.content[V.key]; if (!ct) return; const h = ct.hw.find(x => x.id === el.dataset.id); if (!h) return; plUnlink(h); ct.hw.splice(ct.hw.indexOf(h), 1); if (ctEmpty(ct)) delete DB.content[V.key]; SESS_CACHE = {}; save(); plRender(); },
+  'pli-open': el => { const n = +el.dataset.n || null; if (!PLI || PLI.edit || PLI.lvl !== el.dataset.lvl || PLI.want !== n) PLI = pliNew(el.dataset.lvl, n); closeModal(); go({name: 'planimp'}); },
+  'pli-edit': el => { const lvl = el.dataset.lvl, n = +el.dataset.n, p = planOf(lvl, n); if (!p) return; PLI = {...pliNew(lvl, n), t: p.t, parts: JSON.parse(JSON.stringify(p.p)), edit: true}; closeModal(); go({name: 'planimp'}); },
+  'pli-read': () => { const v = $('#pli-tex').value; if (!v.trim()) { toast('Collez d\'abord le code LaTeX'); return; } pliRead(v); },
+  'pli-hand': () => { PLI.tex = $('#pli-tex').value; PLI.warn = []; PLI.parts = [{id: uid(), t: '', s: '', pg: '', c: [[], [], [], []]}]; renderKeep(); },
+  'pli-add': () => { PLI.parts.push({id: uid(), t: '', s: '', pg: '', c: [[], [], [], []]}); renderKeep(); const x = $('#pli-t' + (PLI.parts.length - 1)); if (x) x.focus(); },
+  'pli-rm': el => { PLI.parts.splice(+el.dataset.i, 1); renderKeep(); },
+  'pli-el': el => pliElModal(+el.dataset.i, +el.dataset.k, +el.dataset.j),
+  'pli-kind': el => { PLE.kind = el.dataset.v; [...document.querySelectorAll('#modal [data-act="pli-kind"]')].forEach(b => b.setAttribute('aria-pressed', String(b === el))); ['ex', 'fi', 'tx'].forEach(k => { $('#ple-' + k).hidden = k !== PLE.kind; }); },
+  'pli-el-ok': () => { const k = PLE.kind, tx = $('#ple-t').value.trim(), e = k === 'ex' ? exEl($('#ple-n').value, $('#ple-p').value) : k === 'fi' ? fiEl($('#ple-f').value) : {k: 'tx', t: tx};
+    if (e.bad || (k === 'tx' && !tx)) { toast(k === 'tx' ? 'Indiquez l\'intitulé' : cap(e.bad)); return; }
+    const c = PLI.parts[PLE.i].c[PLE.k]; if (PLE.j >= 0) c[PLE.j] = e; else c.push(e); PLE = null; closeModal(); renderKeep(); },
+  'pli-el-x': () => { PLI.parts[PLE.i].c[PLE.k].splice(PLE.j, 1); PLE = null; closeModal(); renderKeep(); },
+  'pli-cancel': () => { back(); PLI = null; },
+  'pli-save': () => { const I = PLI; if (!I || !I.lvl || !I.n || !I.parts.length || pliBads().length) return; planSave(I.lvl, I.n, I.t, I.parts); save(); back(); PLI = null; if (V.name === 'hwproj' && levelOf(cls(V.cid)) === I.lvl) { V.pch = I.n; render(); } toast(`Plan du chapitre ${I.n} enregistré (${lvlLbl(I.lvl)})`); },
+  'pli-del': () => { const I = PLI; if (!I || !I.edit) return; delete DB.plans[planKey(I.lvl, I.n)]; save(); back(); PLI = null; toast('Plan supprimé. Le travail déjà donné reste dans les séances.'); },
   'hwp-open': () => { const ses = V.ses; if (!ses) return; go({name: 'hwproj', cid: ses.cid, key: ses.key, all: false, rg: true, z: 1, live: false}); },
   'hwp-all': el => { V.all = el.dataset.v === '1'; render(); },
   'hwp-rg': () => { V.rg = !V.rg; render(); },
   'hwp-z': el => { V.z = Math.max(0.7, Math.min(1.6, Math.round(((V.z || 1) + 0.15 * +el.dataset.n) * 100) / 100)); render(); },
   'hwp-part': el => { if (el.dataset.ref) hwPartCycle(el.dataset.ref); },
   'hwp-edit': el => hwEditModal(el.dataset.ref),
-  'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); render(); },
+  'hwp-edit-ok': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { const tx = $('#hwp-tx'); if (tx && tx.value.trim() && tx.value.trim() !== r.x.text) { plUnlink(r.x); r.x.text = tx.value.trim(); } const pc = $('#hwp-pc').value.trim(); if (pc) r.x.pc = pc; else delete r.x.pc; if ($('#hwp-ph').checked) r.x.ph = true; else delete r.x.ph; save(); } closeModal(); renderKeep(); },
   'hwp-unhide': () => { const D = hwProjData(); D && D.groups.forEach(g => g.items.forEach(x => { delete x.h.ph; })); save(); render(); },
   'hwp-msg': () => hwMsgModal(),
   'g-open': el => { V.gOpen = V.gOpen === el.dataset.id ? null : el.dataset.id; renderKeep(); },
   'g-low': () => { V.gLow = !V.gLow; V.gOpen = null; renderKeep(); },
   'ab-set': el => { if (weekType(todayStr()) === el.dataset.w) return; DB.settings.abRef = {d: mondayOf(todayStr()), t: el.dataset.w}; SESS_CACHE = {}; memoClear(); save(); render(); toast('Alternance recalée : cette semaine est une semaine ' + el.dataset.w); },
-  'hwp-live': () => { V.live = true; render(); try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
+  'hwp-live': () => { V.live = true; render(); if (isNarrow()) return; /* téléphone : simple aperçu */ try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} },
   'hwp-ev-add': () => hwEvModal(''),
   'hwp-ev-edit': el => hwEvModal(el.dataset.refs),
   'hwp-ev-show': el => { const r = hwRef(el.dataset.ref); if (r && r.x) { r.x.an = 1; save(); render(); } },
@@ -6562,7 +6652,7 @@ const ACT = {
   'ct-graded': el => { syncInputs(); const it = CT.data.items[+el.dataset.i]; if (!it) return; if (it.graded) delete it.graded; else it.graded = true; renderContent(); },
   'hw-allq': el => { syncInputs(); const nm = $('#hw-name') ? $('#hw-name').value : ''; CT.hw.allq = el.checked; renderContent(); if ($('#hw-name')) $('#hw-name').value = nm; },
   'hw-add': () => { syncInputs(); const h = readHwForm(); if (!h) { toast('Complétez le devoir (page, numéros ou texte).'); return; }
-    if (CT.hw.edit != null && CT.data.hw[CT.hw.edit]) { const o = CT.data.hw[CT.hw.edit]; h.id = o.id; if (o.ln) h.ln = o.ln; CT.data.hw[CT.hw.edit] = h; } else CT.data.hw.push(h);
+    if (CT.hw.edit != null && CT.data.hw[CT.hw.edit]) { const o = CT.data.hw[CT.hw.edit]; h.id = o.id; if (o.ln) h.ln = o.ln; if (o.pl && h.kind === 'autre') { h.pl = o.pl; ['part', 'pc', 'ph'].forEach(f => { if (o[f] !== undefined) h[f] = o[f]; }); } CT.data.hw[CT.hw.edit] = h; } else CT.data.hw.push(h);
     CT.hw.edit = null; CT.hw.allq = true; CT.hw.due = 'next'; renderContent(); },
   'hw-edit': el => {
     syncInputs(); const i = +el.dataset.i, h = CT.data.hw[i]; if (!h) return;
@@ -6817,7 +6907,7 @@ const ACT = {
   'del-slot': el => { DB.slots = DB.slots.filter(s => s.id !== el.dataset.id); save(); render(); }
 };
 /* annulation : chaque action ci-dessous propose « Annuler » pendant quelques secondes */
-const UNDO_MSG = {'eg-save': 'Emploi du temps modifié', 'eg-del-go': 'Cours supprimé', 'cons-del': 'Conseil supprimé', 'due-ok': 'Vérification modifiée', 'due-x': 'Devoir retiré de la liste', 'due-restore': 'Devoir remis dans la liste', 'due-purge-go': 'Supprimé définitivement', 'obs-seen-all': 'Tout marqué comme vu', 'due-unrep': 'Report annulé', 'due-rep': 'Travail reporté', 'due-rep-all': 'Travail reporté', 'due-rep-go': 'Travail reporté', 'chk-add': 'Ajouté au travail à vérifier', 'chk-del': 'Retiré du travail à vérifier', 'cdt-toggle': 'Cahier de textes modifié', 'hv-ready': 'Séance modifiée', 'hv-cdt': 'Cahier de textes modifié', 'cdt-week': 'Cahier de textes modifié', 'catch-add': 'Rattrapage ajouté', 'catch-done': 'Rattrapage validé', 'catch-toggle': 'Rattrapage modifié', 'obs-seen': 'Marqué comme vu', 'ct-save': 'Contenu enregistré', 'ct-report': 'Élément reporté', 'ct-shift': 'Suite décalée', 'prog-shift': 'Suite décalée', 'chap-del': 'Chapitre retiré', 'stu-save': 'Élève modifié', 'stu-photo-del': 'Photo retirée', 'p-save': 'Observation enregistrée', 'allactive': 'Tous notés actifs', 'hw-ok': 'Vérification des devoirs modifiée', 'dv-set': 'Devoir modifié', 'p-ras': 'RAS noté', 'p-abs': 'Présence modifiée', 'p-del': 'Observation retirée', 'o-del': 'Observation supprimée',
+const UNDO_MSG = {'pli-save': 'Plan de travail enregistré', 'pli-del': 'Plan de travail supprimé', 'eg-save': 'Emploi du temps modifié', 'eg-del-go': 'Cours supprimé', 'cons-del': 'Conseil supprimé', 'due-ok': 'Vérification modifiée', 'due-x': 'Devoir retiré de la liste', 'due-restore': 'Devoir remis dans la liste', 'due-purge-go': 'Supprimé définitivement', 'obs-seen-all': 'Tout marqué comme vu', 'due-unrep': 'Report annulé', 'due-rep': 'Travail reporté', 'due-rep-all': 'Travail reporté', 'due-rep-go': 'Travail reporté', 'chk-add': 'Ajouté au travail à vérifier', 'chk-del': 'Retiré du travail à vérifier', 'cdt-toggle': 'Cahier de textes modifié', 'hv-ready': 'Séance modifiée', 'hv-cdt': 'Cahier de textes modifié', 'cdt-week': 'Cahier de textes modifié', 'catch-add': 'Rattrapage ajouté', 'catch-done': 'Rattrapage validé', 'catch-toggle': 'Rattrapage modifié', 'obs-seen': 'Marqué comme vu', 'ct-save': 'Contenu enregistré', 'ct-report': 'Élément reporté', 'ct-shift': 'Suite décalée', 'prog-shift': 'Suite décalée', 'chap-del': 'Chapitre retiré', 'stu-save': 'Élève modifié', 'stu-photo-del': 'Photo retirée', 'p-save': 'Observation enregistrée', 'allactive': 'Tous notés actifs', 'hw-ok': 'Vérification des devoirs modifiée', 'dv-set': 'Devoir modifié', 'p-ras': 'RAS noté', 'p-abs': 'Présence modifiée', 'p-del': 'Observation retirée', 'o-del': 'Observation supprimée',
   'slot-cancel': 'Séance modifiée', seat: 'Élève placé', 'unpl-drop': 'Élève retiré du plan', 'um-save': 'Marqué à modifier', 'um-clear': '« À modifier » retiré',
   'room-add': 'Élément ajouté', 'room-rot': 'Élément tourné', 'room-mirror': 'Élément retourné', 'room-dup': 'Élément dupliqué', 'room-cell': 'Taille des places modifiée', 'room-del-item-go': 'Élément supprimé', 'room-kind': 'Type de labo modifié',
   'del-stu-go': 'Élève retiré', 'del-class-go': 'Classe supprimée', 'del-slot': 'Créneau retiré', 'hol-del': 'Période retirée', 'sep-add': 'Paire ajoutée', 'tog-add': 'Groupe ajouté', 'tog-del': 'Groupe retiré', 'stu-dl': 'Délégué modifié', 'ch-share': 'Partage des chapitres modifié', 'sep-del': 'Paire retirée'};
@@ -6881,6 +6971,13 @@ const CHG = {
   'ex-cid': el => exportModal(el.value),
   'hw-kind': el => { syncInputs(); CT.hw.kind = el.value; CT.hw.allq = true; renderContent(); },
   'ct-rp': el => { const r = CT && CT.data.rang && CT.data.rang[+el.dataset.i]; if (r) { r.part = el.value; if (r.part === r.dp) delete r.part; } },
+  'pl-ch': el => { V.pch = el.value ? +el.value : null; plRender(); },
+  'pl-pg': el => { const n = plChap(), plan = planOf(levelOf(cls(V.cid)), n), p = plan && plan.p.find(x => x.id === el.dataset.pid); if (!p) return; const v = pgClean(el.value); if (v) p.pg = v; else delete p.pg; const h = plFind('cours', n, p.id); if (h) { plUnlink(h); h.text = plText(h.pl, plan); } save(); plRender(); },
+  'pli-lvl': el => { PLI.lvl = el.value; renderKeep(); },
+  'pli-n': el => { const n = parseInt(el.value, 10); PLI.n = n > 0 ? n : null; renderKeep(); },
+  'pli-t': el => { PLI.t = el.value.trim(); },
+  'pli-p': el => { const p = PLI.parts[+el.dataset.i]; if (!p) return; p[el.dataset.k] = el.dataset.k === 'pg' ? pgClean(el.value) : el.value.trim(); if (el.dataset.k === 't') renderKeep(); },
+  'pli-file': async el => { const f = el.files[0]; if (!f) return; const b = await f.arrayBuffer(); let t = new TextDecoder('utf-8').decode(b); if (/\uFFFD/.test(t)) t = new TextDecoder('windows-1252').decode(b); pliRead(t); },
   'chap-title': el => { const ch = chaptersOf(el.dataset.lvl).find(x => x.n === +el.dataset.n); if (ch) { ch.t = el.value.trim(); save(); } },
   'class-level': el => { const c = cls(el.dataset.cid), v = el.value.trim(); if (c) { c.level = v || null; save(); } },
   'room-name': el => { const r = roomById(V.rid); const v = el.value.trim(); if (r && v) { r.name = v; save(); } },
@@ -6889,6 +6986,7 @@ const CHG = {
   'tr-name': el => { const it = TR.items[+el.dataset.i]; it[el.dataset.k] = titleCase(el.value.trim()); renderKeep(); }
 };
 const FORMS = {
+  'pl-add': f => { const i = f.querySelector('input'); if (!i.value.trim()) { i.focus(); return; } plAddText(f.dataset.c, i.value); i.value = ''; plRender(); },
   'cons-save': f => {
     const c = cls(f.dataset.cid); if (!c) return;
     const date = $('#cs-date').value, st = $('#cs-s').value, en = $('#cs-e').value, note = $('#cs-note').value.trim(), type = $('#cs-type') ? $('#cs-type').value : '';
@@ -6961,6 +7059,215 @@ document.addEventListener('submit', e => { const f = e.target.closest('[data-for
 document.addEventListener('keydown', e => {
   if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && bilanMode() && !$('#modal').innerHTML && !e.target.closest('input, textarea')) { const nx = bilanStep(P.sid, e.key === 'ArrowRight' ? 1 : -1); if (nx) openPanel(nx); return; }
   if (e.key !== 'Escape') return; if ($('#modal').innerHTML) closeModal(); else if (P || CT || CHK) { CT = null; CHK = false; closeLayer(); } else if (V.name === 'proj' || V.name === 'hwproj') ACT['proj-exit'](); });
+/* ---------- plans de travail (4.13) : un plan par niveau et par chapitre, à cocher dans « Devoirs à l'écran » ----------
+   DB.plans['2de|2'] = {t, p: [{id, t, s, pg, c: [vu en classe, facile, moyen, approfondissement]}], at}
+   élément : {k:'ex', n, p} · {k:'fi', n} · {k:'tx', t} ; bad : raison d'une lecture incomplète (jamais enregistrée)
+   Un élément coché devient un devoir ordinaire de la séance (kind 'autre'), avec pl = {c: rubrique, n: chapitre, i: [éléments], r: [parties]}.
+   « Déjà donné » n'est enregistré nulle part : il se lit dans les séances de la classe. */
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'], romanOf = i => ROMAN[i] || String(i + 1);
+const PL_COLS = [['Vu en classe', ''], ['Facile', '●'], ['Moyen', '●●'], ['Approfondissement', '●●●']];
+const lvlLbl = l => l === '1re' ? '1re ES' : l;
+const planKey = (lvl, n) => lvl + '|' + n;
+const planOf = (lvl, n) => (n != null && DB.plans[planKey(lvl, n)]) || null;
+const pxId = e => e.k === 'ex' ? `ex:${e.n}:${e.p}` : e.k === 'fi' ? 'fi:' + e.n : 'tx:' + e.t;
+const pxLbl = e => e.k === 'ex' ? `${e.n || '?'} p. ${e.p || '?'}` : e.k === 'fi' ? 'Fiche ' + (e.n || '?') : e.t;
+const pxFrom = id => { const m = id.match(/^ex:(.*):([^:]*)$/); return m ? {k: 'ex', n: m[1], p: m[2]} : id.startsWith('fi:') ? {k: 'fi', n: id.slice(3)} : {k: 'tx', t: id.replace(/^tx:/, '')}; };
+const joinEt = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+/* --- lecture du LaTeX --- */
+function texArgs(s, i, max, opt) { // arguments {…} (accolades équilibrées) à partir de i ; opt : [facultatif] accepté en premier
+  const sp = () => { while (i < s.length && /\s/.test(s[i])) i++; }, a = []; let o = null;
+  const grab = (op, cl) => { let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === '\\') { j++; continue; } if (s[j] === '{' || s[j] === op) d++; else if (s[j] === '}' || s[j] === cl) { d--; if (!d) { const r = s.slice(i + 1, j); i = j + 1; return r; } } } return null; };
+  const i0 = i; sp(); if (opt && s[i] === '[') { o = grab('[', ']'); if (o == null) return {a, o, end: i0, cut: true}; }
+  while (a.length < max) { const back = i; sp(); if (s[i] !== '{') { i = back; break; } const v = grab('{', '}'); if (v == null) return {a, o, end: back, cut: true}; a.push(v); }
+  return {a, o, end: i};
+}
+const TEX_ACC = {"'": '\u0301', '`': '\u0300', '^': '\u0302', '"': '\u0308', c: '\u0327'};
+function texClean(s) {
+  let t = String(s || '').replace(/\\(['`^"])\s*\{?\\?([a-zA-Z])\}?/g, (m, a, l) => (l + TEX_ACC[a]).normalize('NFC')).replace(/\\c\s*\{([cC])\}/g, (m, l) => (l + TEX_ACC.c).normalize('NFC'));
+  for (let k = 0; k < 5; k++) t = t.replace(/\\(?:textbf|textit|emph|text|textrm|textsc|mbox|ce|underline|textsuperscript|textsubscript)\s*\{([^{}]*)\}/g, '$1');
+  return t.replace(/\\(?:rho)(?![a-zA-Z])/g, 'ρ').replace(/\\(?:Delta)(?![a-zA-Z])/g, 'Δ').replace(/\\(?:lambda)(?![a-zA-Z])/g, 'λ').replace(/\\(?:og|guillemotleft)(?![a-zA-Z])\s*(\{\})?/g, '« ').replace(/\\(?:fg|guillemotright)(?![a-zA-Z])\s*(\{\})?/g, ' »')
+    .replace(/\\(?:newline|par|linebreak)(?![a-zA-Z])|\\\\/g, ' ').replace(/\\([&%#_$])/g, '$1').replace(/\\[,;:! ]|~/g, ' ').replace(/\$/g, '').replace(/---|--/g, '–').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+}
+/* un numéro n'est accepté que s'il est lisible : jamais deviné */
+const numOk = s => /\d/.test(s) && !/[?*\\]/.test(s);
+function exEl(n, p) { const e = {k: 'ex', n: texClean(n), p: texClean(p).replace(/^p\.?\s*/i, '')}; const b = []; if (!numOk(e.n)) b.push('le numéro'); if (!numOk(e.p)) b.push('la page'); if (b.length) { e.bad = b.join(' et ') + (b.length > 1 ? ' manquent ou sont illisibles' : ' manque ou est illisible'); } return e; }
+function fiEl(n) { const e = {k: 'fi', n: texClean(n)}; if (!numOk(e.n)) e.bad = 'le numéro de la fiche manque ou est illisible'; return e; }
+function texCell(s) {
+  const out = []; let i = 0, rest = '';
+  const flush = () => { const r = rest.replace(/\\(?:newline|par|quad|qquad|hfill)(?![a-zA-Z])|\\\\/g, ' ').replace(/^[\s,;~]+|[\s,;~]+$/g, ''); rest = ''; if (r) out.push({k: 'tx', t: r, bad: 'texte non reconnu'}); };
+  while (i < s.length) {
+    const m = s.slice(i).match(/^\\(exc?|fiche)(?![a-zA-Z])/);
+    if (!m) { if (s[i] === '\\' && i + 1 < s.length) { rest += s[i] + s[i + 1]; i += 2; } else rest += s[i++]; continue; }
+    flush(); const r = texArgs(s, i + m[0].length, m[1] === 'fiche' ? 1 : 2);
+    out.push(m[1] === 'fiche' ? fiEl(r.a[0]) : exEl(r.a[0], r.a[1])); i = r.end;
+  }
+  flush(); return out;
+}
+function parsePlanTex(src) {
+  const s = String(src || '').replace(/\r/g, '').replace(/(^|[^\\])%.*$/gm, '$1'), R = {n: null, t: '', parts: [], warn: []};
+  const heads = []; for (const m of s.matchAll(/\\titrechapitre(?![a-zA-Z])/g)) heads.push(texArgs(s, m.index + m[0].length, 4).a);
+  const h = heads.find(a => /plan de travail/i.test(a[3] || '')) || heads[0];
+  if (h) { const n = texClean(h[0]); if (/^\d+$/.test(n)) R.n = +n; else R.warn.push('Le numéro du chapitre n\'est pas lisible dans \\titrechapitre.'); R.t = texClean(h[1]); if (/\\/.test(R.t)) R.warn.push('Titre du chapitre : une commande LaTeX n\'a pas été reconnue.'); }
+  else R.warn.push('\\titrechapitre est absent : indiquez le chapitre et son titre.');
+  let body = '', open = false; for (const m of s.matchAll(/\\begin\s*\{plantravail\}([\s\S]*?)(\\end\s*\{plantravail\}|$)/g)) { body += m[1] + '\n'; if (!m[2]) open = true; }
+  if (open) R.warn.push('\\end{plantravail} est absent : le code collé est peut-être incomplet.');
+  if (!body.trim()) { R.warn.push('Aucun tableau \\begin{plantravail} trouvé.'); return R; }
+  for (const m of body.matchAll(/\\partie(?![a-zA-Z])/g)) {
+    const r = texArgs(body, m.index + m[0].length, 5, true), a = r.a, p = {id: uid(), t: texClean(a[0]), s: texClean(r.o), pg: '', c: [[], [], [], []]}, rom = romanOf(R.parts.length);
+    if (r.cut || a.length < 5) R.warn.push(`Partie ${rom} : ${r.cut ? 'une accolade n\'est pas fermée' : `${a.length} champs lus au lieu de 5`}. Vérifiez toute la ligne.`);
+    if (/\\/.test(p.t + p.s)) R.warn.push(`Partie ${rom} : une commande LaTeX n'a pas été reconnue dans le titre.`);
+    if (a[1] != null) p.c[0] = texClean(a[1]).split(/\s*[,;]\s*/).filter(Boolean).map(t => ({k: 'tx', t, ...(/\\/.test(t) ? {bad: 'texte non reconnu'} : {})}));
+    [2, 3, 4].forEach(k => { if (a[k] != null) p.c[k - 1] = texCell(a[k]); });
+    R.parts.push(p);
+  }
+  if (!R.parts.length) R.warn.push('Aucune ligne \\partie trouvée.');
+  return R;
+}
+/* listes de chapitres partagées ou séparées : les plans absents sont copiés, un plan existant n'est jamais remplacé */
+function plansCopy(from, to) { if (from === to) return; Object.keys(DB.plans).forEach(k => { if (k.slice(0, k.lastIndexOf('|')) !== from) return; const t = planKey(to, k.slice(k.lastIndexOf('|') + 1)); if (!DB.plans[t]) DB.plans[t] = JSON.parse(JSON.stringify(DB.plans[k])); }); }
+/* --- textes affichés au tableau --- */
+function finText(t) { return /^activit/i.test(t) ? 'l\'' + t.charAt(0).toLowerCase() + t.slice(1) : /^tp(?![a-z])/i.test(t) ? 'le ' + t : /^(bilan|cours|compte)/i.test(t) ? 'le ' + t.charAt(0).toLowerCase() + t.slice(1) : t; }
+const pgClean = v => String(v || '').trim().replace(/^p(ages?|p)?\.?\s*/i, '');
+function plText(pl, plan) {
+  const P = (plan && plan.p) || [], ord = l => { const all = P.flatMap(p => p.c.flat().map(pxId)); const ix = x => { const k = all.indexOf(x); return k < 0 ? 1e6 : k; }; return l.slice().sort((a, b) => ix(a) - ix(b)); };
+  if (pl.c === 'cours') { const i = P.findIndex(p => p.id === pl.i[0]); if (i < 0) return null; const pg = pgClean(P[i].pg); return `Compléter le cours partie ${romanOf(i)}${P[i].t ? ' : ' + P[i].t : ''} (manuel${pg ? ' p. ' + pg : ''})`; }
+  if (pl.c === 'exo') { const E = ord(pl.i).map(pxFrom), ex = E.filter(e => e.k === 'ex').map(e => 'ex. ' + pxLbl(e)), ot = E.filter(e => e.k !== 'ex').map(pxLbl); return cap([joinEt(ex), ot.join(', ')].filter(Boolean).join(', ')); }
+  if (pl.c === 'fin') return 'Finir ' + joinEt(ord(pl.i).map(id => finText(pxLbl(pxFrom(id)))));
+  if (pl.c === 'rev') {
+    const w = joinEt(['qcm', 'eval'].filter(k => pl.i.includes(k)).map(k => k === 'qcm' ? 'le QCM' : 'l\'évaluation')), r = P.map((p, i) => (pl.r || []).includes(p.id) ? romanOf(i) : null).filter(Boolean);
+    return 'Réviser' + (w ? ' pour ' + w : '') + (r.length ? ` : partie${r.length > 1 ? 's' : ''} ${joinEt(r)}` : '');
+  }
+  return null;
+}
+/* --- chapitre proposé : celui de la séance, sinon celui de la dernière séance renseignée --- */
+function plChap() {
+  if (V.pch !== undefined && V.pch !== null) return V.pch;
+  const list = classSessions(V.cid), i = list.findIndex(x => x.key === V.key);
+  for (let j = i; j >= 0; j--) { const ct = DB.content[list[j].key]; if (ct && ct.ch != null && !list[j].cancelled) return ct.ch; }
+  return null;
+}
+/* --- déjà donné (ou prévu) dans les autres séances de cette classe, pour les groupes concernés --- */
+function plGiven(cid, key, n) {
+  const list = classSessions(cid), i0 = list.findIndex(x => x.key === key), p0 = list[i0], M = new Map(); if (!p0) return M;
+  list.forEach((p, i) => { if (i === i0 || p.cancelled || !compat(p.group, p0.group)) return; const ct = DB.content[p.key];
+    ((ct && ct.hw) || []).forEach(h => { const pl = h.pl; if (!pl || pl.n !== n) return; pl.i.forEach(id => { const k = pl.c + '|' + id; if (!M.has(k)) M.set(k, []); M.get(k).push({d: p.date, g: p.group, f: i > i0}); }); }); });
+  return M;
+}
+function plGivenLbl(l, g0) {
+  if (!l) return null; const past = l.filter(x => !x.f), use = past.length ? past : l.slice(0, 1), by = new Map();
+  use.forEach(x => by.set(x.g, x.d)); // la plus récente de chaque groupe (séances déjà triées)
+  return {f: !past.length, t: (past.length ? 'donné ' : 'prévu ') + [...by].map(([g, d]) => (g !== 'all' && g !== g0 ? g + ' ' : '') + dayShort(d)).join(', ')};
+}
+/* --- cocher / décocher --- */
+const PL_RANK = {fin: 0, finx: 1, cours: 2, exo: 3, rev: 4, libre: 5};
+function plUnlink(h) { if (!h.ln) return; const ln = h.ln; delete h.ln; const l = []; classSessions(V.cid).forEach(p => ((DB.content[p.key] || {}).hw || []).forEach(y => { if (y.ln === ln) l.push(y); })); if (l.length === 1) delete l[0].ln; }
+function plInsert(ct, h) {
+  const hw = ct.hw, old = hw.reduce((m, x, i) => x.id ? m : i, -1); // les anciens devoirs sans identifiant gardent leur rang : leur vérification en dépend
+  const i = hw.findIndex((x, j) => j > old && x.pl && PL_RANK[x.pl.c] > PL_RANK[h.pl.c]); if (i < 0) hw.push(h); else hw.splice(i, 0, h);
+}
+function plCt(n) { const ct = DB.content[V.key] || (DB.content[V.key] = {ch: null, items: [], hw: []}); if (!ct.hw) ct.hw = []; if (!ct.items) ct.items = []; if (ct.ch == null && n != null) ct.ch = n; return ct; }
+function plFind(c, n, id) { const ct = DB.content[V.key]; return ((ct && ct.hw) || []).find(h => h.pl && h.pl.c === c && h.pl.n === n && (c !== 'cours' || h.pl.i[0] === id)) || null; }
+function plToggle(c, id, isPart) {
+  const n = plChap(), plan = planOf(levelOf(cls(V.cid)), n), ct = plCt(n), h = plFind(c, n, id), flip = l => l.includes(id) ? l.filter(x => x !== id) : l.concat(id);
+  const pl = h ? {...h.pl} : {c, n, i: []}; if (isPart) pl.r = flip(pl.r || []); else pl.i = flip(pl.i);
+  if (!pl.i.length && !(pl.r || []).length) { if (h) { plUnlink(h); ct.hw.splice(ct.hw.indexOf(h), 1); } }
+  else if (h) { plUnlink(h); h.pl = pl; h.text = plText(pl, plan); }
+  else plInsert(ct, {id: uid(), kind: 'autre', text: plText(pl, plan), part: c === 'exo' ? 'exo' : 'cours', pl});
+  if (ctEmpty(ct)) delete DB.content[V.key];
+  SESS_CACHE = {}; save(); plRender();
+}
+function plAddText(c, v) { v = v.trim().replace(/\s+/g, ' '); if (!v) return; const n = plChap(), ct = plCt(n); plInsert(ct, {id: uid(), kind: 'autre', text: c === 'finx' ? 'Finir : ' + v : v, ...(c === 'finx' ? {part: 'cours'} : {}), pl: {c, n, i: []}}); SESS_CACHE = {}; save(); }
+/* redessin sans perdre la position, ni un texte en cours de saisie */
+function plRender() {
+  const keep = ['pl-finx', 'pl-libre'].map(id => [id, $('#' + id) ? $('#' + id).value : '']), a = document.activeElement, f = a && a.dataset ? (a.id ? '#' + a.id : a.dataset.f ? `[data-f="${CSS.escape(a.dataset.f)}"]` : '') : '';
+  renderKeep(); keep.forEach(([id, v]) => { if (v && $('#' + id)) $('#' + id).value = v; });
+  if (f && $(f)) $(f).focus({preventScroll: true});
+}
+/* --- panneau à cocher, à côté de l'aperçu --- */
+function planPanel() {
+  const c = cls(V.cid), lvl = levelOf(c), n = plChap(), plan = planOf(lvl, n), p0 = sesByKey(V.cid, V.key), given = plGiven(V.cid, V.key, n);
+  const chs = chaptersOf(lvl).slice().sort((a, b) => a.n - b.n), ct = DB.content[V.key], hw = (ct && ct.hw) || [];
+  const chip = (cat, id, label, part) => { const h = plFind(cat, n, id), on = !!h && (part ? (h.pl.r || []) : h.pl.i).includes(id), g = part ? null : plGivenLbl(given.get(cat + '|' + id), p0.group);
+    return `<button type="button" class="plk${on ? ' on' : g ? (g.f ? ' fut' : ' old') : ''}" role="checkbox" aria-checked="${on}" data-act="pl-t" data-c="${cat}" data-id="${esc(id)}" data-f="${esc(cat + id)}"${part ? ' data-r="1"' : ''}><i aria-hidden="true">${on ? '✓' : ''}</i>${esc(label)}${g ? ` <small>${esc(g.t)}</small>` : ''}</button>`; };
+  const row = (l, h) => `<div class="plr"><span>${l}</span><div>${h}</div></div>`;
+  const parts = plan ? plan.p.map((p, i) => { const on = !!plFind('cours', n, p.id);
+    return `<section class="plb"><h3>${romanOf(i)}. ${esc(p.t)}${p.s ? ` <small>${esc(p.s)}</small>` : ''}</h3>
+      ${row('Cours', chip('cours', p.id, 'À compléter') + (on ? `<label class="plpg">manuel p. <input type="text" data-chg="pl-pg" data-pid="${p.id}" id="pl-pg-${p.id}" value="${esc(p.pg || '')}" placeholder="facultatif" autocomplete="off"></label>` : ''))}
+      ${[1, 2, 3].map(k => p.c[k].length ? row(`${PL_COLS[k][1]} ${['', 'facile', 'moyen', 'approf.'][k]}`, p.c[k].map(e => chip('exo', pxId(e), pxLbl(e))).join('')) : '').join('')}</section>`; }).join('')
+    : `<div class="plb plnone"><p>${n == null ? 'Aucun chapitre indiqué pour cette classe.' : `Pas encore de plan de travail pour le chapitre ${n} (${esc(lvlLbl(lvl))}).`}</p><button class="btn primary" data-act="pli-open" data-lvl="${esc(lvl)}" data-n="${n == null ? '' : n}">Importer un plan de travail</button></div>`;
+  const acts = plan ? [...new Set(plan.p.flatMap(p => p.c[0].map(pxId)))] : [];
+  const mine = k => { const l = hw.filter(h => h.pl && h.pl.c === k); return l.length ? `<ul class="plx">${l.map(h => `<li><span>${esc(h.text)}</span><button type="button" class="btn icon-btn ghost" data-act="pl-x" data-id="${h.id}" aria-label="Retirer">${ICON.close}</button></li>`).join('')}</ul>` : ''; };
+  const form = (k, ph) => `<form class="plf" data-form="pl-add" data-c="${k}"><input type="text" id="pl-${k}" placeholder="${ph}" aria-label="${ph}" autocomplete="off"><button class="btn">Ajouter</button></form>`;
+  return `<aside class="plp" aria-label="Plan de travail">
+    <div class="plh"><h2>Plan de travail</h2><select data-chg="pl-ch" id="pl-ch" aria-label="Chapitre">${n == null || !chs.some(x => x.n === n) ? `<option value="" selected>${n == null ? 'Chapitre…' : 'Ch. ' + n}</option>` : ''}${chs.map(x => `<option value="${x.n}" ${x.n === n ? 'selected' : ''}>Ch. ${x.n}${x.t ? ' : ' + esc(x.t) : ''}${planOf(lvl, x.n) ? '' : ' (sans plan)'}</option>`).join('')}</select>
+      ${plan ? `<button class="btn" data-act="pli-edit" data-lvl="${esc(lvl)}" data-n="${n}">Modifier le plan</button>` : ''}</div>
+    ${parts}
+    <section class="plb"><h3>Finir <small>cochez ce qui n'est pas terminé en classe</small></h3>${acts.length ? row('Du plan', acts.map(id => chip('fin', id, pxLbl(pxFrom(id)))).join('')) : ''}${row('Autre', form('finx', 'Finir : …'))}${mine('finx')}</section>
+    <section class="plb"><h3>Réviser</h3>${row('Pour', chip('rev', 'qcm', 'le QCM') + chip('rev', 'eval', 'l\'évaluation'))}${plan ? row('Parties', plan.p.map((p, i) => chip('rev', p.id, romanOf(i), true)).join('')) : ''}</section>
+    <section class="plb"><h3>Texte libre</h3>${form('libre', 'Autre travail à faire…')}${mine('libre')}</section>
+    ${plan ? '<p class="plhint">En vert : déjà donné à cette classe.</p>' : ''}
+  </aside>`;
+}
+/* --- importer, relire, corriger --- */
+let PLI = null; // brouillon : rien n'est enregistré avant « Enregistrer le plan »
+const plLevels = () => [...new Set(DB.classes.map(levelOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
+function pliBads() { const l = []; PLI.parts.forEach((p, i) => { if (!p.t.trim()) l.push(`Partie ${romanOf(i)} : le titre manque.`); p.c.forEach((c, k) => c.forEach(e => { if (e.bad) l.push(`Partie ${romanOf(i)}, ${PL_COLS[k][0].toLowerCase()}, « ${pxLbl(e)} » : ${e.bad}.`); })); }); return l; }
+function viewPlanImp() {
+  const I = PLI, bads = pliBads(), chs = I.lvl ? chaptersOf(I.lvl) : [], ch = chs.find(x => x.n === I.n), old = I.lvl && planOf(I.lvl, I.n), has = I.parts.length > 0;
+  const names = DB.classes.filter(c => levelOf(c) === I.lvl).map(c => c.name).sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
+  const ready = has && I.lvl && I.n && !bads.length;
+  const cell = (p, i, k) => `<div class="plc"><span class="plcl">${PL_COLS[k][1] ? PL_COLS[k][1] + ' ' : ''}${PL_COLS[k][0]}</span>${p.c[k].map((e, j) => `<button type="button" class="ple${e.bad ? ' bad' : ''}" data-act="pli-el" data-i="${i}" data-k="${k}" data-j="${j}">${esc(pxLbl(e))}</button>`).join('')}<button type="button" class="ple add" data-act="pli-el" data-i="${i}" data-k="${k}" data-j="-1" aria-label="Ajouter, ${PL_COLS[k][0]}">+</button></div>`;
+  const msgs = I.warn.map(w => `<li>${esc(w)}</li>`).join('');
+  return `<header class="bar"><button class="btn ghost" data-act="back">${ICON.back}Retour</button><h1>${I.edit ? 'Modifier le plan de travail' : 'Importer un plan de travail'}</h1></header>
+  <main class="main"><div class="wrap pliw">
+    ${I.edit ? '' : `<section class="card pli1"><h2>1. Coller le code LaTeX</h2><textarea id="pli-tex" rows="${has ? 5 : 12}" spellcheck="false" autocapitalize="off" placeholder="\\titrechapitre{…}{…}{…}{Plan de travail}&#10;\\begin{plantravail}&#10;\\partie{…}{…}{…}{…}{…}&#10;\\end{plantravail}">${esc(I.tex || '')}</textarea>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pli-read">Lire le code</button><label class="btn">Ouvrir un fichier .tex<input type="file" accept=".tex,.txt,text/plain" data-chg="pli-file" hidden></label>${has ? '' : '<button class="btn" data-act="pli-hand">Saisir à la main</button>'}</div>
+      <p class="small muted" style="margin:0">Rappels, QCM et auto-évaluation sont ignorés. Rien n'est enregistré avant votre relecture.</p></section>`}
+    ${has || msgs ? `<section class="card pli2"><h2>${I.edit ? '' : '2. '}Relire et corriger</h2>
+      ${msgs ? `<div class="pliw1"><b>À regarder dans le code</b><ul>${msgs}</ul></div>` : ''}
+      ${has ? `<div class="plig"><label class="f">Niveau${I.edit ? `<b>${esc(lvlLbl(I.lvl))}</b>` : `<select data-chg="pli-lvl" id="pli-lvl"><option value="">Choisir…</option>${plLevels().map(l => `<option value="${esc(l)}" ${l === I.lvl ? 'selected' : ''}>${esc(lvlLbl(l))}</option>`).join('')}</select>`}</label>
+        <label class="f">Chapitre${I.edit ? `<b>${I.n}</b>` : `<input type="text" maxlength="2" inputmode="numeric" data-chg="pli-n" id="pli-n" value="${I.n || ''}">`}</label>
+        <label class="f plit">Titre<input type="text" data-chg="pli-t" id="pli-t" value="${esc(ch && ch.t ? ch.t : I.t)}" ${ch && ch.t ? 'disabled' : ''}></label></div>
+      ${ch && ch.t && I.t && normN(ch.t) !== normN(I.t) ? `<p class="pliw2">Dans l'application, le chapitre ${I.n} s'appelle « ${esc(ch.t)} », et le code indique « ${esc(I.t)} ». Est-ce bien le même chapitre ? Son titre ne sera pas modifié.</p>` : ''}
+      ${!I.edit && old ? `<p class="pliw2">Un plan existe déjà pour ce chapitre : il sera remplacé. Ce qui a déjà été donné aux classes est conservé.</p>` : ''}
+      <div class="plt">${I.parts.map((p, i) => `<div class="pltr"><div class="plth"><b>${romanOf(i)}.</b><div><input type="text" data-chg="pli-p" data-i="${i}" data-k="t" id="pli-t${i}" value="${esc(p.t)}" placeholder="Titre de la partie" aria-label="Titre de la partie ${romanOf(i)}"><input type="text" class="sub" data-chg="pli-p" data-i="${i}" data-k="s" id="pli-s${i}" value="${esc(p.s || '')}" placeholder="Notions (facultatif)" aria-label="Notions de la partie ${romanOf(i)}"><label class="plpg">manuel p. <input type="text" data-chg="pli-p" data-i="${i}" data-k="pg" id="pli-g${i}" value="${esc(p.pg || '')}" placeholder="cours, facultatif"></label><button type="button" class="rmlink" data-act="pli-rm" data-i="${i}">Retirer cette partie</button></div></div>${[0, 1, 2, 3].map(k => cell(p, i, k)).join('')}</div>`).join('')}</div>
+      <button class="btn" data-act="pli-add" style="align-self:flex-start">+ Partie</button>
+      <p class="small muted" style="margin:0">Touchez un élément pour le corriger ou le retirer, « + » pour en ajouter un.</p>
+      ${bads.length ? `<div class="pliw1 bad"><b>${plural(bads.length, 'élément à vérifier', 'éléments à vérifier')}</b><ul>${bads.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
+      <div class="row" style="gap:8px;flex-wrap:wrap"><span class="small muted">${I.lvl ? 'Sera proposé à : ' + esc(names.join(', ')) : 'Choisissez le niveau.'}</span><span style="flex:1"></span>${I.edit ? '<button class="btn ghost" data-act="pli-del">Supprimer ce plan</button>' : ''}<button class="btn" data-act="pli-cancel">Annuler</button><button class="btn primary" data-act="pli-save" ${ready ? '' : 'disabled'}>Enregistrer le plan</button></div>` : ''}</section>` : ''}
+  </div></main>`;
+}
+let PLE = null;
+function pliElModal(i, k, j) {
+  const e = j >= 0 ? PLI.parts[i].c[k][j] : null, kind = e ? (e.bad === 'texte non reconnu' && k ? 'ex' : e.k) : k ? 'ex' : 'tx'; PLE = {i, k, j, kind};
+  openModal(`<h2>${e ? 'Corriger' : 'Ajouter'} · partie ${romanOf(i)}, ${PL_COLS[k][0].toLowerCase()}</h2>
+    ${e && e.bad ? `<p class="pliw1 bad">${esc(cap(e.bad))}${e.k === 'tx' ? ' : ' + esc(e.t) : ''}.</p>` : ''}
+    ${k ? `<div class="seg" role="group" style="--n:3">${[['ex', 'Exercice'], ['fi', 'Fiche'], ['tx', 'Autre']].map(([v, l]) => `<button type="button" data-act="pli-kind" data-v="${v}" aria-pressed="${v === kind}">${l}</button>`).join('')}</div>` : ''}
+    <div class="row" id="ple-ex" style="gap:10px" ${kind === 'ex' ? '' : 'hidden'}><label class="f" style="flex:1">Exercice<input type="text" id="ple-n" value="${esc(e && e.k === 'ex' ? e.n : '')}" placeholder="14"></label><label class="f" style="flex:1">Page<input type="text" id="ple-p" value="${esc(e && e.k === 'ex' ? e.p : '')}" placeholder="29"></label></div>
+    <label class="f" id="ple-fi" ${kind === 'fi' ? '' : 'hidden'}>Numéro de la fiche<input type="text" id="ple-f" value="${esc(e && e.k === 'fi' ? e.n : '')}" placeholder="1"></label>
+    <label class="f" id="ple-tx" ${kind === 'tx' ? '' : 'hidden'}>Intitulé<input type="text" id="ple-t" value="${esc(e && e.k === 'tx' && !e.bad ? e.t : '')}" placeholder="${k ? 'Intitulé court' : 'Activité 1, TP 2…'}"></label>
+    <div class="ft">${e ? '<button class="btn danger" data-act="pli-el-x">Retirer</button><span class="grow" style="flex:1"></span>' : ''}<button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="pli-el-ok">Enregistrer</button></div>`);
+}
+/* un plan réimporté garde l'identité de ses parties (titre identique, sinon même rang) : « déjà donné » reste juste ; les pages du manuel, absentes du LaTeX, aussi */
+function planMatch(parts, old) {
+  const used = new Set(), O = (old && old.p) || [], take = (p, o) => { used.add(o.id); p.id = o.id; if (!p.pg && o.pg) p.pg = o.pg; p.ok = 1; };
+  if (parts.some(p => O.some(o => o.id === p.id))) return parts;
+  parts.forEach(p => { const o = O.find(x => !used.has(x.id) && normN(x.t) === normN(p.t)); if (o) take(p, o); });
+  if (parts.length === O.length) parts.forEach((p, i) => { if (!p.ok && !used.has(O[i].id)) take(p, O[i]); });
+  parts.forEach(p => { delete p.ok; }); return parts;
+}
+function planSave(lvl, n, t, parts) {
+  const chs = chaptersOf(lvl), ch = chs.find(x => x.n === n); if (!ch) { chs.push({n, t}); chs.sort((a, b) => a.n - b.n); } else if (!ch.t && t) ch.t = t;
+  const P = planMatch(JSON.parse(JSON.stringify(parts)), planOf(lvl, n));
+  DB.plans[planKey(lvl, n)] = {t, p: P.map(p => ({id: p.id, t: p.t.trim(), ...(p.s ? {s: p.s} : {}), ...(p.pg ? {pg: pgClean(p.pg)} : {}), c: p.c})), at: todayStr()};
+}
+const pliNew = (lvl, n) => ({lvl: lvl || '', n: n || null, want: n || null, t: '', parts: [], warn: [], tex: '', edit: false});
+function pliRead(tex) {
+  const R = parsePlanTex(tex); PLI.tex = tex; PLI.parts = R.parts; PLI.warn = R.warn; PLI.t = R.t; PLI.n = R.n || PLI.want;
+  if (R.n && PLI.want && R.n !== PLI.want) PLI.warn.push(`Le code indique le chapitre ${R.n}, alors que vous étiez au chapitre ${PLI.want}.`);
+  renderKeep(); const b = $('.pli2'); if (b && !TESTING) b.scrollIntoView({block: 'start', behavior: 'smooth'});
+}
+
 /* ---------- devoirs affichés en classe (vidéoprojecteur) : date bien visible, partie du classeur, message ---------- */
 const CL_PARTS = [['cours', 'Cours, activités et TP'], ['exo', 'Exercices'], ['meth', 'Fiches méthode'], ['eval', 'Évaluations']];
 const CLP = Object.fromEntries(CL_PARTS);
@@ -7039,7 +7346,7 @@ function viewHwProj() {
       <button class="btn" data-act="proj-exit">${ICON.back || '←'}Retour</button><b class="hwp-ttl">Préparer les devoirs</b>
       <span class="grow"></span>
       <button class="btn" data-act="hwp-copy" title="Texte prêt à coller dans le cahier de textes">Copier pour École Directe</button>
-      <button class="btn primary hwp-go" data-act="hwp-live">${ICON.proj}Projeter</button>
+      <button class="btn primary hwp-go" data-act="hwp-live">${ICON.proj}<span class="g1">Projeter</span><span class="g2">Aperçu</span></button>
       <div class="hwp-tools">${mode}
         <button class="btn" data-act="hwp-rg" aria-pressed="${!!V.rg}">${V.rg ? '✓ ' : ''}À ranger</button>
         <button class="btn" data-act="hwp-msg">${D.msg ? 'Modifier le message' : '+ Message à la classe'}</button>
@@ -7047,7 +7354,7 @@ function viewHwProj() {
         <span class="grow"></span>${zoom}</div>
     </div>`;
   return `<div class="hwp${live ? ' live' : ' sas'}" style="--cc:${ccol(c)};--z:${V.z || 1}">
-    ${bar}${sas}
+    ${bar}${live ? '' : `<div class="hwp-2">${planPanel()}<div class="hwp-r" style="--zr:${Math.round((V.z || 1) * 72) / 100}">`}${sas}
     <div class="hwp-in">
       <header class="hwp-h"><h1>${dot(c)}${esc(c.name)}${D.p0.group !== 'all' ? ' · ' + esc(D.p0.group) : ''}</h1><span>Travail à faire</span></header>
       ${D.msg ? `<button type="button" class="hwmsg" data-act="hwp-msg">${esc(D.msg).replace(/\n/g, '<br>')}</button>` : ''}
@@ -7056,7 +7363,7 @@ function viewHwProj() {
       ${evs}
       ${rang}
       ${hidden && !live ? `<p class="hwhid"><button class="btn ghost" data-act="hwp-unhide">Afficher ${plural(hidden, 'consigne masquée', 'consignes masquées')}</button></p>` : ''}
-    </div></div>`;
+    </div>${live ? '' : '</div></div>'}</div>`;
 }
 function hwProjText() {
   const D = hwProjData(); if (!D) return '';
@@ -7076,6 +7383,7 @@ function hwPartCycle(ref) {
 function hwEditModal(ref) {
   const r = hwRef(ref); if (!r || !r.x) return;
   openModal(`<h2>${esc(hwText(r.x))}</h2>
+    ${r.hw && r.x.pl ? `<label class="f">Texte affiché<input type="text" id="hwp-tx" value="${esc(r.x.text)}"></label>${PL_RANK[r.x.pl.c] !== 1 && r.x.pl.c !== 'libre' ? '<p class="small muted">Cocher ou décocher ensuite un élément de cette rubrique réécrit ce texte.</p>' : ''}` : ''}
     <label class="f">Précision affichée sous la consigne (facultatif)<input type="text" id="hwp-pc" value="${esc(r.x.pc || '')}" placeholder="sur la copie double, en vert…"></label>
     <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="hwp-ph" ${r.x.ph ? 'checked' : ''} style="width:20px;height:20px">Ne pas afficher cette consigne à l'écran</label>
     <div class="ft"><button class="btn" data-act="m-close">Annuler</button><button class="btn primary" data-act="hwp-edit-ok" data-ref="${ref}">Enregistrer</button></div>`);
@@ -7260,7 +7568,7 @@ async function showPersist() {
    Deux appareils fusionnent en gardant, enregistrement par enregistrement, la version la plus récente.
    Les suppressions sont mémorisées pour ne pas réapparaître. */
 const SYNC_ARR = ['classes', 'students', 'slots', 'obs', 'rooms', 'catchup', 'notes', 'evals', 'extra'];
-const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy'];
+const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy', 'plans'];
 const SYNC_SET = ['evenIsA', 'abRef', 'holidays', 'periods', 'hiddenCats', 'impl', 'look'];
 let SM = {m: {}, init: false, last: 0, etag: null, dirty: false};
 const freshSM = () => ({m: {}, init: false, last: 0, etag: null, dirty: false});

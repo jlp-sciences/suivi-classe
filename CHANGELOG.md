@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 4.13 — 30 décembre 2026
+- Devoirs à l'écran : plan de travail du chapitre à cocher, à côté de l'aperçu. Cours à compléter (pages du manuel facultatives), exercices par niveau, « Finir » (activités et TP du plan, ou autre), « Réviser » pour le QCM ou l'évaluation, texte libre. Le chapitre en cours est proposé d'office.
+- Import d'un plan de travail par niveau et par chapitre : coller le code LaTeX ou ouvrir le fichier .tex, puis relire et corriger avant d'enregistrer. Un numéro ou une page illisible est signalé et bloque l'enregistrement. Saisie à la main possible. Aussi depuis Progression › Chapitres.
+- Ce qui a déjà été donné est signalé avec sa date, pour chaque classe et chaque demi-groupe.
+- Les éléments cochés sont des devoirs ordinaires de la séance : progression, vérification et « Copier pour École Directe » les reprennent. Les données existantes ne changent pas.
+- Téléphone : le plan se fait défiler, et « Projeter » devient « Aperçu ».
+- Une synchronisation pendant l'affichage des devoirs ne ramène plus à l'emploi du temps.
+
 ## 4.12.1 — 29 décembre 2026
 - Préparer le conseil de classe : six mots de « Mes mots » intégrés à la liste officielle (79 mots) : « difficultés à l'écrit », « difficultés en évaluation », « s'impliquer davantage en classe », « se donner les moyens de réussir », « continuer dans cette voie », « je compte sur vous ». Ils quittent « Mes mots » et restent cochés chez les élèves.
 

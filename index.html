@@ -4099,7 +4099,31 @@ async function runSelfTests() {
         ok(st.every(x => DB.grades[gKey(e0.id, x.id)]) && !TRASH.length, 'restauration depuis la corbeille');
         syncTrack(); ok(st.every(x => { const m = SM.m['grades:' + gKey(e0.id, x.id)]; return m && !m.d && m.t > later - 6000; }), 'notes restaurées renvoyées aux autres appareils');
         ok(html(trashHTML()).textContent.includes('Vide'), 'corbeille vide affichée');
+        /* une même séance modifiée sur deux appareils */
+        { const k = 'zz-test|s', H = (id, t) => ({id, kind: 'autre', text: t}), snap = () => { syncTrack(); const recs = {}; recordsOf(DB, {}).forEach((v, q) => { if (!q.startsWith('photo:')) recs[q] = jclone(v); }); return {meta: jclone(SM.m), recs}; };
+          const two = (base, A, B, noBase) => { DB.content[k] = jclone(base); const r0 = snap(); mergeWith(r0, {}); if (noBase) SM.b = {}; SM.last = Date.now() - 1; const smB = jclone(SM), hold = m => { m['content:' + k].t = Date.now() + 10; return m; };
+            if (A) DB.content[k] = jclone(A); else delete DB.content[k]; const ra = snap(); hold(ra.meta); SM = smB; if (B) DB.content[k] = jclone(B); else delete DB.content[k]; syncTrack(); SM.m['content:' + k].t = Date.now() + 5; const r = mergeWith(ra, {}); return {ct: DB.content[k], push: r.push}; };
+          const base = {ch: 1, items: [], hw: [H('a', 'A'), H('b', 'B')], note: 'n'}, T = r => r.ct ? r.ct.hw.map(x => x.text).join(',') : null;
+          let r = two(base, {...base, hw: [...base.hw, H('t', 'TABLETTE')]}, {...base, hw: [...base.hw, H('o', 'ORDI')], note: 'n2'});
+          eq([T(r), r.ct.note, !!(r.push && r.push.recs['content:' + k].hw.length === 4)], ['A,B,TABLETTE,ORDI', 'n2', true], 'même séance modifiée sur deux appareils : tout est gardé et renvoyé');
+          r = two(base, {...base, hw: [H('b', 'B')]}, {...base, hw: [H('a', 'A'), H('b', 'B modifié')]}); eq(T(r), 'B modifié', '… une suppression et une modification sont respectées');
+          r = two(base, null, {...base, hw: [...base.hw, H('o', 'ORDI')]}); eq(T(r), 'ORDI', '… séance vidée d\'un côté, complétée de l\'autre : l\'ajout est gardé');
+          r = two(base, {...base, hw: [H('a', 'A')]}, base); eq([T(r), !!r.push], ['A', false], '… modifiée d\'un seul côté : comme avant');
+          r = two(base, {...base, hw: [...base.hw, H('t', 'T')]}, {...base, hw: [...base.hw, H('o', 'O')]}, true); eq(T(r), 'A,B,T,O', '… premier échange après la mise à jour : rien n\'est perdu');
+          delete DB.content[k]; }
       } finally { SM = sm0; TRASH = tr0; }
+    });
+    await group('Contenu de séance : rien ne se perd', () => {
+      const c = DB.classes.find(x => x.name === '2de 5') || DB.classes[0], l = classSessions(c.id).filter(x => !x.cancelled), last = l[l.length - 1], tr = l.filter(x => x.group === last.group), sv = JSON.stringify(DB.content), H = (id, t) => ({id, kind: 'autre', text: t});
+      try {
+        const s = {...tr[0], cid: c.id}; DB.content[s.key] = {ch: 1, items: [], hw: [H('a', 'A'), H('x', 'X')]}; openContent(s);
+        DB.content[s.key] = {ch: 1, items: [], hw: [H('a', 'A'), H('b', 'AUTRE APPAREIL')]}; CT.data.items.push({id: 'i', type: 'tp', label: 'TP', st: 'done'}); CT.data.hw.push(H('c', 'ICI')); saveContent();
+        eq([DB.content[s.key].hw.map(h => h.text), DB.content[s.key].items.length], [['A', 'ICI', 'AUTRE APPAREIL'], 1], 'fenêtre ouverte pendant une synchronisation : rien n\'est écrasé');
+        CT.data.hw.push(H('d', 'D')); ok(DB.content[s.key].hw.length === 3, 'après un enregistrement, le brouillon reste séparé'); CT = null; closeLayer();
+        const run = (n, first) => { DB.content = {}; DB.content[last.key] = {ch: 2, items: [], hw: [H('z', 'DERNIER')], note: 'N'}; SESS_CACHE = {}; shiftAt(c.id, last.group, tr[tr.length - n].key, first); return DB.content[last.key]; };
+        ok([1, 2, 3].every(n => { const r = run(n, null); return r && r.hw[0].text === 'DERNIER' && r.note === 'N'; }), 'décalage en fin d\'année : la dernière séance garde son contenu');
+        eq(run(1, {ch: 1, items: [], hw: [H('p', 'P')]}).hw.map(h => h.text), ['P', 'DERNIER'], '… et s\'ajoute à ce qui arrive');
+      } finally { DB.content = JSON.parse(sv); CT = null; closeLayer(); SESS_CACHE = {}; }
     });
     await group('Notes importées', () => {
       const txt = `[E1] 05/${D(0, 1).slice(5, 7)}/${D(0, 1).slice(0, 4)} · Contrôle 1 · Écrit · /20 · coef 2\n[E2] 06/${D(0, 1).slice(5, 7)}/${D(0, 1).slice(0, 4)} · TP titrage · TP · /10 · coef 1\nÉlève | Contrôle 1 | TP titrage\nTEST Élève0 | 12 | 8\nÉlève1 Test | Abs | 6,5\nInconnu Zed | 15 | 7\nTEST Élève2 | 25 | 5`;
@@ -5539,12 +5563,52 @@ function ctButton(ses) {
 }
 
 /* panneau « contenu de la séance » */
+/* ---------- réunir deux versions du contenu d'une même séance, sans rien perdre ----------
+   sesSig(ct) : empreinte de la version de départ (une par champ, une par élément de liste).
+   sesMerge(sig, win, oth) : pour chaque champ et chaque élément, garde ce qui a changé depuis le départ ; si les deux ont changé, win l'emporte. */
+const SES_LISTS = ['items', 'hw', 'chk', 'rang', 'ev'];
+const jclone = v => JSON.parse(JSON.stringify(v)), jh = v => v === undefined ? undefined : fnv(JSON.stringify(v)), elKey = x => x.id || '~' + jh(x);
+function sesSig(ct) {
+  const g = {f: {}, l: {}};
+  Object.entries(ct || {}).forEach(([k, v]) => { if (SES_LISTS.includes(k)) g.l[k] = Object.fromEntries((v || []).map(x => [elKey(x), jh(x)])); else if (v != null && v !== '') g.f[k] = jh(v); });
+  return g;
+}
+const joinTxt = (a, b) => !a || a === b ? b || '' : !b ? a : a + '\n' + b;
+function sesMerge(sig, win, oth) {
+  const g = sig || {f: {}, l: {}}, W = win || {}, O = oth || {}, out = {ch: null, items: [], hw: [], ...jclone(W)};
+  const val = v => v == null || v === '' ? undefined : v;
+  new Set([...Object.keys(W), ...Object.keys(O)]).forEach(k => {
+    if (SES_LISTS.includes(k)) return; const b = g.f[k], w = val(W[k]), o = val(O[k]), hw = jh(w), ho = jh(o);
+    if (hw === ho || ho === b) return; // l'autre version n'a rien changé
+    if (hw === b) { if (o === undefined) { if (k === 'ch') out[k] = null; else delete out[k]; } else out[k] = jclone(O[k]); }
+    else if (k === 'note' || k === 'pmsg') out[k] = joinTxt(o, w);
+    else if (w === undefined && k === 'ch') out[k] = O[k];
+  });
+  SES_LISTS.forEach(k => {
+    if (!W[k] && !O[k]) return; const b = g.l[k] || {}, o = new Map((O[k] || []).map(x => [elKey(x), x])), l = [];
+    (W[k] || []).forEach(x => { const id = elKey(x), y = o.get(id), same = jh(x) === b[id];
+      if (y) l.push(same ? y : x); else if (b[id] === undefined || !same) l.push(x); }); // absent en face et inchangé ici : supprimé en face
+    const seen = new Set((W[k] || []).map(elKey));
+    o.forEach((x, id) => { if (!seen.has(id) && (b[id] === undefined || b[id] !== jh(x))) l.push(x); }); // ajouté ou modifié en face
+    if (l.length || k === 'items' || k === 'hw') out[k] = jclone(l); else delete out[k];
+  });
+  return out;
+}
+/* mettre deux contenus à la suite dans une seule séance */
+function sesJoin(a, b) {
+  const out = {...jclone(a), ch: a.ch != null ? a.ch : b.ch != null ? b.ch : null};
+  SES_LISTS.forEach(k => { const l = (a[k] || []).concat(b[k] || []); if (l.length || k === 'items' || k === 'hw') out[k] = jclone(l); });
+  ['note', 'pmsg'].forEach(k => { const t = joinTxt(a[k], b[k]); if (t) out[k] = t; });
+  if (!b.ready) delete out.ready;
+  return out;
+}
+
 let CT = null;
 function openContent(ses) {
   const src = DB.content[ses.key];
   CT = {ses: {key: ses.key, cid: ses.cid, group: ses.group, date: ses.date, label: ses.label, ...(ses.vdc ? {vdc: true} : {})},
     data: src ? JSON.parse(JSON.stringify(src)) : {ch: null, items: [], hw: []},
-    titles: {}, hw: {kind: 'manuel', due: 'next'}, other: true};
+    titles: {}, hw: {kind: 'manuel', due: 'next'}, other: true, sig: sesSig(src)};
   if (CT.data.ch == null) { // proposer le chapitre de la séance précédente
     const prev = classSessions(ses.cid).filter(s => s.key !== ses.key && s.date <= ses.date && DB.content[s.key] && DB.content[s.key].ch != null).pop();
     if (prev) CT.data.ch = DB.content[prev.key].ch;
@@ -5700,11 +5764,14 @@ function syncInputs() {
   const rd = $('#ct-ready'); if (rd) { if (rd.checked) CT.data.ready = true; else delete CT.data.ready; }
   const n = $('#ct-note'); if (n) { const v = n.value.trim(); if (v) CT.data.note = v; else delete CT.data.note; }
 }
-function saveContent(fromCT) {
-  const s = CT.ses, d = CT.data, lvl = levelOf(cls(s.cid));
+function saveContent() {
+  const s = CT.ses, lvl = levelOf(cls(s.cid));
   Object.entries(CT.titles).forEach(([n, t]) => { const ch = chaptersOf(lvl).find(x => x.n === +n); if (ch) ch.t = t; });
   const live = DB.content[s.key], before = live ? JSON.parse(JSON.stringify(live)) : null; // le travail à vérifier ajouté à la main est enregistré à part, au fil de l'eau
+  let d = CT.data;
   if (live && live.chk && live.chk.length) d.chk = live.chk; else delete d.chk;
+  /* la séance a changé pendant que la fenêtre était ouverte (autre appareil) : on réunit les deux versions */
+  if (CT.sig && JSON.stringify(sesSig(live)) !== JSON.stringify(CT.sig)) d = CT.data = sesMerge(CT.sig, d, live);
   const empty = !d.items.length && !d.hw.length && d.ch == null && !d.note && !d.ready && !d.chk;
   if (empty) delete DB.content[s.key]; else DB.content[s.key] = d;
   syncLinkedHw(s.cid, s.key, d, before); CT.unlink = [];
@@ -5714,6 +5781,8 @@ function saveContent(fromCT) {
     if (!cur || (!cur.items.length && !cur.hw.length)) DB.content[other.key] = {ch: d.ch, items: d.items.map(it => ({...it, id: uid(), st: 'prev', rep: null})), hw: d.hw.map(h => { if (!h.id) h.id = uid(); h.ln = h.ln || h.id; const x = {...h, id: uid()}; delete x.dueKey; return x; })};
     if (d.hw.length) DB.content[s.key] = d;
   }
+  if (DB.content[s.key]) DB.content[s.key] = jclone(d); // la fenêtre garde son propre brouillon : « Annuler » n'enregistre rien de plus
+  CT.sig = sesSig(DB.content[s.key]);
   SESS_CACHE = {};
 }
 /* décaler : chaque séance suivante (même groupe) prend le contenu de la précédente */
@@ -5724,8 +5793,9 @@ function shiftAt(cid, group, startKey, firstContent) {
   let last = -1; after.forEach((s, j) => { if (DB.content[s.key]) last = j; });
   const moving = after.slice(0, last + 1).map(s => DB.content[s.key] || null);
   if (last + 1 >= after.length && moving.length) { /* pas de séance libre à la fin de l'année : on garde le dernier contenu fusionné */
-    const tail = moving.pop(); const prev = moving[moving.length - 1];
-    if (prev && tail) { prev.items = prev.items.concat(tail.items); prev.hw = prev.hw.concat(tail.hw); }
+    const tail = moving.pop(), k = moving.length - 1;
+    if (k >= 0) moving[k] = moving[k] && tail ? sesJoin(moving[k], tail) : moving[k] || tail;
+    else firstContent = firstContent && tail ? sesJoin(firstContent, tail) : firstContent || tail; // dernière séance de l'année : rien ne la quitte
   }
   after.forEach((s, j) => { if (j <= moving.length) delete DB.content[s.key]; });
   if (after[0] && firstContent) DB.content[after[0].key] = firstContent;
@@ -6694,6 +6764,7 @@ const ACT = {
   'prog-all': () => { V.pAll = true; renderKeep(); },
   'prog-shift': () => {
     const fut = classSessions(V.pcid).filter(s => !s.cancelled && s.group === V.pg && !sesStarted(s)); if (!fut.length) return;
+    if (fut.length < 2) { toast('Aucune séance après celle-ci : rien n\'a été décalé.'); return; }
     shiftAt(V.pcid, V.pg, fut[0].key, null); save(); renderKeep(); toast(`La séance du ${fmtShort(fut[0].date)} est libérée, la suite est décalée`);
   },
   'prog-export': () => {
@@ -7573,12 +7644,14 @@ async function showPersist() {
 /* ---------- synchronisation : suivi des modifications, fusion, OneDrive ---------- */
 /* Chaque enregistrement (élève, observation, contenu de séance…) porte une date de modification.
    Deux appareils fusionnent en gardant, enregistrement par enregistrement, la version la plus récente.
+   Exception : une même séance modifiée des deux côtés est réunie élément par élément (sesMerge).
    Les suppressions sont mémorisées pour ne pas réapparaître. */
 const SYNC_ARR = ['classes', 'students', 'slots', 'obs', 'rooms', 'catchup', 'notes', 'evals', 'extra'];
 const SYNC_MAP = ['cancelled', 'place', 'sep', 'sesRoom', 'lastRoom', 'content', 'appr', 'chapters', 'hwOk', 'hwMove', 'hwSt', 'cdt', 'tog', 'bul', 'implN', 'grades', 'kw', 'kwMy', 'plans'];
 const SYNC_SET = ['evenIsA', 'abRef', 'holidays', 'periods', 'hiddenCats', 'impl', 'look'];
-let SM = {m: {}, init: false, last: 0, etag: null, dirty: false};
-const freshSM = () => ({m: {}, init: false, last: 0, etag: null, dirty: false});
+/* b : pour chaque séance, empreinte de la dernière version commune aux appareils {h, s} (sert à réunir deux modifications) */
+const freshSM = () => ({m: {}, b: {}, init: false, last: 0, etag: null, dirty: false});
+let SM = freshSM();
 let SYNC = {state: 'off', busy: false, again: false, msg: '', rootOk: false};
 
 function fnv(str) {
@@ -7645,6 +7718,18 @@ function photosToFetch(remote) {
   });
   return out;
 }
+/* retient la version commune d'une séance après un échange */
+function syncBase(recs, meta) {
+  const B = SM.b || (SM.b = {});
+  for (const p in meta) { if (!p.startsWith('content:')) continue; const m = meta[p];
+    if (m.d) B[p] = {h: null, s: sesSig(null)}; else if (recs[p] !== undefined && !(B[p] && B[p].h === m.h)) B[p] = {h: m.h, s: sesSig(recs[p])}; }
+}
+/* même séance modifiée des deux côtés depuis le dernier échange ? */
+function sesConflict(p, lm, rm) {
+  if (!p.startsWith('content:') || !lm || !rm || (lm.d && rm.d) || (!lm.d && !rm.d && lm.h === rm.h)) return false;
+  const b = (SM.b || {})[p], ch = m => b ? (m.d ? null : m.h) !== b.h : m.t > SM.last;
+  return ch(lm) && ch(rm);
+}
 function mergeWith(remote, got, opts = {}) {
   if (syncTrack()) SM.dirty = true;
   const R = recordsOf(DB, PHOTOS), L = SM.m, M = (remote && remote.meta) || {}, RR = (remote && remote.recs) || {};
@@ -7661,6 +7746,11 @@ function mergeWith(remote, got, opts = {}) {
     else if (!rm) win = 'L';
     else if (!lm) win = 'R';
     else win = rm.t > lm.t ? 'R' : lm.t > rm.t ? 'L' : (opts.keepLocal ? 'L' : 'R');
+    if (!fresh && !opts.keepLocal && sesConflict(p, lm, rm) && (rm.d || RR[p])) {
+      const loc = lm.d ? null : R.get(p), rem = rm.d ? null : RR[p], sig = ((SM.b || {})[p] || {}).s, v = win === 'R' ? sesMerge(sig, rem, loc) : sesMerge(sig, loc, rem);
+      const gone = ctEmpty(v), t = Math.max(lm.t, rm.t) + 1, nm = gone ? {t, d: 1} : {t, h: recHash(p, v)};
+      putRec(p, gone ? undefined : v); L[p] = nm; outMeta[p] = nm; if (!gone) outRecs[p] = v; changed++; needPush = true; continue;
+    }
     if (win === 'X') { if (!lm.d) { putRec(p, undefined); changed++; } delete L[p]; continue; }
     if (win === 'R' && !isPhoto && !rm.d && RR[p] === undefined) { /* fichier incomplet : on garde et on renvoie la version locale */
       if (lm && !lm.d && R.has(p)) { outMeta[p] = lm; outRecs[p] = R.get(p); needPush = true; } else if (lm) outMeta[p] = lm;
@@ -7689,6 +7779,7 @@ function mergeWith(remote, got, opts = {}) {
   if (changed) { SESS_CACHE = {}; if (!DB.rooms.length) DB.rooms = defaultRooms(); }
   if (dels.length >= TRASH_MIN) trashAdd(dels);
   syncTrack(); // aligne les empreintes après application
+  if (remote) syncBase(RR, M);
   return {changed, bulk, push: needPush ? {app: 'suivi-classe-sync', v: 1, av: APP_VERSION.n, at: Date.now(), recs: outRecs, meta: outMeta} : null, pushPhotos, delPhotos};
 }
 function bulkModal() {
@@ -7849,7 +7940,7 @@ async function syncNow(manual) {
         await pool(res.delPhotos, 3, sid => gfetch(`${AR}:/${encodeURIComponent('p-' + sid + '.txt')}`, {method: 'DELETE'}).catch(() => {}));
         const out = await remotePut(SYNC_FILE, await gz(JSON.stringify(res.push)), item && item.eTag);
         if (!out) continue; // l'autre appareil a écrit entre-temps : on recommence
-        SM.etag = out.eTag;
+        SM.etag = out.eTag; syncBase(res.push.recs, res.push.meta);
       } else SM.etag = item ? item.eTag : null;
       SM.dirty = false; break;
     }

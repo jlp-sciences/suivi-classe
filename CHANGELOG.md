@@ -1,6 +1,7 @@
 # Historique des versions
 
 ## 4.13 — 30 décembre 2026
+- Mise en ligne retardée au 31 décembre 2026 par une panne de GitHub ; elle comprend aussi la 4.12.1.
 - Devoirs à l'écran : plan de travail du chapitre à cocher, à côté de l'aperçu. Cours à compléter (pages du manuel facultatives), exercices par niveau, « Finir » (activités et TP du plan, ou autre), « Réviser » pour le QCM ou l'évaluation, texte libre. Le chapitre en cours est proposé d'office.
 - Import d'un plan de travail par niveau et par chapitre : coller le code LaTeX ou ouvrir le fichier .tex, puis relire et corriger avant d'enregistrer. Un numéro ou une page illisible est signalé et bloque l'enregistrement. Saisie à la main possible. Aussi depuis Progression › Chapitres. Les commentaires LaTeX (%) sont ignorés, où qu'ils soient.
 - Ce qui a déjà été donné est signalé avec sa date, pour chaque classe et chaque demi-groupe.

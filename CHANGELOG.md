@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.13.1 — 31 décembre 2026
+- Devoirs à l'écran : case « Distribué aujourd'hui » (à la place du bouton « À ranger »), aussi pendant la projection. Le choix est gardé pour toutes les classes ; les documents restent dans la séance.
+- Progression : du code apparaissait dans le texte des devoirs donnés à un ou plusieurs groupes (« au Ga et au Gb · 14 élèves »). Corrigé.
+
 ## 4.13 — 30 décembre 2026
 - Mise en ligne retardée au 31 décembre 2026 par une panne de GitHub ; elle comprend aussi la 4.12.1.
 - Devoirs à l'écran : plan de travail du chapitre à cocher, à côté de l'aperçu. Cours à compléter (pages du manuel facultatives), exercices par niveau, « Finir » (activités et TP du plan, ou autre), « Réviser » pour le QCM ou l'évaluation, texte libre. Le chapitre en cours est proposé d'office.
